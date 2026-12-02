@@ -1,0 +1,205 @@
+import { useEffect, useState } from 'react';
+import { Menu, ShoppingBag, X } from 'lucide-react';
+import { FOUNDATION_INFO, NAV_LINKS } from '../data/foundation';
+import { useCart } from '../context/CartContext';
+import type { AppRoute } from '../types';
+
+export function BrandMark() {
+  return (
+    <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 font-hd font-extrabold text-[19px] tracking-[-0.02em] text-[#231C19]">
+      <img
+        src={FOUNDATION_INFO.logoUrl}
+        alt={`${FOUNDATION_INFO.name} logo`}
+        className="w-10 h-10 rounded-full object-cover bg-[#FAF6F0] border border-[#E7E0D8] shrink-0"
+      />
+      <span>{FOUNDATION_INFO.shortName}</span>
+    </span>
+  );
+}
+
+interface HeaderProps {
+  currentRoute: AppRoute;
+  onNavigate: (route: AppRoute, sectionId?: string) => void;
+}
+
+export function Header({ currentRoute, onNavigate }: HeaderProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
+  const { totalItems, openDrawer } = useCart();
+
+  useEffect(() => {
+    const onScroll = () => {
+      setCompact(window.scrollY > 40);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (currentRoute !== '/') {
+      setActiveSection(null);
+      return;
+    }
+    const ids = ['about', 'objectives', 'story', 'leadership', 'contact'];
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, [currentRoute]);
+
+  const handleNav = (route: AppRoute, sectionId?: string) => {
+    setMenuOpen(false);
+    onNavigate(route, sectionId);
+  };
+
+  return (
+    <>
+      <div
+        className="fixed top-0 left-0 right-0 h-1 bg-[#E8684E] z-50 origin-left pointer-events-none"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+        aria-hidden="true"
+      />
+
+      <div className="topbar bg-[#231C19] text-[#EADFD7] text-[13px] flex justify-center gap-8 px-4 py-[7px] flex-wrap">
+        <span>Donations are 80G tax-exempt</span>
+        <span className="hidden sm:inline">{FOUNDATION_INFO.phone}</span>
+        <span className="hidden sm:inline">{FOUNDATION_INFO.email}</span>
+      </div>
+
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-[#E7E0D8]">
+        <div
+          className={`wrap flex items-center gap-8 transition-[height] duration-300 ${
+            compact ? 'h-[56px]' : 'h-[68px]'
+          }`}
+        >
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav('/');
+            }}
+            aria-label={`${FOUNDATION_INFO.name} Home`}
+            className="mr-auto no-underline"
+          >
+            <BrandMark />
+          </a>
+
+          <nav aria-label="Main" className="hidden md:flex items-center gap-[26px]">
+            {NAV_LINKS.map((item) => {
+              const isActive =
+                (item.route === '/shop' && currentRoute === '/shop') ||
+                (currentRoute === '/' && item.sectionId && activeSection === item.sectionId);
+              return (
+                <a
+                  key={item.label}
+                  href={item.sectionId ? `/#${item.sectionId}` : item.route}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNav(item.route, item.sectionId);
+                  }}
+                  className={`nav-link whitespace-nowrap ${isActive ? 'is-active' : ''}`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-3 shrink-0">
+            {(currentRoute === '/shop' || totalItems > 0) && (
+              <button
+                type="button"
+                onClick={openDrawer}
+                className="relative inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-[#231C19] text-[#231C19] hover:bg-[#231C19] hover:text-white transition-colors cursor-pointer"
+                aria-label={`Open shopping cart with ${totalItems} items`}
+              >
+                <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+                {totalItems > 0 && (
+                  <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-[#2F8F5B] text-white text-[11px] font-bold flex items-center justify-center tabular-nums">
+                    {totalItems}
+                  </span>
+                )}
+              </button>
+            )}
+
+            <a
+              href="/donate"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNav('/donate');
+              }}
+              className="hidden sm:inline-flex btn-base btn-fill !py-[10px] !px-[22px]"
+            >
+              Donate
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#E7E0D8] text-[#231C19] hover:bg-[#F6F3EF] transition-colors cursor-pointer"
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? (
+                <X className="w-5 h-5" aria-hidden="true" />
+              ) : (
+                <Menu className="w-5 h-5" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {menuOpen && (
+          <div className="md:hidden border-t border-[#E7E0D8] bg-white">
+            <nav
+              aria-label="Mobile navigation"
+              className="wrap py-4 flex flex-col gap-1"
+            >
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.sectionId ? `/#${item.sectionId}` : item.route}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNav(item.route, item.sectionId);
+                  }}
+                  className="px-3 py-2.5 rounded-xl text-[15px] font-medium text-[#231C19] hover:bg-[#F6F3EF] hover:text-[#B8432D] no-underline"
+                >
+                  {item.label}
+                </a>
+              ))}
+              <div className="pt-3 mt-2 border-t border-[#E7E0D8]">
+                <a
+                  href="/donate"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNav('/donate');
+                  }}
+                  className="btn-base btn-fill w-full"
+                >
+                  Donate Now
+                </a>
+              </div>
+            </nav>
+          </div>
+        )}
+      </header>
+    </>
+  );
+}
