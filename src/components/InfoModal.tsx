@@ -42,17 +42,17 @@ export function InfoModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl bg-white rounded-[20px] border border-[#E7E0D8] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col animate-fade-in"
+        className="w-full max-w-xl bg-white rounded-[20px] border border-[#E6D8C9] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col animate-fade-in"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-5 bg-[#FCE9E3] border-b border-[#E7E0D8] flex items-start justify-between gap-4">
+        <div className="px-6 py-5 bg-[#F5E8DC] border-b border-[#E6D8C9] flex items-start justify-between gap-4">
           <div>
             {subtitle && (
-              <p className="text-[12px] font-semibold tracking-wider uppercase text-[#B8432D] mb-1">
+              <p className="text-[12px] font-semibold tracking-wider uppercase text-[#6B2E0D] mb-1">
                 {subtitle}
               </p>
             )}
-            <h3 id="info-modal-title" className="font-hd text-2xl font-bold text-[#231C19]">
+            <h3 id="info-modal-title" className="font-hd text-2xl font-bold text-[#2A1A10]">
               {title}
             </h3>
           </div>
@@ -72,16 +72,16 @@ export function InfoModal({
           ))}
 
           {keyFacts && keyFacts.length > 0 && (
-            <dl className="mt-5 pt-5 border-t border-[#E7E0D8] grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <dl className="mt-5 pt-5 border-t border-[#E6D8C9] grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {keyFacts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="bg-[#F6F3EF] border border-[#E7E0D8] rounded-xl px-4 py-3"
+                  className="bg-[#FAF4E8] border border-[#E6D8C9] rounded-xl px-4 py-3"
                 >
-                  <dt className="text-[12px] font-semibold uppercase tracking-wider text-[#6B605A]">
+                  <dt className="text-[12px] font-semibold uppercase tracking-wider text-[#6E5A4F]">
                     {fact.label}
                   </dt>
-                  <dd className="text-sm font-bold text-[#231C19] mt-1 tabular-nums">
+                  <dd className="text-sm font-bold text-[#2A1A10] mt-1 tabular-nums">
                     {fact.value}
                   </dd>
                 </div>

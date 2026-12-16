@@ -5,30 +5,36 @@ import type {
   LeadershipCategory,
   ObjectiveItem,
   ProductCategory,
-  StoryMilestone,
 } from '../types';
 
 export const FOUNDATION_INFO = {
-  name: 'ANTOGATTVA Foundation',
-  shortName: 'ANTOGATTVA',
+  name: 'ANTOGATTVA FOUNDATION',
+  displayName: 'Antogattva Foundation',
+  shortName: 'ANTOGATTVA FOUNDATION',
   logoUrl: '/assets/aistudio/agf_logo.png',
-  tagline: 'For Good and For All — Empowering Rural India',
-  sanskritMotto: 'सर्वे भवन्तु सुखिनः',
-  sanskritTranslation: 'May all be happy',
+  tagline: 'Reaching the last mile, for good and for all',
   heroSubtitle:
-    'Guided by सर्वे भवन्तु सुखिनः (May all be happy), we work side-by-side with rural families, artisans, women collectives, and veterans to turn grassroots potential into lasting dignity.',
+    'Guided by the ideal Sarve Bhavantu Sukhinah, "may all be happy", we are committed to creating meaningful and lasting change in underserved, remote and vulnerable communities across India.',
   impactStat: '2,40,000+',
   impactStatLabel: 'Lives Impacted Across India',
   impactSummary:
     'Across 14 states and 380+ villages, our community-led programmes unite nutrition, education, sustainable livelihoods, ecological stewardship, and veteran welfare into one enduring circle of self-reliance.',
-  whatsappNumber: '919876543210',
+  whatsappNumber: '917889530025',
   email: 'contact@antogattvafoundation.org',
-  phone: '+91 11 4286 7410',
-  address: '42 Institutional Area, Lodhi Road, New Delhi – 110003, India',
-  reg80G: 'AAATA4928K202180G',
-  reg12A: 'AAATA4928K202112A',
-  csrReg: 'CSR00018492',
-  darpanId: 'DL/2018/0219483',
+  phone: '7889530025',
+  addressLines: [
+    '225, 3rd C Cross, 2nd Stage, 3rd Phase',
+    'Basaveshwaranagar',
+    'Bengaluru – 560079',
+    'Karnataka',
+  ],
+  address:
+    '225, 3rd C Cross, 2nd Stage, 3rd Phase, Basaveshwaranagar, Bengaluru – 560079, Karnataka',
+  reg12A: 'ABACA3913A26BL01 (12A/12B)',
+  reg80G: 'ABACA3913A26BL02 (80G)',
+  regValidity: 'Through March 2031',
+  csrReg: 'CSR00071322',
+  darpanId: 'KA/2024/0405969',
 };
 
 export const SITE_IMAGES = {
@@ -36,6 +42,7 @@ export const SITE_IMAGES = {
   mission: '/assets/images/field_education_learning_1795766259832.jpg',
   ethos: '/assets/images/ethos_community_collaboration_1795766260232.jpg',
   newsletter: '/assets/images/indian_landscape_fields_1795766260878.jpg',
+  leadershipDiya: '/assets/images/leadership_diya.jpg',
   leaders: {
     founderMale: '/assets/images/leader_founder_male_1795766263457.jpg',
     trusteeFemale: '/assets/images/leader_trustee_female_1795766263580.jpg',
@@ -54,20 +61,19 @@ export const SITE_IMAGES = {
   },
 };
 
-export const NAV_LINKS: { label: string; route: '/' | '/shop'; sectionId?: string }[] = [
+export const NAV_LINKS: { label: string; route: '/' | '/donate'; sectionId?: string }[] = [
   { label: 'About', route: '/', sectionId: 'about' },
-  { label: 'Our Objectives', route: '/', sectionId: 'objectives' },
-  { label: 'Our Story', route: '/', sectionId: 'story' },
+  { label: 'Objectives', route: '/', sectionId: 'objectives' },
+  { label: 'Our story', route: '/', sectionId: 'story' },
   { label: 'Leadership', route: '/', sectionId: 'leadership' },
-  { label: 'Shop', route: '/shop' },
+  { label: 'Donate', route: '/donate' },
   { label: 'Contact', route: '/', sectionId: 'contact' },
 ];
 
-export const IMPACT_HIGHLIGHTS = [
-  { value: '14', label: 'Indian States' },
-  { value: '380+', label: 'Villages & Panchayats' },
-  { value: '88.4%', label: 'Direct Field Spend' },
-  { value: '11', label: 'Grassroots Pillars' },
+export const ABOUT_PARAGRAPHS = [
+  'Antogattva Foundation (AGF) is a grassroots Indian not-for-profit organisation working for the people development has not yet reached. Working on health, livelihoods, education, clean energy, heritage, and the welfare of our veterans.',
+  'Our initiatives are designed not as short-term interventions, but as pathways towards opportunity, resilience and self-reliance and our approach is simple: go where the need is greatest, partner with those who can open the door, and deliver in a way communities can see and verify. AGF works closely with communities, the Armed Forces, government institutions, corporate CSR partners and grassroots organisations to reach people and places that are often difficult to serve. From enabling quality education and employment-oriented skilling to bringing clean energy and livelihood opportunities to remote border villages, we translate intent into measurable action on the ground.',
+  'We work across various areas of change and every project is measured, reported and open to scrutiny, because trust is the only currency a foundation really holds. At the heart of our work is a simple conviction: every individual deserves the opportunity to live with dignity, security and hope. By combining compassionate purpose with disciplined execution, AGF seeks to build stronger communities and ensure that progress reaches those who need it most.',
 ];
 
 export const CORE_OBJECTIVES: ObjectiveItem[] = [
@@ -80,7 +86,7 @@ export const CORE_OBJECTIVES: ObjectiveItem[] = [
     impactHighlight:
       '48,500+ nutritious meals served monthly and 32 rural primary health outreach camps.',
     iconName: 'HeartPulse',
-    accentColor: '#C84B31',
+    accentColor: '#8A3F14',
     row: 'top',
   },
   {
@@ -92,7 +98,7 @@ export const CORE_OBJECTIVES: ObjectiveItem[] = [
     impactHighlight:
       '19,200+ students enrolled in bridge classrooms and 6,400+ adults certified in vocational trades.',
     iconName: 'BookOpen',
-    accentColor: '#1E563F',
+    accentColor: '#2F5E43',
     row: 'top',
   },
   {
@@ -104,7 +110,7 @@ export const CORE_OBJECTIVES: ObjectiveItem[] = [
     impactHighlight:
       '140+ women-led self-help collectives and 18 community eldercare & child protection homes supported.',
     iconName: 'Scale',
-    accentColor: '#B8652B',
+    accentColor: '#8A3F14',
     row: 'top',
   },
   {
@@ -116,7 +122,7 @@ export const CORE_OBJECTIVES: ObjectiveItem[] = [
     impactHighlight:
       '1,15,000+ native saplings planted and 64 village watersheds rejuvenated with solar micro-grids.',
     iconName: 'Leaf',
-    accentColor: '#246B4F',
+    accentColor: '#2F5E43',
     row: 'top',
   },
   {
@@ -128,19 +134,19 @@ export const CORE_OBJECTIVES: ObjectiveItem[] = [
     impactHighlight:
       '24 rural reading libraries opened and 850+ master craftspeople connected to fair-trade markets.',
     iconName: 'Landmark',
-    accentColor: '#A93B24',
+    accentColor: '#6B2E0D',
     row: 'top',
   },
   {
     id: 'veterans-families',
     number: 6,
-    title: 'Veterans & Their Families',
+    title: 'Veterans & their Families',
     description:
-      'Serving the welfare of Armed Forces veterans, CAPF and CPMF veterans, war widows, and their dependents.',
+      'Serving the welfare of Armed Forces veterans, CAPF and CPMF veterans, war widows, and their dependents through healthcare, education, livelihoods, and VeerSahayata.',
     impactHighlight:
-      '1,650+ Veer Nari households and ex-servicemen families assisted with education grants and transition careers.',
+      '1,650+ Veer Nari households and ex-servicemen families assisted with education grants, rehabilitation, and transition careers.',
     iconName: 'ShieldCheck',
-    accentColor: '#2B5B6C',
+    accentColor: '#8A3F14',
     row: 'top',
   },
   {
@@ -152,7 +158,7 @@ export const CORE_OBJECTIVES: ObjectiveItem[] = [
     impactHighlight:
       '420+ grassroots athletes supported with coaching, nutrition, and adaptive Paralympic equipment.',
     iconName: 'Trophy',
-    accentColor: '#C57B27',
+    accentColor: '#8A3F14',
     row: 'bottom',
   },
   {
@@ -164,7 +170,7 @@ export const CORE_OBJECTIVES: ObjectiveItem[] = [
     impactHighlight:
       '3,800+ dignified micro-enterprise livelihoods generated across textiles, food processing, and services.',
     iconName: 'Briefcase',
-    accentColor: '#1E563F',
+    accentColor: '#2F5E43',
     row: 'bottom',
   },
   {
@@ -176,7 +182,7 @@ export const CORE_OBJECTIVES: ObjectiveItem[] = [
     impactHighlight:
       '380+ gram panchayats and urban settlements partnered on clean water, sanitation, and civic infrastructure.',
     iconName: 'Sprout',
-    accentColor: '#2D6A52',
+    accentColor: '#2F5E43',
     row: 'bottom',
   },
   {
@@ -188,7 +194,7 @@ export const CORE_OBJECTIVES: ObjectiveItem[] = [
     impactHighlight:
       '52 community Yoga & Ayurveda wellness centres serving preventive holistic care in underserved districts.',
     iconName: 'Flower2',
-    accentColor: '#4B7F47',
+    accentColor: '#2F5E43',
     row: 'bottom',
   },
   {
@@ -200,253 +206,168 @@ export const CORE_OBJECTIVES: ObjectiveItem[] = [
     impactHighlight:
       '9,400+ citizens assisted through legal literacy clinics, identity documentation drives, and safety networks.',
     iconName: 'HandHeart',
-    accentColor: '#C84B31',
+    accentColor: '#8A3F14',
     row: 'bottom',
   },
 ];
 
 export const ETHOS_VALUES = [
   {
-    title: 'Dignity First',
+    title: 'Dignity first',
     desc: 'We treat every artisan, student, elder, and veteran as an equal partner—never as a passive recipient.',
   },
   {
-    title: 'Grassroots Partnership',
+    title: 'Grassroots partnership',
     desc: 'Village committees, self-help groups, and local teachers co-design and lead local operations.',
   },
   {
-    title: 'Radical Transparency',
+    title: 'Radical transparency',
     desc: 'Open audited financials, 80G accountability, and direct traceability from contribution to field outcome.',
   },
   {
-    title: 'Inclusive Growth',
+    title: 'Inclusive growth',
     desc: 'Prioritising women, widows, differently abled citizens, senior citizens, and marginalised communities.',
   },
 ];
 
-export const STORY_MILESTONES: StoryMilestone[] = [
-  {
-    year: '2014',
-    subtitle: 'The Beginning',
-    heading: 'Listening Before Building',
-    body: 'ANTOGATTVA Foundation began with a simple evening learning circle and mobile nutrition kitchen in three drought-prone blocks of Vidarbha and Bundelkhand. Rather than bringing top-down charity, our founders spent the first year living alongside village elders, teachers, and mothers to understand what truly endures.',
-    quote: 'Dignity is never donated from afar; it grows when communities hold the tools to shape their own tomorrow.',
-    attribution: 'Arvind Menon, Co-Founder & Managing Trustee',
-  },
-  {
-    year: '2017',
-    subtitle: 'Livelihoods & Heritage',
-    heading: 'Weaving Artisan Collectives Into Markets',
-    body: 'Recognising that schooling and healthcare flourish when household incomes are steady, we launched our first 25 women-led Khadi, terracotta, and natural millet cooperatives—eliminating middlemen and returning fair value straight to rural craftspeople and smallholder farmers.',
-    quote: 'When a woman artisan earns with pride, an entire generation of daughters stays in school.',
-    attribution: 'Meera Deshmukh, Co-Founder & Director of Programmes',
-  },
-  {
-    year: '2020',
-    subtitle: 'Standing With Veterans & Rural India',
-    heading: 'Expanding to Eleven Interconnected Pillars',
-    body: 'During nationwide relief efforts, retired Armed Forces and CAPF veterans stepped forward to coordinate last-mile logistics across remote districts. Their partnership inspired our dedicated Veterans & Their Families welfare charter alongside rural sports academies and Ayurveda wellness centres.',
-    quote: 'Service does not end when the uniform is folded—it deepens when we stand beside every citizen in need.',
-    attribution: 'Col. Rajeshwar Singh (Retd.), Chief Mentor – Veterans Welfare',
-  },
-  {
-    year: '2025 & Beyond',
-    subtitle: 'Our Vision Ahead',
-    heading: 'Self-Reliant Gram Swaraj for the Next Decade',
-    body: 'Today, over 2,40,000 lives across 14 Indian states are part of the ANTOGATTVA journey. Our next five-year roadmap deepens watershed conservation, solar-powered village libraries, Paralympic grassroots scouting, and transparent 100% traceable impact reporting.',
-    quote: 'True scale is measured not by how long a village needs us, but by how soon it thrives independently.',
-    attribution: 'ANTOGATTVA Foundation Charter',
-  },
-];
+export const STORY_CONTENT = {
+  heading: 'Our Story',
+  subheading: 'A Young Institution but a Seasoned Mission with a Commitment to Serve.',
+  paragraphs: [
+    'Antogattva Foundation was formally established in March 2024, but the purpose behind it had been taking shape for years. It grew from the collective experience of individuals who had served, led and worked closely with communities across India, particularly in remote, underserved and strategically sensitive regions. Through their engagement with the Armed Forces, educational institutions, young people and vulnerable communities, they repeatedly encountered the same reality: talent and aspiration exist everywhere, but opportunity does not.',
+    'AGF was created to bridge this distance between potential and opportunity. From the outset, the Foundation chose to work where meaningful intervention was needed most. Its early initiatives have supported education, digital literacy, employability and youth development in border and remote regions, working alongside trusted institutions such as the Indian Army. These programmes have demonstrated AGF’s ability to understand complex ground realities, build credible partnerships and translate social intent into structured, measurable action. The Foundation’s projects in Akhnoor and Northeast India reflect this emphasis on disciplined implementation, community engagement and long-term human development.',
+    'Today, AGF is evolving into a multidimensional social-impact organisation working across education, healthcare, livelihoods, renewable energy, rural development, veterans’ welfare, sports, traditional wellness, heritage and human dignity. While its areas of intervention are diverse, they are united by one conviction: lasting change occurs when people are equipped not merely to receive assistance, but to build stronger and more self-reliant futures.',
+    'Our journey may be recent, but our foundations are not. They are rooted in service, strengthened by experience and guided by the values of integrity, inclusion, accountability and nation-building.',
+  ],
+  reports: [
+    { label: 'Annual Project Report, Akhnoor (PDF)', region: 'Akhnoor' },
+    { label: 'Annual Project Report, NE (PDF)', region: 'Northeast India' },
+  ],
+  timelineHeading: 'This is only the beginning.',
+  timeline: [
+    {
+      date: 'Oct 2023',
+      text: 'Project Spears, an educational upliftment for underserved kids from border areas',
+    },
+    {
+      date: 'Mar 2024',
+      text: 'AGF incorporated as a Section 8 not-for-profit company',
+    },
+    {
+      date: 'Apr 2024',
+      text: '12A and 80G approvals granted; registered for CSR',
+    },
+    {
+      date: 'May 2024',
+      text: 'Project Swarnim, a soft skilling initiative for underprivileged kids from far flung areas',
+    },
+    {
+      date: 'Oct 2024',
+      text: 'NGO DARPAN registration',
+    },
+    {
+      date: 'Aug 2026',
+      text: 'Project Bright Horizon: a solar home lighting initiative for border villages along the IMB',
+    },
+    {
+      date: 'Dec 2026',
+      text: 'Border Prosperity Initiative: Sentinel Harvest and Border Health Mission',
+    },
+  ],
+};
+
+export const LEADERSHIP_CONTENT = {
+  heading: 'The People Behind the Work',
+  subtitle: 'Quiet hands. Lasting work.',
+  paragraphs: [
+    'You will not find a gallery of faces here, and that is deliberate.',
+    'Antogattva Foundation was founded on a conviction we hold to this day: those who do good should not need to be known for it. What matters is the lamp that is lit in a village, the student who clears an examination, the farmer who finally sells at a fair price.',
+    'Behind that work is a small, committed team of founders, directors, advisors and field workers. They bring discipline, patience and years of working with remote communities. They would rather you remember the village than the volunteer.',
+  ],
+  sanskritQuote: '“कर्मण्येवाधिकारस्ते मा फलेषु कदाचन”',
+  quoteTranslation: 'You have a right to your actions, never to the fruit of them.',
+  closingLine: 'The purpose of leadership is not to be seen, but to enable others to shine.',
+};
 
 export const LEADERSHIP_CATEGORIES: LeadershipCategory[] = ['Founders', 'Trustees', 'Mentors', 'Team'];
 
-export const LEADERS: LeaderProfile[] = [
-  {
-    id: 'arvind-menon',
-    name: 'Arvind Menon',
-    role: 'Co-Founder & Managing Trustee',
-    category: 'Founders',
-    bio: 'Two decades in grassroots rural development, watershed restoration, and community-owned enterprise models across Central and Western India.',
-    location: 'New Delhi',
-    image: SITE_IMAGES.leaders.founderMale,
-  },
-  {
-    id: 'meera-deshmukh',
-    name: 'Meera Deshmukh',
-    role: 'Co-Founder & Director of Programmes',
-    category: 'Founders',
-    bio: 'Former educator and textile revivalist championing women’s self-help collectives, foundational literacy, and artisan fair-trade networks.',
-    location: 'Pune',
-    image: SITE_IMAGES.leaders.trusteeFemale,
-  },
-  {
-    id: 'col-rajeshwar-singh',
-    name: 'Col. Rajeshwar Singh (Retd.)',
-    role: 'Founding Advisor – Veterans & Rural Sports',
-    category: 'Founders',
-    bio: 'Decorated Indian Army veteran leading Veer Nari family welfare, CAPF transition mentoring, and rural athletic talent programmes.',
-    location: 'Dehradun',
-    image: SITE_IMAGES.leaders.veteranMentor,
-  },
-  {
-    id: 'dr-kavita-nair',
-    name: 'Dr. Kavita Nair',
-    role: 'Chairperson, Board of Trustees',
-    category: 'Trustees',
-    bio: 'Public health physician specialising in maternal nutrition, preventive rural healthcare, and integrative Ayurveda wellness systems.',
-    location: 'Bengaluru',
-    image: SITE_IMAGES.leaders.trusteeFemale,
-  },
-  {
-    id: 'suresh-kulkarni',
-    name: 'Suresh Kulkarni, FCA',
-    role: 'Treasurer & Audit Compliance Trustee',
-    category: 'Trustees',
-    bio: 'Chartered Accountant overseeing 80G/12A statutory governance, CSR impact audits, and open financial stewardship.',
-    location: 'Mumbai',
-    image: SITE_IMAGES.leaders.founderMale,
-  },
-  {
-    id: 'ananya-sharma-trustee',
-    name: 'Adv. Nandini Rao',
-    role: 'Trustee – Human Rights & Legal Aid',
-    category: 'Trustees',
-    bio: 'Constitutional and civic rights advocate guiding community legal literacy clinics and senior citizen dignity programmes.',
-    location: 'Hyderabad',
-    image: SITE_IMAGES.leaders.programLead,
-  },
-  {
-    id: 'brig-harpreet-gill',
-    name: 'Brig. Harpreet S. Gill (Retd.)',
-    role: 'Senior Mentor – Armed Forces & CAPF Welfare',
-    category: 'Mentors',
-    bio: 'Mentors veteran resettlement clusters and guides youth discipline and rural Olympic/Paralympic coaching hubs.',
-    location: 'Chandigarh',
-    image: SITE_IMAGES.leaders.veteranMentor,
-  },
-  {
-    id: 'prof-raghavendra-iyer',
-    name: 'Prof. Raghavendra Iyer',
-    role: 'Ecological & Agroforestry Mentor',
-    category: 'Mentors',
-    bio: 'Soil scientist advising our native seed banks, regenerative millet farming cooperatives, and micro-watershed engineering.',
-    location: 'Coimbatore',
-    image: SITE_IMAGES.leaders.founderMale,
-  },
-  {
-    id: 'vaidya-sunita-joshi',
-    name: 'Dr. Sunita Joshi (BAMS)',
-    role: 'Mentor – Traditional Medicine & Yoga',
-    category: 'Mentors',
-    bio: 'Ayurvedic practitioner designing community preventive health modules and medicinal herb cultivation for rural families.',
-    location: 'Rishikesh',
-    image: SITE_IMAGES.leaders.trusteeFemale,
-  },
-  {
-    id: 'ananya-sharma',
-    name: 'Ananya Sharma',
-    role: 'Head of Field Operations & Livelihoods',
-    category: 'Team',
-    bio: 'Leads 140+ women artisan cooperatives, quality curation for the ANTOGATTVA Craft Collective, and rural enterprise training.',
-    location: 'Jaipur',
-    image: SITE_IMAGES.leaders.programLead,
-  },
-  {
-    id: 'rohit-verma',
-    name: 'Vikramaditya Joshi',
-    role: 'Lead – CSR Partnerships & Impact Monitoring',
-    category: 'Team',
-    bio: 'Coordinates corporate social responsibility programmes, quarterly beneficiary verification, and SDG outcome reporting.',
-    location: 'New Delhi',
-    image: SITE_IMAGES.leaders.founderMale,
-  },
-  {
-    id: 'devika-patel',
-    name: 'Devika Patel',
-    role: 'Coordinator – Education & Village Libraries',
-    category: 'Team',
-    bio: 'Manages 24 rural community libraries, teacher fellowships, and inclusive learning kits for differently abled children.',
-    location: 'Ahmedabad',
-    image: SITE_IMAGES.leaders.trusteeFemale,
-  },
-];
+export const LEADERS: LeaderProfile[] = [];
 
 export const GOVERNANCE_ITEMS: GovernanceItem[] = [
   {
     id: 'transparency',
     title: 'Transparency & 80G/12A',
-    badge: '88.4% Direct Spend',
+    badge: '12A / 80G Approved',
     summary:
       'Every rupee is audited independently and eligible for 50% tax deduction under Section 80G of the Income Tax Act, 1961.',
     modalSubtitle: 'Statutory Tax Exemption & Financial Accountability',
     details: [
-      'ANTOGATTVA Foundation is a registered non-profit public charitable trust holding valid 12A and 80G approvals from the Income Tax Department of India.',
-      '88.4% of total annual expenditure flows directly into grassroots field programmes, artisan raw materials, scholarships, and healthcare delivery—keeping administrative overheads strictly below 11.6%.',
-      'All donors receive instant digital 80G tax receipts along with Form 10BE statements filed annually with the Income Tax portal.',
+      'Antogattva Foundation is a registered Section 8 not-for-profit company holding valid 12A/12B and 80G approvals from the Income Tax Department of India, valid through March 2031.',
+      'Every project is measured, reported, and open to scrutiny so donors and institutional partners can trace their contribution to verified field outcomes.',
+      'All donors receive official digital 80G tax receipts along with Form 10BE statements filed annually.',
     ],
     keyFacts: [
-      { label: '80G Registration', value: FOUNDATION_INFO.reg80G },
-      { label: '12A Registration', value: FOUNDATION_INFO.reg12A },
-      { label: 'Programme Allocation', value: '88.4% Direct Field Spend' },
-      { label: 'Independent Audit', value: 'FY 2025–26 Unqualified Opinion' },
+      { label: 'Charitable Registration (12A/12B)', value: 'ABACA3913A26BL01' },
+      { label: 'Tax-Deductible Approval (80G)', value: 'ABACA3913A26BL02' },
+      { label: 'Validity', value: 'Through March 2031' },
+      { label: 'Registered Entity', value: 'Section 8 Non-Profit Organisation' },
     ],
   },
   {
     id: 'partners-csr',
-    title: 'Partners & CSR Affiliations',
-    badge: 'MCA CSR-1 Approved',
+    title: 'Partners & CSR',
+    badge: 'CSR-1 Registered',
     summary:
-      'CSR-1 registered implementing partner collaborating with Indian corporates, gram panchayats, and veteran welfare boards.',
+      'CSR-1 registered implementing partner collaborating with the Indian Armed Forces, corporates, and grassroots institutions.',
     modalSubtitle: 'Corporate Social Responsibility & Institutional Alliances',
     details: [
-      'Registered on the Ministry of Corporate Affairs (MCA) portal with CSR-1 approval to execute Schedule VII CSR mandates seamlessly across all 11 focus objectives.',
-      'We partner with state rural livelihood missions, Zila Sainik Boards, district sports authorities, and over 28 corporate CSR foundations to co-design measurable, multi-year interventions.',
-      'Dedicated quarterly utilisation certificates, geo-tagged site progress logs, and third-party social return evaluations are furnished to every institutional partner.',
+      'Registered on the Ministry of Corporate Affairs (MCA) portal with CSR-1 approval (CSR00071322) to execute Schedule VII CSR mandates across our 11 focus objectives.',
+      'We partner closely with the Indian Army, border communities, government institutions, and corporate CSR partners across Akhnoor, Northeast India, and remote districts.',
+      'Dedicated utilisation certificates, ground progress reports, and impact evaluations are furnished to every institutional partner.',
     ],
     keyFacts: [
       { label: 'MCA CSR-1 ID', value: FOUNDATION_INFO.csrReg },
-      { label: 'Active CSR Partners', value: '28 Corporate & Philanthropic Allies' },
-      { label: 'Village Panchayats', value: '380+ Grassroots Collaborations' },
+      { label: 'NGO Darpan ID', value: FOUNDATION_INFO.darpanId },
+      { label: 'Key Focus Regions', value: 'Akhnoor, Northeast & Border Villages' },
       { label: 'Schedule VII Alignment', value: '100% Compliant Across 11 Pillars' },
     ],
   },
   {
     id: 'news-media',
-    title: 'News & Media',
-    badge: 'Field Dispatches',
+    title: 'Annual Project Reports & Field Dispatches',
+    badge: 'Field Reports',
     summary:
-      'Stories from the field—featuring women master weavers, rural Paralympic medallists, and watershed revival across India.',
-    modalSubtitle: 'Recent Recognition & Field Dispatches',
+      'Stories and verified project reports from Akhnoor, Northeast India, border villages, and youth skilling initiatives.',
+    modalSubtitle: 'Field Programmes & Project Reports',
     details: [
-      'National Grassroots Impact Recognition (2025): Honoured for rejuvenating 64 community ponds and introducing solar cold-storage units for smallholder millet growers.',
-      'Artisan Revival Feature: Over 850 traditional Khadi spinners, Bastar Dokra metalworkers, and clay potters recorded a 2.4x rise in household income through direct collective sales.',
-      'Rural Sports Milestone: Twelve young athletes trained at ANTOGATTVA district grounds qualified for state and national para-athletics and archery championships.',
+      'Project Spears (Oct 2023): Educational upliftment for underserved children from border areas.',
+      'Project Swarnim (May 2024): Soft skilling and employability initiative for underprivileged youth from far-flung areas.',
+      'Project Bright Horizon (Aug 2026) & Border Prosperity Initiative (Dec 2026): Solar home lighting along the IMB, Sentinel Harvest, and Border Health Mission.',
     ],
     keyFacts: [
-      { label: 'States Covered', value: '14 Indian States' },
-      { label: 'Artisan Income Uplift', value: '2.4x Average Household Growth' },
-      { label: 'Rural Libraries', value: '24 Community Reading Centres' },
-      { label: 'Press Inquiries', value: 'media@antogattvafoundation.org' },
+      { label: 'Akhnoor Report', value: 'Annual Project Report, Akhnoor (PDF)' },
+      { label: 'Northeast Report', value: 'Annual Project Report, NE (PDF)' },
+      { label: 'Incorporated', value: 'March 2024 (Section 8)' },
+      { label: 'Contact', value: FOUNDATION_INFO.phone },
     ],
   },
   {
     id: 'compliance-reports',
     title: 'Compliance & Reports',
-    badge: 'NITI Aayog Darpan',
+    badge: 'NGO Darpan Verified',
     summary:
-      'Access our annual impact reports, audited balance sheets, Darpan registration, and safeguarding governance charters.',
-    modalSubtitle: 'Open Governance & Annual Public Disclosures',
+      'Access our Section 8 incorporation, 12A/12B, 80G, CSR-1, and NGO Darpan registrations and governance charters.',
+    modalSubtitle: 'Open Governance & Statutory Disclosures',
     details: [
-      'Registered on NITI Aayog’s NGO Darpan portal with complete trustee KYC, annual activity disclosures, and zero-tolerance child & community safeguarding policies.',
-      'Our Annual Impact & Financial Reports detail beneficiary demographics, district-wise fund deployment, and independent audit notes in plain, accessible language.',
-      'Board meetings are convened quarterly with independent trustees overseeing procurement ethics, grievance redressal, and data privacy.',
+      'Registered on NITI Aayog’s NGO Darpan portal (KA/2024/0405969) with complete statutory disclosures and safeguarding governance.',
+      'Headquartered in Basaveshwaranagar, Bengaluru, Karnataka, operating programmes across border, remote, and underserved communities in India.',
+      'Board governance oversees procurement ethics, independent verification, and community accountability.',
     ],
     keyFacts: [
-      { label: 'NITI Aayog Darpan ID', value: FOUNDATION_INFO.darpanId },
-      { label: 'Latest Annual Report', value: 'FY 2025–26 Published' },
-      { label: 'Board Governance', value: '7 Independent Honorary Trustees' },
-      { label: 'Safeguarding Policy', value: 'POSH & Child Protection Certified' },
+      { label: 'NGO Darpan ID', value: FOUNDATION_INFO.darpanId },
+      { label: '12A / 12B Reg', value: 'ABACA3913A26BL01' },
+      { label: '80G Approval', value: 'ABACA3913A26BL02 (Through Mar 2031)' },
+      { label: 'CSR-1 ID', value: FOUNDATION_INFO.csrReg },
     ],
   },
 ];
@@ -568,15 +489,16 @@ export const LEGAL_POLICIES: Record<
   }
 > = {
   '80g': {
-    title: '80G & 12A Tax Exemption Policy',
+    title: '80G & 12A/12B Tax Exemption Policy',
     subtitle: 'Income Tax Act, 1961 Compliance',
     paragraphs: [
-      `All voluntary contributions made to ${FOUNDATION_INFO.name} by Indian residents are eligible for a 50% income tax deduction under Section 80G of the Income Tax Act, 1961.`,
+      `All voluntary contributions made to ${FOUNDATION_INFO.displayName} by Indian residents are eligible for a 50% income tax deduction under Section 80G of the Income Tax Act, 1961 (valid through March 2031).`,
       'Upon completion of a donation, an official digital receipt quoting our 80G Unique Registration Number and your PAN (where provided) is issued for filing Form 10BE tax claims.',
     ],
     facts: [
-      { label: '80G URN', value: FOUNDATION_INFO.reg80G },
-      { label: '12A URN', value: FOUNDATION_INFO.reg12A },
+      { label: 'Charitable Reg (12A/12B)', value: 'ABACA3913A26BL01' },
+      { label: '80G Approval', value: 'ABACA3913A26BL02' },
+      { label: 'Validity', value: 'Through March 2031' },
       { label: 'MCA CSR-1', value: FOUNDATION_INFO.csrReg },
     ],
   },
@@ -584,12 +506,12 @@ export const LEGAL_POLICIES: Record<
     title: 'Donor & Supporter Privacy Policy',
     subtitle: 'Data Stewardship & Confidentiality',
     paragraphs: [
-      `${FOUNDATION_INFO.name} collects donor and artisan-shop customer information solely to issue statutory 80G receipts, fulfil artisan deliveries, and share requested impact updates.`,
-      'We never sell, rent, or trade donor contact records or PAN details with third-party marketers. All records are stored strictly for statutory audit compliance.',
+      `${FOUNDATION_INFO.displayName} collects donor, VeerSahayata applicant, and supporter information solely to issue statutory 80G receipts, assess welfare requests confidentially, and share requested impact updates.`,
+      'We never sell, rent, or trade donor or veteran contact records or PAN details with third-party marketers. All records are stored strictly for statutory audit compliance.',
     ],
     facts: [
-      { label: 'Grievance Officer', value: 'trust@antogattvafoundation.org' },
-      { label: 'Data Retention', value: 'Statutory 7-Year Audit Window' },
+      { label: 'Contact', value: FOUNDATION_INFO.email },
+      { label: 'Data Retention', value: 'Statutory Audit Window' },
     ],
   },
   refund: {
@@ -597,11 +519,11 @@ export const LEGAL_POLICIES: Record<
     subtitle: 'Transparent Financial Governance',
     paragraphs: [
       'Contributions to grassroots programmes are committed rapidly to field partners; however, if an erroneous or duplicate transaction occurs, donors may write to us within 7 working days of the transaction date.',
-      'Verified duplicate or erroneous donations are refunded within 10 business days to the original payment method upon review by our audit trustee.',
+      'Verified duplicate or erroneous donations are refunded within 10 business days to the original payment method upon review.',
     ],
     facts: [
       { label: 'Support Desk', value: FOUNDATION_INFO.email },
-      { label: 'Response Window', value: 'Within 48 Business Hours' },
+      { label: 'Phone', value: FOUNDATION_INFO.phone },
     ],
   },
 };
