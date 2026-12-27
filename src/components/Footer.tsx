@@ -71,6 +71,8 @@ export function Footer({ onNavigate }: FooterProps) {
                 { label: 'About us', route: '/' as const, section: 'about' },
                 { label: 'Our 11 objectives', route: '/' as const, section: 'objectives' },
                 { label: 'Our story', route: '/' as const, section: 'story' },
+                { label: 'Gallery', route: '/' as const, section: 'gallery' },
+                { label: 'Artisan Store', route: '/shop' as const },
                 { label: 'Leadership', route: '/' as const, section: 'leadership' },
                 { label: 'Donate', route: '/donate' as const },
               ].map((link) => (

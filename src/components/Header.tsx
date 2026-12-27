@@ -100,10 +100,11 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
             <BrandMark />
           </a>
 
-          <nav aria-label="Main" className="hidden lg:flex items-center gap-[26px]">
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-[22px]">
             {NAV_LINKS.map((item) => {
               const isActive =
                 (item.route === '/donate' && currentRoute === '/donate') ||
+                (item.route === '/shop' && currentRoute === '/shop') ||
                 (currentRoute === '/' && item.sectionId && activeSection === item.sectionId);
               return (
                 <a
