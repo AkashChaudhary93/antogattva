@@ -1275,12 +1275,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section className="relative overflow-hidden bg-gradient-to-b from-[#F4ECE0] via-[#FAF4E8] to-[#F3EBE0] py-14 sm:py-20 lg:py-24 border-y border-[#E6D8C9]">
         {/* Top honour-ribbon hairline */}
         <div
-          className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#8A3F14] via-[#E5BE66] to-[#2F5E43]"
+          className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#8A3F14] via-[#E5BE66] to-[#6B2E0D]"
           aria-hidden="true"
         />
         {/* Subtle decorative radial glow */}
         <div
-          className="pointer-events-none absolute -top-28 right-1/4 w-[460px] h-[460px] rounded-full bg-[#2F5E43]/[0.05] blur-3xl"
+          className="pointer-events-none absolute -top-28 right-1/4 w-[460px] h-[460px] rounded-full bg-[#8A3F14]/[0.05] blur-3xl"
           aria-hidden="true"
         />
 
@@ -1303,7 +1303,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   />
                 </div>
                 <div className="border-l border-[#E6D8C9] pl-3">
-                  <span className="block text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#2F5E43]">
+                  <span className="block text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#2A1A10]">
                     08 · VeerNXT × Antogattva Foundation
                   </span>
                   <span className="block text-[11.5px] italic text-[#8A3F14] font-medium">
@@ -1335,9 +1335,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 ].map((area) => (
                   <span
                     key={area}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E6D8C9] text-[#224632] text-[11.5px] sm:text-xs font-semibold shadow-[0_1px_2px_rgba(42,26,16,0.03)]"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E6D8C9] text-[#2A1A10] text-[11.5px] sm:text-xs font-semibold shadow-[0_1px_2px_rgba(42,26,16,0.03)]"
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5E43] shrink-0" aria-hidden="true" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#8A3F14] shrink-0" aria-hidden="true" />
                     <span>{area}</span>
                   </span>
                 ))}
@@ -1360,12 +1360,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
             </div>
 
-            {/* Distinct framed card with forest header band */}
+            {/* Distinct framed card with burnt-sienna / espresso header band */}
             <div className="lg:col-span-5 fx-r">
               <div className="rounded-2xl bg-white border border-[#2A1A10]/10 shadow-[0_4px_12px_rgba(42,26,16,0.04),0_16px_36px_rgba(42,26,16,0.07)] overflow-hidden">
-                <div className="bg-gradient-to-r from-[#1D3E2C] to-[#28533B] px-5 sm:px-6 py-4 text-white flex items-center justify-between gap-3">
+                <div className="bg-gradient-to-r from-[#8A3F14] via-[#73320F] to-[#2A1A10] px-5 sm:px-6 py-4 text-white flex items-center justify-between gap-3">
                   <div>
-                    <span className="block text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#E5BE66]">
+                    <span className="block text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#F3C87B]">
                       Dedicated Welfare Desk
                     </span>
                     <span className="block font-hd font-bold text-base sm:text-lg mt-0.5">
@@ -1373,7 +1373,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     </span>
                   </div>
                   <span className="w-9 h-9 rounded-full bg-white/10 border border-white/15 grid place-items-center shrink-0">
-                    <Shield className="w-4 h-4 text-[#E5BE66]" aria-hidden="true" />
+                    <Shield className="w-4 h-4 text-[#F3C87B]" aria-hidden="true" />
                   </span>
                 </div>
 
@@ -1394,7 +1394,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </div>
 
                   <div className="py-4 flex items-start gap-3.5">
-                    <span className="w-9 h-9 rounded-xl bg-[#E6EFE9] border border-[#2F5E43]/15 text-[#2F5E43] grid place-items-center shrink-0 mt-0.5">
+                    <span className="w-9 h-9 rounded-xl bg-[#F5E8DC] border border-[#E6D8C9] text-[#6B2E0D] grid place-items-center shrink-0 mt-0.5">
                       <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                     </span>
                     <div>
@@ -1433,7 +1433,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <h3 className="font-hd font-bold text-lg sm:text-xl text-[#2A1A10]">
                 How VeerSahayata assistance works
               </h3>
-              <span className="text-xs font-semibold text-[#2F5E43]">
+              <span className="text-xs font-semibold text-[#8A3F14]">
                 Simple · Transparent · Paperwork-light
               </span>
             </div>
@@ -1459,7 +1459,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   key={item.step}
                   className="rounded-xl bg-white/90 border border-[#E6D8C9] p-4 sm:p-5 flex items-start gap-3.5 shadow-[0_1px_2px_rgba(42,26,16,0.03)]"
                 >
-                  <span className="w-8 h-8 rounded-lg bg-[#224632] text-[#E5BE66] font-hd font-bold text-sm grid place-items-center shrink-0">
+                  <span className="w-8 h-8 rounded-lg bg-[#8A3F14] text-[#FAF4E8] font-hd font-bold text-sm grid place-items-center shrink-0">
                     {item.step}
                   </span>
                   <div>
