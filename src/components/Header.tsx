@@ -45,7 +45,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
       setActiveSection(null);
       return;
     }
-    const ids = ['about', 'objectives', 'story', 'leadership', 'contact'];
+    const ids = ['about', 'objectives', 'story', 'gallery', 'leadership', 'contact'];
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

@@ -79,6 +79,7 @@ export const NAV_LINKS: { label: string; route: '/' | '/donate'; sectionId?: str
   { label: 'About', route: '/', sectionId: 'about' },
   { label: 'Objectives', route: '/', sectionId: 'objectives' },
   { label: 'Our story', route: '/', sectionId: 'story' },
+  { label: 'Gallery', route: '/', sectionId: 'gallery' },
   { label: 'Leadership', route: '/', sectionId: 'leadership' },
   { label: 'Donate', route: '/donate' },
   { label: 'Contact', route: '/', sectionId: 'contact' },

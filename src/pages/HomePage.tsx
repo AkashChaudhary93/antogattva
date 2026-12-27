@@ -5,8 +5,11 @@ import {
   ArrowUpRight,
   Award,
   Briefcase,
+  Camera,
   CheckCircle2,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   Eye,
   FileSpreadsheet,
@@ -18,12 +21,14 @@ import {
   Home as HomeIcon,
   Landmark,
   Leaf,
+  Maximize2,
   Scale,
   Shield,
   ShieldCheck,
   Sparkles,
   Trophy,
   Users,
+  X,
 } from 'lucide-react';
 import {
   ABOUT_PARAGRAPHS,
@@ -76,6 +81,112 @@ const PHOTO_STRIP = [
   { src: SITE_IMAGES.field.solarVillage, alt: 'Solar panels powering hillside village homes', label: 'Solar-Powered Homes', region: 'Rural Electrification' },
   { src: SITE_IMAGES.field.diwaliScholars, alt: 'Students celebrating Diwali together with rangoli', label: 'Festival of Light', region: 'Residential Scholars' },
   { src: SITE_IMAGES.field.youthSession, alt: 'Interactive student mentoring and community dining hall', label: 'Residential Learning', region: 'Holistic Support' },
+];
+
+type GalleryCategory = 'All' | 'Youth & Education' | 'Armed Forces & Community' | 'Clean Solar Energy';
+
+interface GalleryPhoto {
+  src: string;
+  alt: string;
+  title: string;
+  subtitle: string;
+  category: Exclude<GalleryCategory, 'All'>;
+  featured?: boolean;
+}
+
+const GALLERY_CATEGORIES: GalleryCategory[] = [
+  'All',
+  'Youth & Education',
+  'Armed Forces & Community',
+  'Clean Solar Energy',
+];
+
+const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    src: SITE_IMAGES.field.hillsideMarch,
+    alt: 'Students from remote Northeast border villages marching along a misty hill road with Indian flags',
+    title: 'Border Village Youth March',
+    subtitle: 'Northeast Frontier · Student Outreach',
+    category: 'Armed Forces & Community',
+    featured: true,
+  },
+  {
+    src: SITE_IMAGES.field.projectDeepak,
+    alt: 'Project Deepak scholars in traditional Northeast attire standing beneath the preparatory banner',
+    title: 'Project Deepak Scholars',
+    subtitle: 'Entrance Exam & Career Mentorship',
+    category: 'Youth & Education',
+  },
+  {
+    src: SITE_IMAGES.field.rakhiArmedForces,
+    alt: 'Students tying Rakhi to Armed Forces personnel during a community celebration',
+    title: 'Raksha Bandhan with Soldiers',
+    subtitle: 'Armed Forces & Citizen Bond',
+    category: 'Armed Forces & Community',
+  },
+  {
+    src: SITE_IMAGES.field.mountainSolar,
+    alt: 'Solar micro-grid panels installed overlooking mountain ranges under Project Bright Horizon',
+    title: 'Mountain Solar Micro-Grid',
+    subtitle: 'Project Bright Horizon · Clean Energy',
+    category: 'Clean Solar Energy',
+  },
+  {
+    src: SITE_IMAGES.field.tricolourScholars,
+    alt: 'Students lined up in uniform holding Indian tricolour flags in a lush green village',
+    title: 'Independence Day Parade',
+    subtitle: 'Border Area School Programme',
+    category: 'Youth & Education',
+  },
+  {
+    src: SITE_IMAGES.field.harGharTiranga,
+    alt: 'Har Ghar Tiranga celebration with youth scholars and Assam Rifles',
+    title: 'Har Ghar Tiranga',
+    subtitle: 'Assam Rifles · Community Unity',
+    category: 'Armed Forces & Community',
+  },
+  {
+    src: SITE_IMAGES.field.solarVillage,
+    alt: 'Hillside rural homes equipped with rooftop solar panels',
+    title: 'Solar-Electrified Village',
+    subtitle: 'Last-Mile Rural Electrification',
+    category: 'Clean Solar Energy',
+  },
+  {
+    src: SITE_IMAGES.field.riverMentorship,
+    alt: 'Scholars and mentors together by a mountain stream in the rain',
+    title: 'Field Mentorship Retreat',
+    subtitle: 'Northeast Youth Fellowship',
+    category: 'Youth & Education',
+  },
+  {
+    src: SITE_IMAGES.field.armyCommunity,
+    alt: 'Indian Army personnel and youth group gathered at a local community temple',
+    title: 'Grassroots Partnership',
+    subtitle: 'Indian Army · Local Community',
+    category: 'Armed Forces & Community',
+  },
+  {
+    src: SITE_IMAGES.field.rooftopSolar,
+    alt: 'Village rooftop solar installation with children playing in the courtyard',
+    title: 'Rooftop Solar for Homes',
+    subtitle: 'Clean Energy & Study Lighting',
+    category: 'Clean Solar Energy',
+  },
+  {
+    src: SITE_IMAGES.field.diwaliScholars,
+    alt: 'Residential students celebrating Diwali together with colourful rangoli',
+    title: 'Diwali with Residential Scholars',
+    subtitle: 'Community & Cultural Belonging',
+    category: 'Youth & Education',
+  },
+  {
+    src: SITE_IMAGES.field.youthSession,
+    alt: 'Students and mentors seated together in an interactive residential learning hall',
+    title: 'Residential Learning Hall',
+    subtitle: 'Holistic Youth Support',
+    category: 'Youth & Education',
+  },
 ];
 
 const BENTO_STYLES: Record<string, string> = {
@@ -145,6 +256,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const [activeGovernance, setActiveGovernance] = useState<GovernanceItem | null>(null);
   const [showTop, setShowTop] = useState(false);
   const [storyExpanded, setStoryExpanded] = useState(false);
+  const [galleryCategory, setGalleryCategory] = useState<GalleryCategory>('All');
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   const [newsletterName, setNewsletterName] = useState('');
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -235,6 +348,28 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const orderedObjectives = BENTO_ORDER.map(
     (id) => CORE_OBJECTIVES.find((o) => o.id === id)!
   ).filter(Boolean);
+
+  const filteredGallery =
+    galleryCategory === 'All'
+      ? GALLERY_PHOTOS
+      : GALLERY_PHOTOS.filter((p) => p.category === galleryCategory);
+
+  useEffect(() => {
+    if (lightboxIdx === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIdx(null);
+      if (e.key === 'ArrowRight') {
+        setLightboxIdx((i) => (i === null ? null : (i + 1) % filteredGallery.length));
+      }
+      if (e.key === 'ArrowLeft') {
+        setLightboxIdx((i) =>
+          i === null ? null : (i - 1 + filteredGallery.length) % filteredGallery.length
+        );
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxIdx, filteredGallery.length]);
 
   const handleNewsletterSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -836,6 +971,105 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
+      {/* FIELD PHOTO GALLERY */}
+      <section
+        id="gallery"
+        className="bg-[#FAF4E8] border-y border-[#E6D8C9] py-14 sm:py-20 lg:py-28 scroll-mt-18"
+      >
+        <div className="wrap">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 fx-u">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.22em] text-[#2F5E43] mb-2">
+                <Camera className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>From the Field</span>
+              </p>
+              <h2 className="font-hd font-extrabold text-[clamp(28px,4vw,46px)] text-[#2A1A10]">
+                Real moments, real ground impact
+              </h2>
+              <p className="text-[#6E5A4F] mt-2 text-[14.5px] sm:text-base">
+                Photographs from our border village classrooms, solar micro-grid installations, and
+                community partnerships with the Armed Forces. Tap any photo to view full screen.
+              </p>
+            </div>
+
+            {/* Category filter pills */}
+            <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 sm:flex-wrap sm:overflow-visible">
+              {GALLERY_CATEGORIES.map((cat) => {
+                const active = galleryCategory === cat;
+                const count =
+                  cat === 'All'
+                    ? GALLERY_PHOTOS.length
+                    : GALLERY_PHOTOS.filter((p) => p.category === cat).length;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      setGalleryCategory(cat);
+                      setLightboxIdx(null);
+                    }}
+                    className={`shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-semibold border transition-all cursor-pointer ${
+                      active
+                        ? 'bg-[#224632] text-white border-[#224632] shadow-sm'
+                        : 'bg-white text-[#2A1A10] border-[#E6D8C9] hover:border-[#8A3F14]/50 hover:text-[#8A3F14]'
+                    }`}
+                  >
+                    {cat} <span className={active ? 'text-white/75' : 'text-[#6E5A4F]'}>({count})</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-7 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+            {filteredGallery.map((photo, idx) => {
+              const isHeroTile = galleryCategory === 'All' && idx === 0;
+              return (
+                <button
+                  key={`${galleryCategory}-${photo.src}`}
+                  type="button"
+                  onClick={() => setLightboxIdx(idx)}
+                  className={`group relative overflow-hidden rounded-xl sm:rounded-2xl border border-[#E6D8C9] bg-[#1D1410] text-left cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 ${
+                    isHeroTile
+                      ? 'col-span-2 lg:col-span-2 lg:row-span-2 aspect-[16/10] lg:aspect-auto lg:min-h-[380px]'
+                      : 'aspect-[4/3]'
+                  }`}
+                >
+                  <SafeImage
+                    src={photo.src}
+                    alt={photo.alt}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-[#140D09]/85 via-[#140D09]/15 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-300"
+                    aria-hidden="true"
+                  />
+                  <span
+                    className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-white grid place-items-center opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200"
+                    aria-hidden="true"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  </span>
+                  <div className="absolute bottom-0 inset-x-0 p-3 sm:p-4 text-white">
+                    <span className="inline-block text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#E5BE66]">
+                      {photo.category}
+                    </span>
+                    <h3
+                      className={`font-hd font-bold leading-snug mt-0.5 text-white ${
+                        isHeroTile ? 'text-base sm:text-2xl' : 'text-[13.5px] sm:text-[16px]'
+                      }`}
+                    >
+                      {photo.title}
+                    </h3>
+                    <p className="hidden sm:block text-xs text-white/75 mt-0.5">{photo.subtitle}</p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* LEADERSHIP — THE PEOPLE BEHIND THE WORK */}
       <section id="leadership" className="py-14 sm:py-20 lg:py-28 scroll-mt-18 bg-white">
         <div className="wrap grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-center">
@@ -1055,6 +1289,80 @@ export function HomePage({ onNavigate }: HomePageProps) {
       >
         <ArrowUp className="w-4 h-4" aria-hidden="true" />
       </button>
+
+      {lightboxIdx !== null && filteredGallery[lightboxIdx] && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={filteredGallery[lightboxIdx].title}
+          onClick={() => setLightboxIdx(null)}
+          className="fixed inset-0 z-50 bg-[#140D09]/92 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8 animate-fade-in"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-5xl flex flex-col items-center"
+          >
+            {/* Top bar */}
+            <div className="w-full flex items-center justify-between text-white/80 text-xs sm:text-sm mb-3">
+              <span className="font-semibold text-[#E5BE66]">
+                {filteredGallery[lightboxIdx].category} · {lightboxIdx + 1} / {filteredGallery.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => setLightboxIdx(null)}
+                aria-label="Close photo preview"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white grid place-items-center cursor-pointer transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Image frame with Prev / Next */}
+            <div className="relative w-full rounded-2xl overflow-hidden bg-black/50 border border-white/15 flex items-center justify-center max-h-[72vh]">
+              <SafeImage
+                src={filteredGallery[lightboxIdx].src}
+                alt={filteredGallery[lightboxIdx].alt}
+                className="max-h-[72vh] w-auto max-w-full object-contain"
+              />
+
+              {filteredGallery.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous photo"
+                    onClick={() =>
+                      setLightboxIdx(
+                        (lightboxIdx - 1 + filteredGallery.length) % filteredGallery.length
+                      )
+                    }
+                    className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/60 hover:bg-[#8A3F14] border border-white/20 text-white grid place-items-center cursor-pointer transition-colors"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next photo"
+                    onClick={() => setLightboxIdx((lightboxIdx + 1) % filteredGallery.length)}
+                    className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/60 hover:bg-[#8A3F14] border border-white/20 text-white grid place-items-center cursor-pointer transition-colors"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            {/* Caption */}
+            <div className="w-full mt-3.5 text-center sm:text-left">
+              <h3 className="font-hd font-bold text-lg sm:text-xl text-white">
+                {filteredGallery[lightboxIdx].title}
+              </h3>
+              <p className="text-xs sm:text-sm text-white/75 mt-0.5">
+                {filteredGallery[lightboxIdx].subtitle} — {filteredGallery[lightboxIdx].alt}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {activeGovernance && (
         <InfoModal
