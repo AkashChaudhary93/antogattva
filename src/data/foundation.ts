@@ -80,7 +80,6 @@ export const NAV_LINKS: { label: string; route: '/' | '/donate' | '/shop'; secti
   { label: 'Objectives', route: '/', sectionId: 'objectives' },
   { label: 'Our story', route: '/', sectionId: 'story' },
   { label: 'Gallery', route: '/', sectionId: 'gallery' },
-  { label: 'Store', route: '/shop' },
   { label: 'Leadership', route: '/', sectionId: 'leadership' },
   { label: 'Donate', route: '/donate' },
   { label: 'Contact', route: '/', sectionId: 'contact' },
