@@ -15,9 +15,8 @@ import {
   Users,
 } from 'lucide-react';
 import { FOUNDATION_INFO, formatINR } from '../data/foundation';
-import { clearAllVeerCases, fetchVeerCases, upsertVeerCase } from '../lib/supabase';
+import { fetchVeerCases, upsertVeerCase } from '../lib/supabase';
 import {
-  HANDOVER_CARDS,
   VEER_BENEFICIARIES,
   VEER_FORCES,
   VEER_INCOMES,
@@ -134,7 +133,6 @@ export function VeerSahayataPortal() {
   const [activeArea, setActiveArea] = useState<WelfareArea | null>(null);
   const [draft, setDraft] = useState<VeerDraft>({});
   const [cases, setCases] = useState<VeerCase[]>([]);
-  const [dbSynced, setDbSynced] = useState<'loading' | 'connected' | 'local'>('loading');
   const [selectedCaseId, setSelectedCaseId] = useState<string | null>(null);
   const [lastSubmittedId, setLastSubmittedId] = useState<string | null>(null);
   const [filterStatus, setFilterStatus] = useState<string>('All');
@@ -168,9 +166,6 @@ export function VeerSahayataPortal() {
       if (!active) return;
       if (res.ok) {
         setCases(res.cases);
-        setDbSynced('connected');
-      } else {
-        setDbSynced('local');
       }
     });
     return () => {
@@ -206,55 +201,11 @@ export function VeerSahayataPortal() {
     });
     setPaymentForm({
       method: c.data.mode || VEER_MODES[0],
-      reference: `DEMO-REF-${c.id.slice(-4)}`,
+      reference: '',
       verified: false,
       authorised: false,
     });
     navigatePortal('detail');
-  };
-
-  const fillSample = () => {
-    if (!activeArea) return;
-    if (step === 0) {
-      setDraft((prev) => ({
-        ...prev,
-        name: 'Demo Veteran',
-        force: 'Indian Army',
-        service: 'Ex-serviceman / veteran',
-        beneficiary: 'Self',
-        state: 'Karnataka',
-        sub: activeArea.subOptions[0],
-        q1: `I require assistance with ${activeArea.subOptions[0].toLowerCase()}. This is a fictional demonstration.`,
-        q2: 'Support is required within the next month.',
-      }));
-    } else if (step === 1) {
-      setDraft((prev) => ({
-        ...prev,
-        cost: '30000',
-        covered: '10000',
-        request: '20000',
-        urgency: 'Within 30 days',
-        scheme: 'Partially covered',
-        income: '₹15,000 to ₹30,000',
-        context: 'Fictional household circumstances for demonstration.',
-      }));
-    } else if (step === 2) {
-      setDraft((prev) => ({
-        ...prev,
-        doc0: true,
-        doc1: true,
-        serviceProof: true,
-        mode: 'Direct payment to provider',
-        provider: 'Demo Provider',
-      }));
-    } else if (step === 3) {
-      setDraft((prev) => ({
-        ...prev,
-        truth: true,
-        consent: true,
-        terms: true,
-      }));
-    }
   };
 
   const handleApplySubmit = (e: FormEvent) => {
@@ -282,9 +233,7 @@ export function VeerSahayataPortal() {
         approved: 0,
       };
       setCases((prev) => [newCase, ...prev]);
-      void upsertVeerCase(newCase).then((r) => {
-        if (r.ok) setDbSynced('connected');
-      });
+      void upsertVeerCase(newCase);
       setLastSubmittedId(newCase.id);
       setDraft({});
       navigatePortal('track');
@@ -305,53 +254,6 @@ export function VeerSahayataPortal() {
         return updated;
       })
     );
-  };
-
-  const loadSampleCase = () => {
-    const newCase: VeerCase = {
-      id: `VS-${new Date().getFullYear()}-${String(cases.length + 1).padStart(4, '0')}`,
-      areaId: WELFARE_AREAS[0].id,
-      data: {
-        name: 'Demo Veteran',
-        force: 'Indian Navy',
-        service: 'Ex-serviceman / veteran',
-        beneficiary: 'Spouse',
-        state: 'Kerala',
-        sub: WELFARE_AREAS[0].subOptions[0],
-        q1: 'Fictional treatment support request',
-        q2: 'Scheduled treatment',
-        cost: '30000',
-        covered: '10000',
-        request: '20000',
-        urgency: 'Within 7 days',
-        scheme: 'Partially covered',
-        mode: 'Direct payment to provider',
-        doc0: true,
-        serviceProof: true,
-        truth: true,
-        consent: true,
-        terms: true,
-      },
-      status: 'Submitted',
-      log: [{ at: nowFormatted(), text: 'Welfare request submitted.' }],
-      approved: 0,
-    };
-    setCases((prev) => [newCase, ...prev]);
-    void upsertVeerCase(newCase).then((r) => {
-      if (r.ok) setDbSynced('connected');
-    });
-    setLastSubmittedId(newCase.id);
-  };
-
-  const resetDemo = () => {
-    if (window.confirm('Clear all fictional requests in this demo?')) {
-      setCases([]);
-      void clearAllVeerCases();
-      setLastSubmittedId(null);
-      setDraft({});
-      setFilterStatus('All');
-      navigatePortal('admin');
-    }
   };
 
   const handleDecisionSubmit = (e: FormEvent, c: VeerCase) => {
@@ -387,7 +289,7 @@ export function VeerSahayataPortal() {
       updateCase(
         c.id,
         s,
-        `${s} for ${formatINR(n)} by ${authority} (simulated). ${decisionForm.note}`,
+        `${s} for ${formatINR(n)} by ${authority}. ${decisionForm.note}`,
         { approved: n }
       );
     } else {
@@ -401,7 +303,7 @@ export function VeerSahayataPortal() {
     updateCase(
       c.id,
       'Disbursed',
-      `Simulated assistance delivered: ${delivery} (${formatINR(c.approved)}).`,
+      `Assistance delivered: ${delivery} (${formatINR(c.approved)}).`,
       { payment: delivery }
     );
   };
@@ -419,7 +321,6 @@ export function VeerSahayataPortal() {
     { id: 'home', label: 'Welfare portal' },
     { id: 'track', label: 'My requests' },
     { id: 'admin', label: 'AGF desk' },
-    { id: 'guide', label: 'Developer guide' },
   ];
 
   return (
@@ -480,26 +381,6 @@ export function VeerSahayataPortal() {
 
       {/* Portal Main Body */}
       <div className="p-5 sm:p-8">
-        <div className="bg-[#FFF4D9] border border-[#E9D5A3] px-4 py-3 rounded-xl text-xs sm:text-sm text-[#6F5321] mb-6 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <strong>Interactive demonstration.</strong> Use fictional details only. All cases,
-            decisions and payments are simulated in this page.
-          </div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-white/80 text-[#224632] border border-[#E9D5A3]">
-            <span
-              className={`w-2 h-2 rounded-full ${
-                dbSynced === 'connected' ? 'bg-[#2F5E43]' : 'bg-[#C59B43]'
-              }`}
-              aria-hidden="true"
-            />
-            {dbSynced === 'connected'
-              ? 'Supabase Connected'
-              : dbSynced === 'loading'
-              ? 'Connecting to Supabase…'
-              : 'Local Mode (run SQL migration)'}
-          </span>
-        </div>
-
         {/* HOME VIEW */}
         {page === 'home' && (
           <div className="space-y-8">
@@ -1009,13 +890,6 @@ export function VeerSahayataPortal() {
 
                 <div className="flex flex-wrap gap-2.5">
                   <button
-                    type="button"
-                    onClick={fillSample}
-                    className="px-4 py-2.5 rounded-lg text-sm font-semibold bg-white border border-[#224632] text-[#224632] hover:bg-[#E6EFE9] cursor-pointer"
-                  >
-                    Fill fictional example
-                  </button>
-                  <button
                     type="submit"
                     className="px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#224632] text-white hover:bg-[#193526] cursor-pointer"
                   >
@@ -1043,7 +917,7 @@ export function VeerSahayataPortal() {
               <div className="bg-[#EDF3ED] border-l-4 border-[#224632] rounded-r-lg p-4 text-sm text-[#2A1A10]">
                 <strong>Request received: {lastSubmittedId}</strong>
                 <br />
-                Your fictional request is now with the AGF welfare desk.
+                Your welfare request has been submitted to the AGF welfare desk.
               </div>
             )}
 
@@ -1078,7 +952,7 @@ export function VeerSahayataPortal() {
                     )}
 
                     {c.payment && (
-                      <p className="text-sm text-[#2A1A10]">Simulated delivery: {c.payment}</p>
+                      <p className="text-sm text-[#2A1A10]">Delivery recorded: {c.payment}</p>
                     )}
 
                     <CaseTimeline log={c.log} />
@@ -1146,8 +1020,8 @@ export function VeerSahayataPortal() {
                 AGF welfare desk
               </h3>
               <p className="text-sm text-[#6E5A4F]">
-                Simulated case officer, approving authority and finance desk. Real permissions must
-                be separated in production.
+                Review submitted veteran welfare requests, record assessments, and manage
+                disbursements.
               </p>
             </div>
 
@@ -1242,24 +1116,10 @@ export function VeerSahayataPortal() {
             <div className="flex flex-wrap gap-3">
               <button
                 type="button"
-                onClick={loadSampleCase}
-                className="px-4 py-2.5 rounded-lg text-sm font-semibold bg-white border border-[#224632] text-[#224632] hover:bg-[#E6EFE9] cursor-pointer"
-              >
-                Load sample case
-              </button>
-              <button
-                type="button"
                 onClick={() => navigatePortal('track')}
                 className="px-4 py-2.5 rounded-lg text-sm font-semibold bg-white border border-[#224632] text-[#224632] hover:bg-[#E6EFE9] cursor-pointer"
               >
                 Return to applicant view
-              </button>
-              <button
-                type="button"
-                onClick={resetDemo}
-                className="px-4 py-2.5 rounded-lg text-sm font-semibold bg-white border border-[#D6A8A2] text-[#9E3A30] hover:bg-[#FDF2F1] cursor-pointer"
-              >
-                Reset demo
               </button>
             </div>
           </div>
@@ -1418,7 +1278,7 @@ export function VeerSahayataPortal() {
                 className="bg-white border border-[#E6D8C9] rounded-2xl p-5 space-y-4"
               >
                 <h4 className="font-hd text-lg font-bold text-[#2A1A10]">
-                  Finance desk: simulated disbursement
+                  Finance desk: disbursement
                 </h4>
                 <p className="text-sm text-[#2A1A10]">
                   Approved: <strong>{formatINR(selectedCase.approved)}</strong>
@@ -1444,10 +1304,11 @@ export function VeerSahayataPortal() {
                   </label>
 
                   <label className="flex flex-col gap-1.5 text-sm font-semibold text-[#2A1A10]">
-                    Fictional payment / delivery reference *
+                    Payment / delivery reference *
                     <input
                       type="text"
                       required
+                      placeholder="e.g. UTR / receipt reference"
                       value={paymentForm.reference}
                       onChange={(e) =>
                         setPaymentForm({ ...paymentForm, reference: e.target.value })
@@ -1480,7 +1341,7 @@ export function VeerSahayataPortal() {
                       }
                       className="w-4 h-4 mt-0.5 accent-[#224632]"
                     />
-                    <span>Independent finance authorisation completed (simulated)</span>
+                    <span>Independent finance authorisation completed</span>
                   </label>
                 </div>
 
@@ -1488,7 +1349,7 @@ export function VeerSahayataPortal() {
                   type="submit"
                   className="px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#224632] text-white hover:bg-[#193526] cursor-pointer"
                 >
-                  Record simulated delivery
+                  Record delivery
                 </button>
               </form>
             )}
@@ -1510,120 +1371,6 @@ export function VeerSahayataPortal() {
                 </button>
               </div>
             )}
-          </div>
-        )}
-
-        {/* DEVELOPER GUIDE VIEW */}
-        {page === 'guide' && (
-          <div className="space-y-5">
-            <div>
-              <h3 className="font-hd text-2xl sm:text-3xl font-bold text-[#2A1A10]">
-                Developer handover
-              </h3>
-              <p className="text-sm text-[#6E5A4F]">
-                Reference architecture for production implementation. This is a front-end demo,
-                not a connected backend system.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {HANDOVER_CARDS.map((card) => (
-                <section
-                  key={card.num}
-                  className="bg-white border border-[#E6D8C9] rounded-2xl p-5"
-                >
-                  <div className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#8A3F14]">
-                    {card.num}
-                  </div>
-                  <h4 className="mt-1 font-hd text-lg font-bold text-[#2A1A10]">{card.title}</h4>
-                  <p className="mt-1.5 text-sm text-[#6E5A4F]">{card.desc}</p>
-                </section>
-              ))}
-            </div>
-
-            <div className="space-y-2.5">
-              <details open className="bg-white border border-[#E6D8C9] rounded-xl p-4">
-                <summary className="cursor-pointer font-bold text-sm text-[#2A1A10]">
-                  Data model and status transitions
-                </summary>
-                <div className="mt-2.5 space-y-2 text-sm text-[#6E5A4F]">
-                  <p>
-                    <code className="text-xs bg-[#FAF4E8] px-2 py-1 rounded break-all text-[#2A1A10]">
-                      ApplicantProfile, Dependent, WelfareCategory, WelfareCase, Evidence,
-                      ConsentRecord, CaseEvent, Assessment, Approval, FundLedger, Payment,
-                      Grievance
-                    </code>
-                  </p>
-                  <p>
-                    Submitted → Under review → Information required → Under review → Approved /
-                    Partially approved / Declined / Referred → Disbursed (where applicable) →
-                    Closed.
-                  </p>
-                  <p>
-                    Each case event should record actor, timestamp, action and reason. Production
-                    must retain immutable audit records and prevent duplicate payouts.
-                  </p>
-                </div>
-              </details>
-
-              <details className="bg-white border border-[#E6D8C9] rounded-xl p-4">
-                <summary className="cursor-pointer font-bold text-sm text-[#2A1A10]">
-                  Security, privacy and verification
-                </summary>
-                <p className="mt-2.5 text-sm text-[#6E5A4F]">
-                  Use authenticated sessions, server-side authorisation, encrypted restricted
-                  document storage, purpose-based consent, retention controls, malware scanning,
-                  secure bank verification, masked payment references and access logging. Do not
-                  expose investment balances, commission, broker data or transaction history to
-                  welfare reviewers.
-                </p>
-              </details>
-
-              <details className="bg-white border border-[#E6D8C9] rounded-xl p-4">
-                <summary className="cursor-pointer font-bold text-sm text-[#2A1A10]">
-                  Funding and compliance guardrails
-                </summary>
-                <p className="mt-2.5 text-sm text-[#6E5A4F]">
-                  Welfare must be independently assessed, open to eligible applicants irrespective
-                  of investment, and never calculated from an individual’s brokerage. No commission
-                  rebate, passback, investor-only credit or indirect inducement. Any general-profit
-                  contribution to AGF needs written compliance clearance and legal/tax review;
-                  align charitable objects, accounting, approvals and applicable restrictions before
-                  launch.
-                </p>
-              </details>
-
-              <details className="bg-white border border-[#E6D8C9] rounded-xl p-4">
-                <summary className="cursor-pointer font-bold text-sm text-[#2A1A10]">
-                  Demo walkthrough
-                </summary>
-                <p className="mt-2.5 text-sm text-[#6E5A4F]">
-                  Choose any category, use Fill fictional example at each stage, submit, open AGF
-                  desk, review evidence, request information or approve, return to My requests to
-                  respond if needed, then record simulated delivery and close. Try a partial
-                  approval, decline or referral using fresh cases. Cases are held in memory and
-                  clear when the page reloads. No real authentication, upload, backend,
-                  notification, banking or payment integration is included.
-                </p>
-              </details>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => navigatePortal('home')}
-                className="px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#224632] text-white hover:bg-[#193526] cursor-pointer"
-              >
-                Start applicant journey
-              </button>
-              <button
-                type="button"
-                onClick={() => navigatePortal('admin')}
-                className="px-5 py-2.5 rounded-lg text-sm font-semibold bg-white border border-[#224632] text-[#224632] hover:bg-[#E6EFE9] cursor-pointer"
-              >
-                Open AGF desk
-              </button>
-            </div>
           </div>
         )}
       </div>
