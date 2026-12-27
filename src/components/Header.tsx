@@ -6,11 +6,11 @@ import type { AppRoute } from '../types';
 
 export function BrandMark() {
   return (
-    <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 font-hd font-extrabold text-[17px] sm:text-[19px] tracking-[-0.02em] text-[#2A1A10]">
+    <span className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 font-hd font-extrabold text-[14.5px] sm:text-[18px] lg:text-[19px] tracking-[-0.02em] text-[#2A1A10]">
       <img
         src={FOUNDATION_INFO.logoUrl}
         alt={`${FOUNDATION_INFO.name} logo`}
-        className="w-10 h-10 rounded-full object-cover bg-[#FAF4E8] border border-[#E6D8C9] shrink-0"
+        className="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover bg-[#FAF4E8] border border-[#E6D8C9] shrink-0"
       />
       <span>{FOUNDATION_INFO.shortName}</span>
     </span>
@@ -71,12 +71,12 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
   return (
     <>
       <div
-        className="fixed top-0 left-0 right-0 h-1 bg-[#8A3F14] z-50 origin-left pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#8A3F14] via-[#E5BE66] to-[#2F5E43] z-50 origin-left pointer-events-none"
         style={{ transform: `scaleX(${scrollProgress})` }}
         aria-hidden="true"
       />
 
-      <div className="topbar bg-[#2A1A10] text-[#FAF4E8] text-xs sm:text-[13px] flex justify-center gap-x-6 gap-y-1 px-4 py-[7px] flex-wrap text-center">
+      <div className="topbar bg-[#2A1A10] text-[#FAF4E8] text-[11.5px] sm:text-[13px] flex justify-center gap-x-6 gap-y-1 px-4 py-[6px] sm:py-[7px] flex-wrap text-center">
         <span>Donations are 80G tax-exempt</span>
         <span className="hidden sm:inline tabular-nums">Ph – {FOUNDATION_INFO.phone}</span>
         <span className="hidden sm:inline">{FOUNDATION_INFO.email}</span>
@@ -84,8 +84,8 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
 
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-[#E6D8C9]">
         <div
-          className={`wrap flex items-center gap-8 transition-[height] duration-300 ${
-            compact ? 'h-[56px]' : 'h-[68px]'
+          className={`wrap flex items-center gap-2 sm:gap-6 lg:gap-8 transition-[height] duration-300 ${
+            compact ? 'h-[56px]' : 'h-[62px] sm:h-[68px]'
           }`}
         >
           <a
@@ -121,12 +121,12 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
             })}
           </nav>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {(currentRoute === '/shop' || totalItems > 0) && (
               <button
                 type="button"
                 onClick={openDrawer}
-                className="relative inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-[#2A1A10] text-[#2A1A10] hover:bg-[#2A1A10] hover:text-white transition-colors cursor-pointer"
+                className="relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-[#2A1A10] text-[#2A1A10] hover:bg-[#2A1A10] hover:text-white transition-colors cursor-pointer"
                 aria-label={`Open shopping cart with ${totalItems} items`}
               >
                 <ShoppingBag className="w-4 h-4" aria-hidden="true" />
@@ -147,14 +147,14 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               <img
                 src="/assets/images/veernxt_logo.png"
                 alt="VeerNXT — VeerSahayata"
-                className="h-11 sm:h-12 w-auto object-contain"
+                className="h-9 sm:h-11 lg:h-12 w-auto object-contain"
               />
             </a>
 
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#E6D8C9] text-[#2A1A10] hover:bg-[#FAF4E8] transition-colors cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#E6D8C9] text-[#2A1A10] hover:bg-[#FAF4E8] transition-colors cursor-pointer"
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={menuOpen}
             >

@@ -144,7 +144,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const [headlineGo, setHeadlineGo] = useState(false);
   const [activeGovernance, setActiveGovernance] = useState<GovernanceItem | null>(null);
   const [showTop, setShowTop] = useState(false);
-  const [scrollPct, setScrollPct] = useState(0);
 
   const [newsletterName, setNewsletterName] = useState('');
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -215,13 +214,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
     let ticking = false;
     const update = () => {
       ticking = false;
-      const y = window.scrollY;
-      setShowTop(y > 700);
-      const maxScroll = Math.max(
-        document.documentElement.scrollHeight - window.innerHeight,
-        1
-      );
-      setScrollPct(Math.min(Math.max((y / maxScroll) * 100, 0), 100));
+      setShowTop(window.scrollY > 700);
     };
     const onScroll = () => {
       if (!ticking) {
@@ -275,19 +268,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
   return (
     <div ref={rootRef} className="overflow-x-clip">
-      {/* Subtle Top Scroll Progress Hairline */}
-      <div
-        className="fixed top-0 left-0 right-0 h-[3px] z-50 pointer-events-none bg-transparent"
-        aria-hidden="true"
-      >
-        <div
-          className="h-full bg-gradient-to-r from-[#8A3F14] via-[#E5BE66] to-[#2F5E43] transition-[width] duration-75"
-          style={{ width: `${scrollPct}%` }}
-        />
-      </div>
-
       {/* FULL-SCREEN EDITORIAL HERO */}
-      <section className="relative w-full min-h-[calc(100svh-102px)] flex flex-col justify-between overflow-hidden bg-[#140D09]">
+      <section className="relative w-full min-h-[calc(100svh-92px)] sm:min-h-[calc(100svh-102px)] flex flex-col justify-between overflow-hidden bg-[#140D09]">
         {/* Full-bleed crossfading background slides with Ken Burns zoom */}
         <div className="absolute inset-0 z-0">
           {HERO_SLIDES.map((s, idx) => (
@@ -316,16 +298,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
 
         {/* Hero foreground content */}
-        <div className="wrap relative z-10 flex-1 flex items-center py-14 sm:py-20">
+        <div className="wrap relative z-10 flex-1 flex items-center py-10 sm:py-16 lg:py-20">
           <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-8 max-w-3xl space-y-5 sm:space-y-6">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[11.5px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#F3C87B]">
-                <span className="w-2 h-2 rounded-full bg-[#E5BE66] animate-pulse" aria-hidden="true" />
-                Established March 2024 · Section 8 Non-Profit
+            <div className="lg:col-span-8 max-w-3xl space-y-4 sm:space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#F3C87B]">
+                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#E5BE66] animate-pulse shrink-0" aria-hidden="true" />
+                <span>Est. March 2024 · Section 8 Non-Profit</span>
               </div>
 
               <h1
-                className={`hero-h1 font-hd font-extrabold text-[clamp(38px,5.6vw,78px)] leading-[1.05] tracking-[-0.025em] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)] ${
+                className={`hero-h1 font-hd font-extrabold text-[clamp(30px,8vw,78px)] leading-[1.08] sm:leading-[1.05] tracking-[-0.025em] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)] ${
                   headlineGo ? 'go' : ''
                 }`}
               >
@@ -355,18 +337,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </span>
               </h1>
 
-              <p className="hero-p max-w-[38em] text-[16.5px] sm:text-[18.5px] leading-[1.72] text-white/90 drop-shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
+              <p className="hero-p max-w-[38em] text-[15px] sm:text-[18.5px] leading-[1.68] sm:leading-[1.72] text-white/90 drop-shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
                 {FOUNDATION_INFO.heroSubtitle}
               </p>
 
-              <div className="hero-acts flex gap-3.5 flex-wrap pt-2">
+              <div className="hero-acts grid grid-cols-1 sm:flex gap-3 sm:gap-3.5 pt-2">
                 <a
                   href="/donate"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/donate');
                   }}
-                  className="btn-base btn-fill group !px-7 !py-3.5 shadow-lg shadow-[#8A3F14]/30"
+                  className="btn-base btn-fill group w-full sm:w-auto !px-7 !py-3.5 shadow-lg shadow-[#8A3F14]/30"
                 >
                   <span>Support our mission</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -377,7 +359,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     e.preventDefault();
                     onNavigate('/', 'objectives');
                   }}
-                  className="btn-base !border-white/50 !bg-white/10 backdrop-blur-md !text-white hover:!bg-white hover:!text-[#2A1A10] !px-6 !py-3.5"
+                  className="btn-base w-full sm:w-auto !border-white/50 !bg-white/10 backdrop-blur-md !text-white hover:!bg-white hover:!text-[#2A1A10] !px-6 !py-3.5"
                 >
                   Explore objectives
                 </a>
@@ -421,31 +403,36 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
 
         {/* Bottom impact strip anchored inside full-screen hero */}
-        <div className="relative z-10 border-t border-white/15 bg-[#120C08]/70 backdrop-blur-md">
-          <div className="wrap py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-5 sm:gap-y-0 sm:divide-x sm:divide-white/15 flex-1">
+        <div className="relative z-10 border-t border-white/15 bg-[#120C08]/75 backdrop-blur-md">
+          <div className="wrap py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-0 sm:divide-x sm:divide-white/15 flex-1">
               {[
                 { count: 240000, suf: '+', initial: '2,40,000+', label: 'Lives reached' },
                 { count: 14, suf: '', initial: '14', label: 'States across India' },
                 { count: 380, suf: '+', initial: '380+', label: 'Villages served' },
                 { count: 3800, suf: '+', initial: '3,800+', label: 'Livelihoods enabled' },
               ].map((stat, idx) => (
-                <div key={stat.label} className={idx > 0 ? 'sm:pl-8' : ''}>
+                <div
+                  key={stat.label}
+                  className={`rounded-xl sm:rounded-none bg-white/[0.06] sm:bg-transparent border border-white/10 sm:border-0 px-3.5 py-2.5 sm:p-0 ${
+                    idx > 0 ? 'sm:pl-8' : ''
+                  }`}
+                >
                   <b
                     data-count={stat.count}
                     data-suf={stat.suf}
-                    className="block font-hd font-extrabold text-[clamp(24px,2.7vw,36px)] leading-none text-white tabular-nums"
+                    className="block font-hd font-extrabold text-[clamp(22px,2.7vw,36px)] leading-none text-white tabular-nums"
                   >
                     {stat.initial}
                   </b>
-                  <span className="text-xs sm:text-[13px] text-white/75 mt-1.5 block">
+                  <span className="text-[11.5px] sm:text-[13px] text-white/75 mt-1 sm:mt-1.5 block">
                     {stat.label}
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="flex items-center justify-between lg:justify-end gap-4">
+            <div className="flex items-center justify-center lg:justify-end gap-4">
               {/* Mobile slide dots */}
               <div className="flex lg:hidden items-center gap-2">
                 {HERO_SLIDES.map((s, idx) => (
@@ -477,14 +464,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* ABOUT SECTION */}
-      <section id="about" className="py-20 lg:py-28 scroll-mt-18 bg-white">
-        <div className="wrap grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          <div className="lg:col-span-5 fx-l space-y-6">
+      <section id="about" className="py-14 sm:py-20 lg:py-28 scroll-mt-18 bg-white">
+        <div className="wrap grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-start">
+          <div className="lg:col-span-5 fx-l space-y-5 sm:space-y-6">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8A3F14] mb-3">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8A3F14] mb-2.5">
                 About Antogattva Foundation
               </p>
-              <h2 className="font-hd font-extrabold text-[clamp(32px,4vw,50px)] text-[#2A1A10] leading-[1.08]">
+              <h2 className="font-hd font-extrabold text-[clamp(28px,4vw,50px)] text-[#2A1A10] leading-[1.1]">
                 Ultimately, it is about people.
               </h2>
             </div>
@@ -501,28 +488,28 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
 
             {/* Verified Credentials */}
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
               {['Section 8 Non-Profit', '80G & 12A Exempt', 'CSR-1 Registered', 'NGO Darpan'].map(
                 (badge) => (
                   <span
                     key={badge}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E6EFE9] text-[#224632] text-xs font-semibold"
+                    className="inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-2 sm:py-1.5 rounded-full bg-[#E6EFE9] text-[#224632] text-[11.5px] sm:text-xs font-semibold"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                    {badge}
+                    <span className="truncate">{badge}</span>
                   </span>
                 )
               )}
             </div>
           </div>
 
-          <div className="lg:col-span-7 fx-r space-y-5 text-[16.5px] sm:text-[17px] leading-[1.8] text-[#2A1A10]">
+          <div className="lg:col-span-7 fx-r space-y-4 sm:space-y-5 text-[15.5px] sm:text-[17px] leading-[1.75] sm:leading-[1.8] text-[#2A1A10]">
             {ABOUT_PARAGRAPHS.map((p, idx) => (
               <p
                 key={idx}
                 className={
                   idx === 0
-                    ? 'text-[18px] sm:text-[19.5px] font-medium text-[#2A1A10] leading-[1.68]'
+                    ? 'text-[17px] sm:text-[19.5px] font-medium text-[#2A1A10] leading-[1.65]'
                     : 'text-[#6E5A4F]'
                 }
               >
@@ -534,23 +521,23 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* INFINITE EDITORIAL PHOTO MARQUEE */}
-      <div className="marquee-wrap relative w-full overflow-hidden pt-2 pb-20 sm:pb-24 bg-white">
+      <div className="marquee-wrap relative w-full overflow-hidden pt-1 pb-14 sm:pb-24 bg-white">
         {/* Soft side fade edges */}
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-white to-transparent z-10"
+          className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-20 bg-gradient-to-r from-white to-transparent z-10"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-white to-transparent z-10"
+          className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-20 bg-gradient-to-l from-white to-transparent z-10"
           aria-hidden="true"
         />
 
-        <div className="marquee-track gap-5">
+        <div className="marquee-track gap-3.5 sm:gap-5">
           {[...PHOTO_STRIP, ...PHOTO_STRIP].map((img, i) => (
             <div
               key={`${img.src}-${i}`}
-              className={`group relative w-[72vw] sm:w-[270px] lg:w-[300px] aspect-[4/5] flex-none rounded-2xl overflow-hidden bg-[#FAF4E8] border border-[#E6D8C9] shadow-sm hover:shadow-xl transition-shadow duration-300 ${
-                i % 2 === 1 ? 'mt-7' : ''
+              className={`group relative w-[68vw] sm:w-[270px] lg:w-[300px] aspect-[4/3] sm:aspect-[4/5] flex-none rounded-2xl overflow-hidden bg-[#FAF4E8] border border-[#E6D8C9] shadow-sm hover:shadow-xl transition-shadow duration-300 ${
+                i % 2 === 1 ? 'sm:mt-7' : ''
               }`}
             >
               <SafeImage
@@ -578,18 +565,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* 11 CORE OBJECTIVES BENTO */}
       <section
         id="objectives"
-        className="bg-[#FAF4E8] border-y border-[#E6D8C9] py-20 lg:py-28 scroll-mt-18"
+        className="bg-[#FAF4E8] border-y border-[#E6D8C9] py-14 sm:py-20 lg:py-28 scroll-mt-18"
       >
         <div className="wrap">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 fx-u">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 fx-u">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#2F5E43] mb-2">
                 Our Mandate
               </p>
-              <h2 className="font-hd font-extrabold text-[clamp(30px,4vw,48px)] text-[#2A1A10]">
+              <h2 className="font-hd font-extrabold text-[clamp(28px,4vw,48px)] text-[#2A1A10]">
                 Eleven objectives, one connected village
               </h2>
-              <p className="text-[#6E5A4F] mt-3">
+              <p className="text-[#6E5A4F] mt-2.5 text-[15px] sm:text-base">
                 Each programme is run through local committees and self-help groups so communities
                 build lasting self-reliance. Select any objective to support it directly.
               </p>
@@ -597,13 +584,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <button
               type="button"
               onClick={() => onNavigate('/donate')}
-              className="btn-base btn-outline self-start md:self-auto shrink-0"
+              className="btn-base btn-outline w-full sm:w-auto self-start md:self-auto shrink-0"
             >
               View all causes <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div className="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
             {orderedObjectives.map((obj, idx) => {
               const isHero2 = obj.id === 'veterans-families';
               const tileClass = BENTO_STYLES[obj.id] || 'bg-white';
@@ -635,17 +622,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <p className="relative z-10 text-[15.5px] leading-[1.65] text-white/90 mt-1">
                       {obj.description} {obj.impactHighlight}
                     </p>
-                    <div className="relative z-10 mt-auto pt-6 flex flex-wrap gap-2.5">
+                    <div className="relative z-10 mt-auto pt-5 sm:pt-6 grid grid-cols-1 sm:flex sm:flex-wrap gap-2.5">
                       <button
                         type="button"
                         onClick={() => onNavigate('/donate', undefined, obj.title)}
-                        className="btn-base btn-white !py-2.5 !px-5 !text-xs"
+                        className="btn-base btn-white w-full sm:w-auto !py-2.5 !px-5 !text-xs"
                       >
                         Fund this objective
                       </button>
                       <a
                         href="/veersahayata.html"
-                        className="btn-base !border-white/50 !bg-white/10 !text-white hover:!bg-white/20 !py-2.5 !px-5 !text-xs"
+                        className="btn-base w-full sm:w-auto !border-white/50 !bg-white/10 !text-white hover:!bg-white/20 !py-2.5 !px-5 !text-xs"
                       >
                         VeerSahayata Portal <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
@@ -701,26 +688,26 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* HOW WE WORK — 4-CARD EDITORIAL GRID */}
-      <section className="py-20 lg:py-28 bg-white">
+      <section className="py-14 sm:py-20 lg:py-28 bg-white">
         <div className="wrap">
           <div className="max-w-2xl fx-l">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8A3F14] mb-2">
               Operating Ethos
             </p>
-            <h2 className="font-hd font-extrabold text-[clamp(30px,4vw,48px)] text-[#2A1A10]">
+            <h2 className="font-hd font-extrabold text-[clamp(28px,4vw,48px)] text-[#2A1A10]">
               How we work
             </h2>
-            <p className="text-[#6E5A4F] mt-3">
+            <p className="text-[#6E5A4F] mt-2.5 text-[15px] sm:text-base">
               Four principles keep our field teams humble, transparent, and accountable to the
               communities they serve.
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="mt-8 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
             {ETHOS_VALUES.map((val, idx) => (
               <div
                 key={val.title}
-                className={`group relative rounded-2xl bg-[#FAF4E8]/70 hover:bg-white border border-[#E6D8C9] hover:border-[#8A3F14]/40 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#2A1A10]/5 overflow-hidden ${
+                className={`group relative rounded-2xl bg-[#FAF4E8]/70 hover:bg-white border border-[#E6D8C9] hover:border-[#8A3F14]/40 p-5 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#2A1A10]/5 overflow-hidden ${
                   idx % 2 === 0 ? 'fx-l' : 'fx-r'
                 }`}
                 style={{ transitionDelay: `${idx * 70}ms` }}
@@ -731,7 +718,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     idx % 2 === 0 ? 'bg-[#8A3F14]' : 'bg-[#2F5E43]'
                   }`}
                 />
-                <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center justify-between mb-4 sm:mb-6">
                   <span
                     className={`w-11 h-11 rounded-xl grid place-items-center transition-colors duration-300 ${
                       idx % 2 === 0
@@ -762,7 +749,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* OUR STORY — DEEP FOREST WITH AMBIENT GLOW & GLASS TIMELINE */}
       <section
         id="story"
-        className="relative overflow-hidden bg-gradient-to-br from-[#1A3828] via-[#224632] to-[#152E20] text-white py-20 lg:py-28 scroll-mt-18"
+        className="relative overflow-hidden bg-gradient-to-br from-[#1A3828] via-[#224632] to-[#152E20] text-white py-14 sm:py-20 lg:py-28 scroll-mt-18"
       >
         <div
           className="pointer-events-none absolute -top-24 right-0 w-[520px] h-[520px] rounded-full bg-[#E5BE66]/10 blur-3xl"
@@ -790,13 +777,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
               ))}
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7 grid grid-cols-1 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
               {STORY_CONTENT.reports.map((rep) => (
                 <button
                   key={rep.label}
                   type="button"
                   onClick={() => setActiveGovernance(GOVERNANCE_ITEMS[2])}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 cursor-pointer"
+                  className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 cursor-pointer"
                 >
                   <FileText className="w-4 h-4 text-[#E5BE66]" aria-hidden="true" />
                   <span>{rep.label}</span>
@@ -828,8 +815,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* LEADERSHIP — THE PEOPLE BEHIND THE WORK */}
-      <section id="leadership" className="py-20 lg:py-28 scroll-mt-18 bg-white">
-        <div className="wrap grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+      <section id="leadership" className="py-14 sm:py-20 lg:py-28 scroll-mt-18 bg-white">
+        <div className="wrap grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-center">
           <div className="lg:col-span-6 fx-l relative">
             {/* Warm ambient glow behind diya photograph */}
             <div
@@ -892,18 +879,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* TRUST & GOVERNANCE — TACTILE CARDS */}
-      <section className="bg-[#FAF4E8] border-t border-[#E6D8C9] py-20 lg:py-28">
+      <section className="bg-[#FAF4E8] border-t border-[#E6D8C9] py-14 sm:py-20 lg:py-28">
         <div className="wrap">
           <div className="max-w-3xl fx-u">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8A3F14] mb-2">
               Governance &amp; Transparency
             </p>
-            <h2 className="font-hd font-extrabold text-[clamp(28px,3.8vw,44px)] text-[#2A1A10]">
+            <h2 className="font-hd font-extrabold text-[clamp(26px,3.8vw,44px)] text-[#2A1A10]">
               Where your money goes, and how we prove it
             </h2>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5">
             {GOVERNANCE_ITEMS.map((item, idx) => (
               <button
                 key={item.id}
@@ -911,21 +898,29 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 onClick={() => setActiveGovernance(item)}
                 className={`trust-item ${
                   idx % 2 === 0 ? 'fx-l' : 'fx-r'
-                } text-left flex items-start gap-4 p-6 rounded-2xl bg-white border border-[#E6D8C9] hover:border-[#8A3F14]/40 hover:shadow-lg hover:shadow-[#2A1A10]/5 hover:-translate-y-1 transition-all duration-300 cursor-pointer group`}
+                } text-left flex flex-col sm:flex-row sm:items-start gap-3.5 sm:gap-4 p-5 sm:p-6 rounded-2xl bg-white border border-[#E6D8C9] hover:border-[#8A3F14]/40 hover:shadow-lg hover:shadow-[#2A1A10]/5 hover:-translate-y-1 transition-all duration-300 cursor-pointer group`}
               >
-                <span className="w-11 h-11 rounded-xl bg-[#FAF4E8] border border-[#E6D8C9] text-[#8A3F14] grid place-items-center shrink-0 group-hover:bg-[#8A3F14] group-hover:text-white transition-colors duration-300">
-                  {GOVERNANCE_ICONS[idx]}
-                </span>
+                <div className="flex items-center justify-between sm:block w-full sm:w-auto">
+                  <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#FAF4E8] border border-[#E6D8C9] text-[#8A3F14] grid place-items-center shrink-0 group-hover:bg-[#8A3F14] group-hover:text-white transition-colors duration-300">
+                    {GOVERNANCE_ICONS[idx]}
+                  </span>
+                  <span
+                    className="plus-circle sm:hidden w-9 h-9 rounded-full border border-[#2A1A10]/15 bg-[#FAF4E8] text-[#2A1A10] grid place-items-center text-lg shrink-0"
+                    aria-hidden="true"
+                  >
+                    +
+                  </span>
+                </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-hd font-bold text-xl text-[#2A1A10] group-hover:text-[#8A3F14] transition-colors">
+                  <h3 className="font-hd font-bold text-lg sm:text-xl text-[#2A1A10] group-hover:text-[#8A3F14] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-[#6E5A4F] text-[14.5px] leading-relaxed">
+                  <p className="mt-1.5 text-[#6E5A4F] text-[14px] sm:text-[14.5px] leading-relaxed">
                     {item.summary}
                   </p>
                 </div>
                 <span
-                  className="plus-circle self-center w-10 h-10 rounded-full border border-[#2A1A10]/15 bg-[#FAF4E8] text-[#2A1A10] grid place-items-center text-lg shrink-0"
+                  className="plus-circle hidden sm:grid self-center w-10 h-10 rounded-full border border-[#2A1A10]/15 bg-[#FAF4E8] text-[#2A1A10] place-items-center text-lg shrink-0"
                   aria-hidden="true"
                 >
                   +
@@ -937,7 +932,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* QUARTERLY UPDATES */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#944416] via-[#8A3F14] to-[#5E2609] text-white py-16 lg:py-24">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#944416] via-[#8A3F14] to-[#5E2609] text-white py-14 sm:py-16 lg:py-24">
         <div
           className="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full bg-[#E5BE66]/15 blur-3xl"
           aria-hidden="true"
@@ -997,12 +992,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <button type="submit" className="btn-base btn-white group">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center gap-3 sm:gap-4 pt-1">
+              <button type="submit" className="btn-base btn-white group w-full sm:w-auto">
                 <span>Subscribe</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
-              <small className="text-white/85 text-xs">
+              <small className="text-white/85 text-xs text-center sm:text-left">
                 One email a quarter. Unsubscribe any time.
               </small>
             </div>

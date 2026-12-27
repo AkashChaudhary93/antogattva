@@ -15,10 +15,10 @@ export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer
       id="contact"
-      className="bg-[#FAF4E8] border-t border-[#E6D8C9] pt-16 pb-12 text-[15px] text-[#6E5A4F]"
+      className="bg-[#FAF4E8] border-t border-[#E6D8C9] pt-12 sm:pt-16 pb-10 sm:pb-12 text-[14.5px] sm:text-[15px] text-[#6E5A4F]"
     >
-        <div className="wrap relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.9fr_1.3fr_1.2fr] gap-10">
-          <div>
+        <div className="wrap relative z-10 grid grid-cols-2 lg:grid-cols-[1.5fr_0.9fr_1.3fr_1.2fr] gap-x-6 gap-y-8 sm:gap-10">
+          <div className="col-span-2 lg:col-span-1">
             <a
               href="/"
               onClick={(e) => {
@@ -64,8 +64,8 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
           </div>
 
-          <div>
-            <h4 className="font-hd font-bold text-[16px] text-[#2A1A10] mb-3">Quick Links</h4>
+          <div className="col-span-1">
+            <h4 className="font-hd font-bold text-[15.5px] sm:text-[16px] text-[#2A1A10] mb-3">Quick Links</h4>
             <div className="flex flex-col">
               {[
                 { label: 'About us', route: '/' as const, section: 'about' },
@@ -89,8 +89,8 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
           </div>
 
-          <div>
-            <h4 className="font-hd font-bold text-[16px] text-[#2A1A10] mb-3">Governance</h4>
+          <div className="col-span-2 sm:col-span-1 order-4 lg:order-none">
+            <h4 className="font-hd font-bold text-[15.5px] sm:text-[16px] text-[#2A1A10] mb-3">Governance</h4>
             <div className="space-y-1 text-[13.5px] tabular-nums text-[#2A1A10]">
               <p>Charitable Registration: {FOUNDATION_INFO.reg12A}</p>
               <p>Tax-Deductible Donation Approval: {FOUNDATION_INFO.reg80G}</p>
@@ -123,8 +123,8 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
           </div>
 
-          <div>
-            <h4 className="font-hd font-bold text-[16px] text-[#2A1A10] mb-3">Contact</h4>
+          <div className="col-span-1">
+            <h4 className="font-hd font-bold text-[15.5px] sm:text-[16px] text-[#2A1A10] mb-3">Contact</h4>
             <div className="space-y-0.5 text-[#2A1A10]">
               {FOUNDATION_INFO.addressLines.map((line) => (
                 <p key={line}>{line}</p>
@@ -144,7 +144,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </a>
           </div>
 
-          <div className="col-span-full border-t border-[#E6D8C9] pt-[22px] mt-4 flex justify-between gap-3 flex-wrap text-[13.5px]">
+          <div className="col-span-full border-t border-[#E6D8C9] pt-5 mt-2 flex flex-col sm:flex-row sm:justify-between gap-2 text-[13px] sm:text-[13.5px] text-center sm:text-left">
             <span>
               © 2026 Antogattva Foundation. Registered Section 8 Non-Profit Organisation
             </span>
