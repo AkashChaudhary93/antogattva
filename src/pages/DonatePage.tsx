@@ -141,16 +141,21 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
 
   return (
     <div className="bg-[#FAF4E8] min-h-screen">
-      <section className="bg-[#224632] text-white py-14 sm:py-16">
-        <div className="wrap">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#1A3828] via-[#224632] to-[#152E20] text-white py-12 sm:py-16 lg:py-20">
+        <div
+          className="pointer-events-none absolute -top-24 right-0 w-[440px] h-[440px] rounded-full bg-[#E5BE66]/12 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="wrap relative z-10">
           <div className="max-w-3xl">
-            <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#F5E8DC]">
-              Direct Grassroots Giving · 80G Tax Exempt
-            </p>
-            <h1 className="mt-3 font-hd text-3xl sm:text-5xl font-extrabold leading-tight text-white">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold tracking-[0.16em] uppercase text-[#F3C87B]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#E5BE66]" aria-hidden="true" />
+              <span>Direct Grassroots Giving · 80G Tax Exempt</span>
+            </div>
+            <h1 className="mt-4 font-hd text-[clamp(28px,4.5vw,50px)] font-extrabold leading-[1.1] text-white">
               Every contribution fuels our 11 grassroots objectives
             </h1>
-            <p className="mt-4 text-[16px] leading-relaxed text-white/90">
+            <p className="mt-3.5 text-[15px] sm:text-[16.5px] leading-relaxed text-white/88">
               Every project is measured, reported, and open to scrutiny—eligible for 50% tax
               deduction under Section 80G ({FOUNDATION_INFO.reg80G}, valid {FOUNDATION_INFO.regValidity}).
             </p>
@@ -158,14 +163,17 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16">
+      <section className="py-10 sm:py-16">
         <div className="wrap">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            <div className="lg:col-span-8 bg-white rounded-[20px] border border-[#E6D8C9] p-6 sm:p-8 lg:p-10">
-              <form onSubmit={handleSubmit} noValidate className="space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
+            <div className="lg:col-span-8 bg-white rounded-2xl sm:rounded-[22px] border border-[#2A1A10]/10 shadow-[0_1px_2px_rgba(42,26,16,0.04),0_12px_32px_rgba(42,26,16,0.06)] p-5 sm:p-8 lg:p-10">
+              <form onSubmit={handleSubmit} noValidate className="space-y-7 sm:space-y-8">
                 <div>
-                  <h2 className="font-hd text-xl font-bold text-[#2A1A10] mb-3">
-                    1. Choose giving frequency
+                  <h2 className="flex items-center gap-2.5 font-hd text-lg sm:text-xl font-bold text-[#2A1A10] mb-3.5">
+                    <span className="w-6 h-6 rounded-full bg-[#8A3F14] text-white text-xs font-sans font-bold grid place-items-center shrink-0">
+                      1
+                    </span>
+                    <span>Choose giving frequency</span>
                   </h2>
                   <div
                     role="group"
@@ -175,9 +183,9 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
                     <button
                       type="button"
                       onClick={() => setFrequency('one-time')}
-                      className={`py-2.5 px-4 rounded-full text-sm font-bold transition-colors cursor-pointer ${
+                      className={`py-2.5 px-4 rounded-full text-sm font-bold transition-all cursor-pointer ${
                         frequency === 'one-time'
-                          ? 'bg-[#8A3F14] text-white'
+                          ? 'bg-[#8A3F14] text-white shadow-sm'
                           : 'text-[#6E5A4F] hover:text-[#2A1A10]'
                       }`}
                     >
@@ -186,9 +194,9 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
                     <button
                       type="button"
                       onClick={() => setFrequency('monthly')}
-                      className={`py-2.5 px-4 rounded-full text-sm font-bold transition-colors cursor-pointer ${
+                      className={`py-2.5 px-4 rounded-full text-sm font-bold transition-all cursor-pointer ${
                         frequency === 'monthly'
-                          ? 'bg-[#2F5E43] text-white'
+                          ? 'bg-[#2F5E43] text-white shadow-sm'
                           : 'text-[#6E5A4F] hover:text-[#2A1A10]'
                       }`}
                     >
@@ -198,10 +206,13 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
                 </div>
 
                 <div>
-                  <h2 className="font-hd text-xl font-bold text-[#2A1A10] mb-3">
-                    2. Select donation amount (INR)
+                  <h2 className="flex items-center gap-2.5 font-hd text-lg sm:text-xl font-bold text-[#2A1A10] mb-3.5">
+                    <span className="w-6 h-6 rounded-full bg-[#8A3F14] text-white text-xs font-sans font-bold grid place-items-center shrink-0">
+                      2
+                    </span>
+                    <span>Select donation amount (INR)</span>
                   </h2>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
                     {PRESET_AMOUNTS.map((amt) => (
                       <button
                         key={amt}
@@ -210,10 +221,10 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
                           setSelectedAmount(amt);
                           if (errors.amount) setErrors({ ...errors, amount: undefined });
                         }}
-                        className={`py-3.5 px-4 rounded-2xl border-2 text-base font-bold tabular-nums transition-colors cursor-pointer ${
+                        className={`py-3 sm:py-3.5 px-4 rounded-xl sm:rounded-2xl border-2 text-base font-bold tabular-nums transition-all cursor-pointer ${
                           selectedAmount === amt
-                            ? 'border-[#8A3F14] bg-[#F5E8DC] text-[#6B2E0D]'
-                            : 'border-[#E6D8C9] bg-white text-[#2A1A10] hover:border-[#2A1A10]'
+                            ? 'border-[#8A3F14] bg-[#F5E8DC] text-[#6B2E0D] shadow-sm'
+                            : 'border-[#E6D8C9] bg-white text-[#2A1A10] hover:border-[#8A3F14]/50 hover:bg-[#FAF4E8]/40'
                         }`}
                       >
                         {formatINR(amt)}
@@ -222,10 +233,10 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
                     <button
                       type="button"
                       onClick={() => setSelectedAmount('custom')}
-                      className={`py-3.5 px-4 rounded-2xl border-2 text-sm font-bold transition-colors cursor-pointer ${
+                      className={`py-3 sm:py-3.5 px-4 rounded-xl sm:rounded-2xl border-2 text-sm font-bold transition-all cursor-pointer ${
                         selectedAmount === 'custom'
-                          ? 'border-[#8A3F14] bg-[#F5E8DC] text-[#6B2E0D]'
-                          : 'border-[#E6D8C9] bg-white text-[#6E5A4F] hover:border-[#2A1A10]'
+                          ? 'border-[#8A3F14] bg-[#F5E8DC] text-[#6B2E0D] shadow-sm'
+                          : 'border-[#E6D8C9] bg-white text-[#6E5A4F] hover:border-[#8A3F14]/50 hover:bg-[#FAF4E8]/40'
                       }`}
                     >
                       Custom Amount
@@ -464,31 +475,31 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
               </form>
             </div>
 
-            <aside className="lg:col-span-4 space-y-6">
-              <div className="bg-white rounded-[20px] border border-[#E6D8C9] p-6 space-y-5">
-                <h3 className="font-hd text-xl font-bold text-[#2A1A10]">
+            <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+              <div className="bg-white rounded-2xl border border-[#2A1A10]/10 shadow-[0_1px_2px_rgba(42,26,16,0.04),0_8px_24px_rgba(42,26,16,0.05)] p-6 space-y-4">
+                <h3 className="font-hd text-lg sm:text-xl font-bold text-[#2A1A10]">
                   Statutory Registrations
                 </h3>
                 <dl className="space-y-3 text-xs">
-                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#FAF4E8]">
+                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#FAF4E8]">
                     <dt className="text-[#6E5A4F]">12A / 12B Reg.</dt>
                     <dd className="font-semibold text-[#2A1A10] tabular-nums">
                       {FOUNDATION_INFO.reg12A}
                     </dd>
                   </div>
-                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#FAF4E8]">
+                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#FAF4E8]">
                     <dt className="text-[#6E5A4F]">80G Approval</dt>
                     <dd className="font-semibold text-[#2A1A10] tabular-nums">
                       {FOUNDATION_INFO.reg80G}
                     </dd>
                   </div>
-                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#FAF4E8]">
+                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#FAF4E8]">
                     <dt className="text-[#6E5A4F]">Validity</dt>
                     <dd className="font-semibold text-[#224632]">
                       {FOUNDATION_INFO.regValidity}
                     </dd>
                   </div>
-                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#FAF4E8]">
+                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#FAF4E8]">
                     <dt className="text-[#6E5A4F]">CSR-1 ID</dt>
                     <dd className="font-semibold text-[#2A1A10] tabular-nums">
                       {FOUNDATION_INFO.csrReg}
@@ -504,25 +515,37 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
               </div>
 
               {/* VeerSahayata quick jump card */}
-              <div className="bg-white rounded-2xl border border-[#E6D8C9] p-6 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#2F5E43]">
+              <div className="relative overflow-hidden bg-gradient-to-br from-[#1C3B2A] to-[#13291D] text-white rounded-2xl border border-[#224632] shadow-lg p-6 space-y-3">
+                <div
+                  className="pointer-events-none absolute -top-10 -right-10 w-32 h-32 rounded-full bg-[#E5BE66]/15 blur-2xl"
+                  aria-hidden="true"
+                />
+                <div className="relative z-10 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#E5BE66]">
                   <Shield className="w-4 h-4" aria-hidden="true" />
                   <span>VeerNXT × AGF</span>
                 </div>
-                <h3 className="font-hd text-xl font-bold text-[#2A1A10]">
+                <h3 className="relative z-10 font-hd text-xl font-bold text-white">
                   VeerSahayata Welfare Portal
                 </h3>
-                <p className="text-xs leading-relaxed text-[#6E5A4F]">
+                <p className="relative z-10 text-xs leading-relaxed text-white/80">
                   Confidential need-based welfare assistance for ex-servicemen, CAPF veterans,
                   Agniveers, and their eligible families.
                 </p>
-                <button
-                  type="button"
-                  onClick={scrollToVeerSahayata}
-                  className="btn-base btn-green w-full !py-2.5 !text-xs"
-                >
-                  Open VeerSahayata Portal ↓
-                </button>
+                <div className="relative z-10 grid grid-cols-2 gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={scrollToVeerSahayata}
+                    className="btn-base btn-white w-full !py-2.5 !px-3 !text-xs"
+                  >
+                    View Below ↓
+                  </button>
+                  <a
+                    href="/veersahayata.html"
+                    className="btn-base w-full !border-white/35 !bg-white/10 !text-white hover:!bg-white/20 !py-2.5 !px-3 !text-xs"
+                  >
+                    Full Portal ↗
+                  </a>
+                </div>
               </div>
             </aside>
           </div>

@@ -15,8 +15,12 @@ export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer
       id="contact"
-      className="bg-[#FAF4E8] border-t border-[#E6D8C9] pt-12 sm:pt-16 pb-10 sm:pb-12 text-[14.5px] sm:text-[15px] text-[#6E5A4F]"
+      className="relative bg-[#FAF4E8] border-t border-[#2A1A10]/10 pt-12 sm:pt-16 pb-10 sm:pb-12 text-[14.5px] sm:text-[15px] text-[#6E5A4F]"
     >
+        <div
+          className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#8A3F14] via-[#E5BE66] to-[#2F5E43] opacity-70"
+          aria-hidden="true"
+        />
         <div className="wrap relative z-10 grid grid-cols-2 lg:grid-cols-[1.5fr_0.9fr_1.3fr_1.2fr] gap-x-6 gap-y-8 sm:gap-10">
           <div className="col-span-2 lg:col-span-1">
             <a
