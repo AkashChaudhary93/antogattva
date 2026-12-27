@@ -1271,114 +1271,203 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* VEERSAHAYATA VETERAN WELFARE GATEWAY — MATCHED TO AGF THEME */}
-      <section className="bg-white py-14 sm:py-20 lg:py-24 border-b border-[#E6D8C9]">
-        <div className="wrap grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-7 fx-l space-y-5">
-            <div className="flex items-center gap-3">
-              <img
-                src="/assets/images/veernxt_logo.png"
-                alt="VeerNXT"
-                className="h-10 sm:h-11 w-auto object-contain shrink-0"
-              />
-              <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#2F5E43]">
-                <span className="text-[#2F5E43]/50 tabular-nums">08</span>
-                <span className="w-4 h-px bg-[#2F5E43]/40" aria-hidden="true" />
-                <span>Social Impact Initiative · VeerSahayata</span>
+      {/* VEERSAHAYATA VETERAN WELFARE GATEWAY — DISTINCT SIGNATURE SECTION */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#F4ECE0] via-[#FAF4E8] to-[#F3EBE0] py-14 sm:py-20 lg:py-24 border-y border-[#E6D8C9]">
+        {/* Top honour-ribbon hairline */}
+        <div
+          className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#8A3F14] via-[#E5BE66] to-[#2F5E43]"
+          aria-hidden="true"
+        />
+        {/* Subtle decorative radial glow */}
+        <div
+          className="pointer-events-none absolute -top-28 right-1/4 w-[460px] h-[460px] rounded-full bg-[#2F5E43]/[0.05] blur-3xl"
+          aria-hidden="true"
+        />
+
+        <div className="wrap relative z-10 space-y-10 sm:space-y-12">
+          {/* Main split */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-7 fx-l space-y-5">
+              {/* Dual emblem partnership pill */}
+              <div className="inline-flex items-center gap-3 px-3.5 py-2 rounded-2xl bg-white/90 border border-[#E6D8C9] shadow-xs">
+                <div className="flex items-center -space-x-1.5">
+                  <img
+                    src="/assets/images/veernxt_logo.png"
+                    alt="VeerNXT"
+                    className="h-9 w-auto object-contain shrink-0 relative z-10"
+                  />
+                  <img
+                    src={FOUNDATION_INFO.logoUrl}
+                    alt="Antogattva Foundation"
+                    className="w-8 h-8 rounded-full object-cover bg-[#FAF4E8] border border-[#E6D8C9] shrink-0"
+                  />
+                </div>
+                <div className="border-l border-[#E6D8C9] pl-3">
+                  <span className="block text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#2F5E43]">
+                    08 · VeerNXT × Antogattva Foundation
+                  </span>
+                  <span className="block text-[11.5px] italic text-[#8A3F14] font-medium">
+                    सेवा से समृद्ध कल की ओर · From Service to a Prosperous Tomorrow
+                  </span>
+                </div>
+              </div>
+
+              <h2 className="font-hd font-extrabold text-[clamp(30px,4.2vw,50px)] leading-[1.08] text-[#2A1A10]">
+                Your Service. <span className="text-[#8A3F14]">Our Commitment.</span>
+              </h2>
+
+              <p className="text-[15.5px] sm:text-[17px] leading-[1.75] text-[#6E5A4F] max-w-[40em]">
+                VeerSahayata is a dedicated, confidential welfare gateway built exclusively for
+                ex-servicemen, transitioning personnel, CAPF veterans, Agniveers, Veer Naris, and
+                their eligible families. Whether it is urgent medical care, a child’s education, or
+                post-service resettlement, our AGF welfare desk stands beside you with dignity.
               </p>
-            </div>
 
-            <h2 className="font-hd font-extrabold text-[clamp(30px,4.2vw,50px)] leading-[1.08] text-[#2A1A10]">
-              Your Service. <span className="text-[#8A3F14]">Our Commitment.</span>
-            </h2>
+              {/* Key support areas chips */}
+              <div className="flex flex-wrap gap-2 pt-0.5">
+                {[
+                  'Medical & Emergency Care',
+                  'Children’s Education',
+                  'Resettlement & Skilling',
+                  'Veer Nari & Family Welfare',
+                  'Senior Veterans',
+                  'Pension & Legal Guidance',
+                ].map((area) => (
+                  <span
+                    key={area}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E6D8C9] text-[#224632] text-[11.5px] sm:text-xs font-semibold shadow-[0_1px_2px_rgba(42,26,16,0.03)]"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5E43] shrink-0" aria-hidden="true" />
+                    <span>{area}</span>
+                  </span>
+                ))}
+              </div>
 
-            <p className="text-[15.5px] sm:text-[17px] leading-[1.75] text-[#6E5A4F] max-w-[40em]">
-              VeerSahayata is a confidential welfare assistance gateway for ex-servicemen,
-              transitioning personnel, CAPF veterans, Agniveers, Veer Naris, and their eligible
-              families. Tell us what matters to you — our dedicated AGF desk assesses every request
-              with dignity and connects you to timely, need-based support.
-            </p>
-
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 pt-0.5">
-              {[
-                'Ex-Servicemen & Veterans',
-                'Veer Naris & Families',
-                'CAPF & Agniveers',
-                '1,650+ Families Assisted',
-              ].map((tag) => (
-                <span
-                  key={tag}
-                  className="inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-1.5 rounded-full bg-[#E6EFE9] text-[#224632] text-[11.5px] sm:text-xs font-semibold"
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3.5 pt-2">
+                <a
+                  href="/veersahayata.html"
+                  className="btn-base btn-fill group w-full sm:w-auto !px-4 sm:!px-7 !py-3 sm:!py-3.5 !text-[12.5px] sm:!text-[14.5px]"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{tag}</span>
-                </span>
-              ))}
+                  <span>Explore welfare areas</span>
+                  <ArrowRight className="w-4 h-4 hidden sm:inline transition-transform group-hover:translate-x-1" />
+                </a>
+                <a
+                  href="/veersahayata.html"
+                  className="btn-base btn-outline w-full sm:w-auto !bg-white/80 !px-4 sm:!px-6 !py-3 sm:!py-3.5 !text-[12.5px] sm:!text-[14.5px]"
+                >
+                  <span>Track my request</span>
+                </a>
+              </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3.5 pt-2">
-              <a
-                href="/veersahayata.html"
-                className="btn-base btn-fill group w-full sm:w-auto !px-4 sm:!px-7 !py-3 sm:!py-3.5 !text-[12.5px] sm:!text-[14.5px]"
-              >
-                <span>Explore welfare areas</span>
-                <ArrowRight className="w-4 h-4 hidden sm:inline transition-transform group-hover:translate-x-1" />
-              </a>
-              <a
-                href="/veersahayata.html"
-                className="btn-base btn-outline w-full sm:w-auto !px-4 sm:!px-6 !py-3 sm:!py-3.5 !text-[12.5px] sm:!text-[14.5px]"
-              >
-                <span>Track my request</span>
-              </a>
+            {/* Distinct framed card with forest header band */}
+            <div className="lg:col-span-5 fx-r">
+              <div className="rounded-2xl bg-white border border-[#2A1A10]/10 shadow-[0_4px_12px_rgba(42,26,16,0.04),0_16px_36px_rgba(42,26,16,0.07)] overflow-hidden">
+                <div className="bg-gradient-to-r from-[#1D3E2C] to-[#28533B] px-5 sm:px-6 py-4 text-white flex items-center justify-between gap-3">
+                  <div>
+                    <span className="block text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#E5BE66]">
+                      Dedicated Welfare Desk
+                    </span>
+                    <span className="block font-hd font-bold text-base sm:text-lg mt-0.5">
+                      1,650+ Veteran Families Assisted
+                    </span>
+                  </div>
+                  <span className="w-9 h-9 rounded-full bg-white/10 border border-white/15 grid place-items-center shrink-0">
+                    <Shield className="w-4 h-4 text-[#E5BE66]" aria-hidden="true" />
+                  </span>
+                </div>
+
+                <div className="p-5 sm:p-6 divide-y divide-[#E6D8C9]">
+                  <div className="pb-4 flex items-start gap-3.5">
+                    <span className="w-9 h-9 rounded-xl bg-[#FAF4E8] border border-[#E6D8C9] text-[#8A3F14] grid place-items-center shrink-0 mt-0.5">
+                      <Shield className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="font-hd font-bold text-base sm:text-lg text-[#2A1A10]">
+                        11 Welfare Areas
+                      </h3>
+                      <p className="text-[13px] sm:text-[13.5px] text-[#6E5A4F] mt-0.5 leading-relaxed">
+                        Healthcare, children’s education, career resettlement, disability
+                        rehabilitation, and bereaved family support.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="py-4 flex items-start gap-3.5">
+                    <span className="w-9 h-9 rounded-xl bg-[#E6EFE9] border border-[#2F5E43]/15 text-[#2F5E43] grid place-items-center shrink-0 mt-0.5">
+                      <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="font-hd font-bold text-base sm:text-lg text-[#2A1A10]">
+                        Confidential Review
+                      </h3>
+                      <p className="text-[13px] sm:text-[13.5px] text-[#6E5A4F] mt-0.5 leading-relaxed">
+                        Every request is reviewed privately by our dedicated AGF welfare desk with
+                        respect, sensitivity, and due diligence.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-4 flex items-start gap-3.5">
+                    <span className="w-9 h-9 rounded-xl bg-[#FAF4E8] border border-[#E6D8C9] text-[#8A3F14] grid place-items-center shrink-0 mt-0.5">
+                      <HeartHandshake className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="font-hd font-bold text-base sm:text-lg text-[#2A1A10]">
+                        100% Need-Based
+                      </h3>
+                      <p className="text-[13px] sm:text-[13.5px] text-[#6E5A4F] mt-0.5 leading-relaxed">
+                        Fair assessment strictly on genuine need — completely independent of VeerNXT
+                        financial or investment products.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-5 fx-r">
-            <div className="rounded-2xl bg-[#FAF4E8] border border-[#E6D8C9] shadow-[0_1px_2px_rgba(42,26,16,0.03),0_10px_28px_rgba(42,26,16,0.05)] p-5 sm:p-7 divide-y divide-[#E6D8C9]">
-              <div className="pb-5 flex items-start gap-3.5">
-                <span className="w-10 h-10 rounded-xl bg-white border border-[#E6D8C9] text-[#8A3F14] grid place-items-center shrink-0 mt-0.5">
-                  <Shield className="w-5 h-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="font-hd font-bold text-lg sm:text-xl text-[#2A1A10]">
-                    11 Welfare Areas
-                  </h3>
-                  <p className="text-[13.5px] sm:text-[14px] text-[#6E5A4F] mt-1 leading-relaxed">
-                    Healthcare, children’s education, career resettlement, disability
-                    rehabilitation, and bereaved family support.
-                  </p>
+          {/* 3-Step Process Strip — Unique to VeerSahayata */}
+          <div className="fx-u pt-6 sm:pt-8 border-t border-[#2A1A10]/10">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+              <h3 className="font-hd font-bold text-lg sm:text-xl text-[#2A1A10]">
+                How VeerSahayata assistance works
+              </h3>
+              <span className="text-xs font-semibold text-[#2F5E43]">
+                Simple · Transparent · Paperwork-light
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-5">
+              {[
+                {
+                  step: '01',
+                  title: 'Submit Confidentially',
+                  desc: 'Choose your welfare area on the portal and share basic service and need details in under 3 minutes.',
+                },
+                {
+                  step: '02',
+                  title: 'AGF Desk Assessment',
+                  desc: 'Our veteran welfare team verifies eligibility privately and evaluates the right grant or referral path.',
+                },
+                {
+                  step: '03',
+                  title: 'Track & Receive Support',
+                  desc: 'Follow real-time case status with your unique Case ID until assistance is sanctioned and disbursed.',
+                },
+              ].map((item) => (
+                <div
+                  key={item.step}
+                  className="rounded-xl bg-white/90 border border-[#E6D8C9] p-4 sm:p-5 flex items-start gap-3.5 shadow-[0_1px_2px_rgba(42,26,16,0.03)]"
+                >
+                  <span className="w-8 h-8 rounded-lg bg-[#224632] text-[#E5BE66] font-hd font-bold text-sm grid place-items-center shrink-0">
+                    {item.step}
+                  </span>
+                  <div>
+                    <h4 className="font-hd font-bold text-[15.5px] text-[#2A1A10]">{item.title}</h4>
+                    <p className="text-[13px] text-[#6E5A4F] mt-1 leading-relaxed">{item.desc}</p>
+                  </div>
                 </div>
-              </div>
-
-              <div className="py-5 flex items-start gap-3.5">
-                <span className="w-10 h-10 rounded-xl bg-white border border-[#E6D8C9] text-[#2F5E43] grid place-items-center shrink-0 mt-0.5">
-                  <ShieldCheck className="w-5 h-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="font-hd font-bold text-lg sm:text-xl text-[#2A1A10]">
-                    Confidential Review
-                  </h3>
-                  <p className="text-[13.5px] sm:text-[14px] text-[#6E5A4F] mt-1 leading-relaxed">
-                    Every request is reviewed privately by our dedicated AGF welfare desk with
-                    respect, sensitivity, and due diligence.
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-5 flex items-start gap-3.5">
-                <span className="w-10 h-10 rounded-xl bg-white border border-[#E6D8C9] text-[#8A3F14] grid place-items-center shrink-0 mt-0.5">
-                  <HeartHandshake className="w-5 h-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="font-hd font-bold text-lg sm:text-xl text-[#2A1A10]">
-                    100% Need-Based
-                  </h3>
-                  <p className="text-[13.5px] sm:text-[14px] text-[#6E5A4F] mt-1 leading-relaxed">
-                    Fair assessment strictly on genuine need — completely independent of VeerNXT
-                    financial or investment products.
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
