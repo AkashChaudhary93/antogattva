@@ -13,13 +13,10 @@ export function Footer({ onNavigate }: FooterProps) {
   >(null);
 
   return (
-    <>
-      <div className="arches-divider" aria-hidden="true" />
-
-      <footer
-        id="contact"
-        className="site-footer bg-[#FAF4E8] pt-16 pb-[110px] text-[15px] text-[#6E5A4F]"
-      >
+    <footer
+      id="contact"
+      className="bg-[#FAF4E8] border-t border-[#E6D8C9] pt-16 pb-12 text-[15px] text-[#6E5A4F]"
+    >
         <div className="wrap relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.9fr_1.3fr_1.2fr] gap-10">
           <div>
             <a
@@ -165,6 +162,5 @@ export function Footer({ onNavigate }: FooterProps) {
           />
         )}
       </footer>
-    </>
   );
 }

@@ -6,9 +6,18 @@ import { CartDrawer } from './components/CartDrawer';
 import { HomePage } from './pages/HomePage';
 import { DonatePage } from './pages/DonatePage';
 import { ShopPage } from './pages/ShopPage';
+import { AdminPage } from './pages/AdminPage';
 import type { AppRoute } from './types';
 
 function resolveRoute(pathname: string): AppRoute {
+  if (
+    pathname === '/admin' ||
+    pathname.startsWith('/admin/') ||
+    pathname === '/antogatva/admin' ||
+    pathname === '/antogattva/admin'
+  ) {
+    return '/admin';
+  }
   if (pathname === '/donate' || pathname.startsWith('/donate/')) return '/donate';
   if (pathname === '/shop' || pathname.startsWith('/shop/')) return '/shop';
   return '/';
@@ -56,6 +65,10 @@ export default function App() {
     },
     []
   );
+
+  if (route === '/admin') {
+    return <AdminPage onNavigate={navigate} />;
+  }
 
   return (
     <CartProvider>

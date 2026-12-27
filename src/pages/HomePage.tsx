@@ -1,5 +1,30 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { CheckCircle2, FileText } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import {
+  ArrowRight,
+  ArrowUp,
+  ArrowUpRight,
+  Award,
+  Briefcase,
+  CheckCircle2,
+  ChevronDown,
+  Compass,
+  Eye,
+  FileSpreadsheet,
+  FileText,
+  GraduationCap,
+  Handshake,
+  HeartHandshake,
+  HeartPulse,
+  Home as HomeIcon,
+  Landmark,
+  Leaf,
+  Scale,
+  Shield,
+  ShieldCheck,
+  Sparkles,
+  Trophy,
+  Users,
+} from 'lucide-react';
 import {
   ABOUT_PARAGRAPHS,
   CORE_OBJECTIVES,
@@ -13,48 +38,89 @@ import {
 import type { AppRoute, GovernanceItem } from '../types';
 import { InfoModal } from '../components/InfoModal';
 import { SafeImage } from '../components/SafeImage';
+import { subscribeNewsletter } from '../lib/supabase';
 
 interface HomePageProps {
   onNavigate: (route: AppRoute, sectionId?: string, cause?: string) => void;
 }
 
-const HERO_BIG_SLIDES = [
-  { src: SITE_IMAGES.hero, alt: 'Rural Indian women artisans gathered in morning sunlight' },
-  { src: SITE_IMAGES.mission, alt: 'Village classroom with schoolchildren and teacher' },
-  { src: SITE_IMAGES.ethos, alt: 'Women artisans weaving at a traditional wooden handloom' },
-];
-
-const HERO_CIRC_SLIDES = [
-  { src: SITE_IMAGES.mission, alt: 'Sunlit village classroom learning circle' },
-  { src: SITE_IMAGES.newsletter, alt: 'Green terraced agricultural fields in rural India' },
-  { src: SITE_IMAGES.ethos, alt: 'Handloom artisan cooperative at work' },
+const HERO_SLIDES = [
+  {
+    src: SITE_IMAGES.field.hillsideMarch,
+    alt: 'Students from remote Northeast border villages marching along a misty hill road with Indian flags',
+    tag: 'Border Village Youth',
+    caption: 'Reaching remote communities across the Northeast & border areas',
+  },
+  {
+    src: SITE_IMAGES.field.rakhiArmedForces,
+    alt: 'Students tying Rakhi to Armed Forces personnel during a community outreach event',
+    tag: 'Armed Forces Partnership',
+    caption: 'Working side by side with the Armed Forces & local communities',
+  },
+  {
+    src: SITE_IMAGES.field.mountainSolar,
+    alt: 'Solar micro-grid panels installed overlooking mountain ranges under Project Bright Horizon',
+    tag: 'Project Bright Horizon',
+    caption: 'Bringing clean solar energy to remote mountain border villages',
+  },
 ];
 
 const PHOTO_STRIP = [
-  { src: SITE_IMAGES.ethos, alt: 'Women artisans at the handloom' },
-  { src: SITE_IMAGES.hero, alt: 'Community gathering in rural India' },
-  { src: SITE_IMAGES.mission, alt: 'Village classroom education' },
-  { src: SITE_IMAGES.newsletter, alt: 'Terraced agricultural fields' },
-  { src: SITE_IMAGES.products.khadiScarf, alt: 'Handwoven organic khadi textile' },
-  { src: SITE_IMAGES.products.terracottaLamp, alt: 'Terracotta heritage carved lamp' },
-  { src: SITE_IMAGES.products.dokraBrass, alt: 'Bastar Dokra lost-wax brass craft' },
+  { src: SITE_IMAGES.field.projectDeepak, alt: 'Project Deepak scholars in traditional attire', label: 'Project Deepak', region: 'Entrance Exam Mentorship' },
+  { src: SITE_IMAGES.field.rakhiArmedForces, alt: 'Students celebrating Raksha Bandhan with soldiers', label: 'Soldiers & Citizens', region: 'Armed Forces Outreach' },
+  { src: SITE_IMAGES.field.mountainSolar, alt: 'Mountain solar energy installation', label: 'Project Bright Horizon', region: 'Clean Solar Energy' },
+  { src: SITE_IMAGES.field.tricolourScholars, alt: 'Students lined up with Indian tricolour flags', label: 'Youth Leadership', region: 'Northeast Border Schools' },
+  { src: SITE_IMAGES.field.harGharTiranga, alt: 'Har Ghar Tiranga celebration with youth and Assam Rifles', label: 'Har Ghar Tiranga', region: 'Community Unity' },
+  { src: SITE_IMAGES.field.riverMentorship, alt: 'Scholars and mentors together by a mountain stream', label: 'Field Mentorship', region: 'Student Community' },
+  { src: SITE_IMAGES.field.armyCommunity, alt: 'Indian Army personnel and youth group at a community centre', label: 'Grassroots Partnership', region: 'Border Villages' },
+  { src: SITE_IMAGES.field.solarVillage, alt: 'Solar panels powering hillside village homes', label: 'Solar-Powered Homes', region: 'Rural Electrification' },
+  { src: SITE_IMAGES.field.diwaliScholars, alt: 'Students celebrating Diwali together with rangoli', label: 'Festival of Light', region: 'Residential Scholars' },
+  { src: SITE_IMAGES.field.youthSession, alt: 'Interactive student mentoring and community dining hall', label: 'Residential Learning', region: 'Holistic Support' },
 ];
 
-// Veterans & their Families is the biggest 2x2 callout box
 const BENTO_STYLES: Record<string, string> = {
-  'health-hunger': 'bg-[#F5E8DC]',
-  'education-livelihood': 'bg-white',
+  'health-hunger': 'bg-white hover:bg-[#FFFDF9]',
+  'education-livelihood': 'bg-white hover:bg-[#FFFDF9]',
   'veterans-families':
-    'tile-hero2 md:col-span-2 md:row-span-2 bg-[#8A3F14] text-white p-9',
-  'equality-care': 'bg-[#E6EFE9]',
-  'environment-sustainability': 'bg-white',
-  'heritage-culture': 'md:col-span-2 bg-[#2A1A10] text-white',
-  'employment-generation': 'bg-[#F5E8DC]',
-  sports: 'bg-[#E6EFE9]',
-  'rural-community': 'bg-white',
-  'traditional-medicine': 'md:col-span-2 bg-[#F5E8DC]',
-  'human-rights-security': 'bg-[#E6EFE9]',
+    'md:col-span-2 md:row-span-2 bg-gradient-to-br from-[#9C4A1B] via-[#8A3F14] to-[#5E2709] text-white border-[#8A3F14] p-7 sm:p-8 shadow-lg shadow-[#8A3F14]/15',
+  'equality-care': 'bg-white hover:bg-[#FFFDF9]',
+  'environment-sustainability': 'bg-white hover:bg-[#FFFDF9]',
+  'heritage-culture':
+    'md:col-span-2 bg-gradient-to-br from-[#2F1E13] to-[#1D120B] text-white border-[#2A1A10]',
+  'employment-generation': 'bg-white hover:bg-[#FFFDF9]',
+  sports: 'bg-white hover:bg-[#FFFDF9]',
+  'rural-community': 'bg-white hover:bg-[#FFFDF9]',
+  'traditional-medicine': 'md:col-span-2 bg-gradient-to-br from-[#F7ECDF] to-[#EFE0CE] border-[#E3CCB5]',
+  'human-rights-security': 'bg-white hover:bg-[#FFFDF9]',
 };
+
+const OBJECTIVE_ICONS: Record<string, ReactNode> = {
+  'health-hunger': <HeartPulse className="w-4 h-4" />,
+  'education-livelihood': <GraduationCap className="w-4 h-4" />,
+  'veterans-families': <Shield className="w-5 h-5" />,
+  'equality-care': <Users className="w-4 h-4" />,
+  'environment-sustainability': <Leaf className="w-4 h-4" />,
+  'heritage-culture': <Landmark className="w-4 h-4" />,
+  'employment-generation': <Briefcase className="w-4 h-4" />,
+  sports: <Trophy className="w-4 h-4" />,
+  'rural-community': <HomeIcon className="w-4 h-4" />,
+  'traditional-medicine': <Sparkles className="w-4 h-4" />,
+  'human-rights-security': <Scale className="w-4 h-4" />,
+};
+
+const ETHOS_ICONS: ReactNode[] = [
+  <HeartHandshake key="0" className="w-5 h-5" />,
+  <Handshake key="1" className="w-5 h-5" />,
+  <Eye key="2" className="w-5 h-5" />,
+  <Compass key="3" className="w-5 h-5" />,
+];
+
+const GOVERNANCE_ICONS: ReactNode[] = [
+  <ShieldCheck key="0" className="w-5 h-5" />,
+  <Handshake key="1" className="w-5 h-5" />,
+  <FileSpreadsheet key="2" className="w-5 h-5" />,
+  <Award key="3" className="w-5 h-5" />,
+];
 
 const BENTO_ORDER = [
   'health-hunger',
@@ -74,11 +140,11 @@ const HEADLINE_LINE_1 = ['Reaching', 'the', 'last', 'mile,'];
 const HEADLINE_LINE_2 = ['for', 'good', 'and', 'for', 'all'];
 
 export function HomePage({ onNavigate }: HomePageProps) {
-  const [bigSlide, setBigSlide] = useState(0);
-  const [circSlide, setCircSlide] = useState(0);
+  const [slideIdx, setSlideIdx] = useState(0);
   const [headlineGo, setHeadlineGo] = useState(false);
   const [activeGovernance, setActiveGovernance] = useState<GovernanceItem | null>(null);
   const [showTop, setShowTop] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
 
   const [newsletterName, setNewsletterName] = useState('');
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -86,8 +152,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const [newsletterMessage, setNewsletterMessage] = useState('');
 
   const rootRef = useRef<HTMLDivElement>(null);
-  const stripRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -97,15 +161,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
     } else {
       document.documentElement.classList.remove('js');
       setHeadlineGo(true);
+      return;
     }
 
-    if (reduced) return;
-    const t1 = setInterval(() => setBigSlide((i) => (i + 1) % HERO_BIG_SLIDES.length), 3600);
-    const t2 = setInterval(() => setCircSlide((i) => (i + 1) % HERO_CIRC_SLIDES.length), 4500);
-    return () => {
-      clearInterval(t1);
-      clearInterval(t2);
-    };
+    const timer = setInterval(() => setSlideIdx((i) => (i + 1) % HERO_SLIDES.length), 5000);
+    return () => clearInterval(timer);
   }, []);
 
   useEffect(() => {
@@ -140,11 +200,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
             setTimeout(() => {
               el.style.transitionDelay = '';
               el.classList.add('done');
-            }, 1400);
+            }, 1100);
           }
         });
       },
-      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -5% 0px' }
     );
 
     root.querySelectorAll('.fx-l, .fx-r, .fx-u, [data-count]').forEach((el) => io.observe(el));
@@ -152,23 +212,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
   }, []);
 
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let ticking = false;
     const update = () => {
       ticking = false;
-      setShowTop(window.scrollY > 700);
-      if (!reduced && stripRef.current && trackRef.current) {
-        const rect = stripRef.current.getBoundingClientRect();
-        const progress = Math.min(
-          Math.max((window.innerHeight - rect.top) / (window.innerHeight + rect.height), 0),
-          1
-        );
-        const wave = (progress - 0.5) * 48;
-        Array.from(trackRef.current.children).forEach((child, idx) => {
-          const dir = idx % 2 === 0 ? -1 : 1;
-          (child as HTMLElement).style.transform = `translateY(${dir * wave}px)`;
-        });
-      }
+      const y = window.scrollY;
+      setShowTop(y > 700);
+      const maxScroll = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        1
+      );
+      setScrollPct(Math.min(Math.max((y / maxScroll) * 100, 0), 100));
     };
     const onScroll = () => {
       if (!ticking) {
@@ -189,185 +242,290 @@ export function HomePage({ onNavigate }: HomePageProps) {
     (id) => CORE_OBJECTIVES.find((o) => o.id === id)!
   ).filter(Boolean);
 
-  const handleNewsletterSubmit = (e: FormEvent) => {
+  const handleNewsletterSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!newsletterName.trim() || newsletterName.trim().length < 2) {
+    const trimmedName = newsletterName.trim();
+    const trimmedEmail = newsletterEmail.trim();
+    if (!trimmedName || trimmedName.length < 2) {
       setNewsletterState('error');
       setNewsletterMessage('Please enter your name.');
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newsletterEmail.trim())) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       setNewsletterState('error');
       setNewsletterMessage('Please enter a valid email address.');
       return;
     }
+
+    const res = await subscribeNewsletter(trimmedName, trimmedEmail);
     setNewsletterState('success');
-    setNewsletterMessage(
-      `Thank you, ${newsletterName.trim()}. You are subscribed to quarterly field updates.`
-    );
+    if (res.ok && res.alreadySubscribed) {
+      setNewsletterMessage(`${trimmedName}, this email is already subscribed to our quarterly updates.`);
+    } else {
+      setNewsletterMessage(
+        `Thank you, ${trimmedName}. You are subscribed to quarterly field updates.`
+      );
+    }
     setNewsletterName('');
     setNewsletterEmail('');
   };
 
   let wordIdx = 0;
+  const activeSlide = HERO_SLIDES[slideIdx];
 
   return (
     <div ref={rootRef} className="overflow-x-clip">
-      {/* 1. LANDING PAGE (HERO) */}
-      <section className="py-0">
-        <div className="wrap grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-14 items-center pt-10 pb-16 lg:pt-16 lg:pb-[72px]">
-          <div>
-            <h1
-              className={`hero-h1 font-hd font-extrabold text-[clamp(38px,5vw,66px)] leading-[1.08] tracking-[-0.02em] text-[#2A1A10] ${
-                headlineGo ? 'go' : ''
-              }`}
-            >
-              <span>
-                {HEADLINE_LINE_1.map((word) => {
-                  const delay = wordIdx++ * 90;
-                  return (
-                    <span key={`l1-${wordIdx}`}>
-                      <span className="hero-word" style={{ transitionDelay: `${delay}ms` }}>
-                        {word}
-                      </span>{' '}
-                    </span>
-                  );
-                })}
-              </span>
-              <em className="block not-italic text-[#8A3F14] mt-1">
-                {HEADLINE_LINE_2.map((word) => {
-                  const delay = wordIdx++ * 90;
-                  return (
-                    <span key={`l2-${wordIdx}`}>
-                      <span className="hero-word" style={{ transitionDelay: `${delay}ms` }}>
-                        {word}
-                      </span>{' '}
-                    </span>
-                  );
-                })}
-              </em>
-            </h1>
-            <p className="hero-p mt-6 mb-8 max-w-[36em] text-[18px] leading-[1.65] text-[#6E5A4F]">
-              {FOUNDATION_INFO.heroSubtitle}
-            </p>
-            <div className="hero-acts flex gap-3 flex-wrap">
-              <a
-                href="/donate"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/donate');
-                }}
-                className="btn-base btn-fill"
-              >
-                Support our mission
-              </a>
-              <a
-                href="#objectives"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/', 'objectives');
-                }}
-                className="btn-base btn-outline"
-              >
-                See our Objectives
-              </a>
-            </div>
-          </div>
+      {/* Subtle Top Scroll Progress Hairline */}
+      <div
+        className="fixed top-0 left-0 right-0 h-[3px] z-50 pointer-events-none bg-transparent"
+        aria-hidden="true"
+      >
+        <div
+          className="h-full bg-gradient-to-r from-[#8A3F14] via-[#E5BE66] to-[#2F5E43] transition-[width] duration-75"
+          style={{ width: `${scrollPct}%` }}
+        />
+      </div>
 
-          <div className="mosaic-frame relative grid grid-cols-[1.25fr_1fr] grid-rows-[auto_auto] gap-4 items-end">
-            <div
-              className="hero-badge hidden sm:block absolute z-10 -left-9 -top-5 w-[118px] h-[118px] rounded-full bg-white text-[#224632] shadow-lg"
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 120 120" className="w-full h-full animate-spin-slow">
-                <defs>
-                  <path
-                    id="badge-circle-path"
-                    d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"
-                  />
-                </defs>
-                <text fontSize="11.2" fontWeight="700" letterSpacing="1.5" fill="currentColor">
-                  <textPath href="#badge-circle-path">
-                    Empowering rural India – For good and for all –{' '}
-                  </textPath>
-                </text>
-              </svg>
-              <i
-                className="absolute inset-[38%] bg-[#8A3F14]"
-                style={{ borderRadius: '50% 50% 8px 8px' }}
+      {/* FULL-SCREEN EDITORIAL HERO */}
+      <section className="relative w-full min-h-[calc(100svh-102px)] flex flex-col justify-between overflow-hidden bg-[#140D09]">
+        {/* Full-bleed crossfading background slides with Ken Burns zoom */}
+        <div className="absolute inset-0 z-0">
+          {HERO_SLIDES.map((s, idx) => (
+            <div key={s.src} className={`slide-item ${idx === slideIdx ? 'is-on' : ''}`}>
+              <SafeImage
+                src={s.src}
+                alt={s.alt}
+                loading="eager"
+                className="w-full h-full object-cover object-center"
               />
             </div>
+          ))}
+          {/* High-contrast directional editorial scrim so text is crisp on every photo */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(102deg, rgba(16, 11, 8, 0.92) 0%, rgba(20, 14, 10, 0.78) 44%, rgba(20, 14, 10, 0.34) 76%, rgba(20, 14, 10, 0.22) 100%)',
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-[#140D09]/85 via-transparent to-[#140D09]/30"
+            aria-hidden="true"
+          />
+        </div>
 
-            <div className="mosaic-big arch relative overflow-hidden row-span-2 h-[340px] lg:h-[480px] z-[1] bg-[#C9A688]">
-              {HERO_BIG_SLIDES.map((s, idx) => (
-                <div key={s.src} className={`slide-item ${idx === bigSlide ? 'is-on' : ''}`}>
-                  <SafeImage
-                    src={s.src}
-                    alt={s.alt}
-                    loading="eager"
-                    className="w-full h-full object-cover"
-                  />
+        {/* Hero foreground content */}
+        <div className="wrap relative z-10 flex-1 flex items-center py-14 sm:py-20">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div className="lg:col-span-8 max-w-3xl space-y-5 sm:space-y-6">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[11.5px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#F3C87B]">
+                <span className="w-2 h-2 rounded-full bg-[#E5BE66] animate-pulse" aria-hidden="true" />
+                Established March 2024 · Section 8 Non-Profit
+              </div>
+
+              <h1
+                className={`hero-h1 font-hd font-extrabold text-[clamp(38px,5.6vw,78px)] leading-[1.05] tracking-[-0.025em] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)] ${
+                  headlineGo ? 'go' : ''
+                }`}
+              >
+                <span>
+                  {HEADLINE_LINE_1.map((word) => {
+                    const delay = wordIdx++ * 70;
+                    return (
+                      <span key={`l1-${wordIdx}`}>
+                        <span className="hero-word" style={{ transitionDelay: `${delay}ms` }}>
+                          {word}
+                        </span>{' '}
+                      </span>
+                    );
+                  })}
+                </span>
+                <span className="block text-[#F3C87B] mt-1">
+                  {HEADLINE_LINE_2.map((word) => {
+                    const delay = wordIdx++ * 70;
+                    return (
+                      <span key={`l2-${wordIdx}`}>
+                        <span className="hero-word" style={{ transitionDelay: `${delay}ms` }}>
+                          {word}
+                        </span>{' '}
+                      </span>
+                    );
+                  })}
+                </span>
+              </h1>
+
+              <p className="hero-p max-w-[38em] text-[16.5px] sm:text-[18.5px] leading-[1.72] text-white/90 drop-shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
+                {FOUNDATION_INFO.heroSubtitle}
+              </p>
+
+              <div className="hero-acts flex gap-3.5 flex-wrap pt-2">
+                <a
+                  href="/donate"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/donate');
+                  }}
+                  className="btn-base btn-fill group !px-7 !py-3.5 shadow-lg shadow-[#8A3F14]/30"
+                >
+                  <span>Support our mission</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </a>
+                <a
+                  href="#objectives"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/', 'objectives');
+                  }}
+                  className="btn-base !border-white/50 !bg-white/10 backdrop-blur-md !text-white hover:!bg-white hover:!text-[#2A1A10] !px-6 !py-3.5"
+                >
+                  Explore objectives
+                </a>
+              </div>
+            </div>
+
+            {/* Active Slide Story Card (Desktop) */}
+            <div className="hidden lg:flex lg:col-span-4 justify-end">
+              <div className="w-full max-w-[310px] rounded-2xl bg-[#140D09]/65 backdrop-blur-md border border-white/15 p-5 text-white shadow-2xl">
+                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.16em] text-[#E5BE66]">
+                  <span>{activeSlide.tag}</span>
+                  <span className="tabular-nums text-white/60">
+                    0{slideIdx + 1} / 0{HERO_SLIDES.length}
+                  </span>
+                </div>
+                <p className="mt-2 text-sm text-white/90 leading-relaxed min-h-[42px]">
+                  {activeSlide.caption}
+                </p>
+                <div className="mt-4 flex gap-1.5">
+                  {HERO_SLIDES.map((s, idx) => (
+                    <button
+                      key={s.src}
+                      type="button"
+                      aria-label={`View slide ${idx + 1}: ${s.tag}`}
+                      onClick={() => setSlideIdx(idx)}
+                      className="flex-1 h-1 rounded-full bg-white/20 overflow-hidden cursor-pointer"
+                    >
+                      {idx === slideIdx && (
+                        <span
+                          key={`prog-${slideIdx}`}
+                          className="block h-full w-full bg-[#E5BE66] slide-progress-fill"
+                        />
+                      )}
+                      {idx < slideIdx && <span className="block h-full w-full bg-white/55" />}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom impact strip anchored inside full-screen hero */}
+        <div className="relative z-10 border-t border-white/15 bg-[#120C08]/70 backdrop-blur-md">
+          <div className="wrap py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-5 sm:gap-y-0 sm:divide-x sm:divide-white/15 flex-1">
+              {[
+                { count: 240000, suf: '+', initial: '2,40,000+', label: 'Lives reached' },
+                { count: 14, suf: '', initial: '14', label: 'States across India' },
+                { count: 380, suf: '+', initial: '380+', label: 'Villages served' },
+                { count: 3800, suf: '+', initial: '3,800+', label: 'Livelihoods enabled' },
+              ].map((stat, idx) => (
+                <div key={stat.label} className={idx > 0 ? 'sm:pl-8' : ''}>
+                  <b
+                    data-count={stat.count}
+                    data-suf={stat.suf}
+                    className="block font-hd font-extrabold text-[clamp(24px,2.7vw,36px)] leading-none text-white tabular-nums"
+                  >
+                    {stat.initial}
+                  </b>
+                  <span className="text-xs sm:text-[13px] text-white/75 mt-1.5 block">
+                    {stat.label}
+                  </span>
                 </div>
               ))}
             </div>
 
-            <div className="mosaic-circ relative overflow-hidden rounded-full aspect-square z-[1] bg-[#2F5E43]">
-              {HERO_CIRC_SLIDES.map((s, idx) => (
-                <div key={s.src} className={`slide-item ${idx === circSlide ? 'is-on' : ''}`}>
-                  <SafeImage
-                    src={s.src}
-                    alt={s.alt}
-                    loading="eager"
-                    className="w-full h-full object-cover"
+            <div className="flex items-center justify-between lg:justify-end gap-4">
+              {/* Mobile slide dots */}
+              <div className="flex lg:hidden items-center gap-2">
+                {HERO_SLIDES.map((s, idx) => (
+                  <button
+                    key={s.src}
+                    type="button"
+                    aria-label={`View slide ${idx + 1}`}
+                    onClick={() => setSlideIdx(idx)}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      idx === slideIdx ? 'w-7 bg-[#E5BE66]' : 'w-2 bg-white/40'
+                    }`}
                   />
-                </div>
-              ))}
-            </div>
-
-            <div className="mosaic-note arch relative z-[1] bg-[#8A3F14] text-white px-5 pt-10 pb-6 text-center font-hd font-bold text-[18px] leading-[1.25] min-h-[148px] flex items-center justify-center">
-              Established March 2024 · Section 8
+                ))}
+              </div>
+              <a
+                href="#about"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/', 'about');
+                }}
+                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-white/75 hover:text-[#F3C87B] transition-colors"
+              >
+                <span>Scroll</span>
+                <ChevronDown className="w-4 h-4 animate-float-slow" />
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* NUMBERS BAR */}
-      <div className="border-y border-[#E6D8C9]">
-        <div className="wrap grid grid-cols-2 md:grid-cols-4">
-          {[
-            { count: 240000, suf: '+', initial: '2,40,000+', label: 'lives reached' },
-            { count: 14, suf: '', initial: '14', label: 'states' },
-            { count: 380, suf: '+', initial: '380+', label: 'villages' },
-            { count: 3800, suf: '+', initial: '3,800+', label: 'micro-enterprise livelihoods' },
-          ].map((stat, idx) => (
-            <div
-              key={stat.label}
-              className={`py-7 px-6 transition-colors duration-300 hover:bg-[#FAF4E8] ${
-                idx === 0 ? 'pl-0' : 'border-l border-[#E6D8C9]'
-              } ${idx === 2 ? 'max-md:border-l-0 max-md:pl-0' : ''}`}
-            >
-              <b
-                data-count={stat.count}
-                data-suf={stat.suf}
-                className="block font-hd font-extrabold text-[clamp(30px,4vw,48px)] leading-none text-[#224632] tabular-nums"
-              >
-                {stat.initial}
-              </b>
-              <span className="text-[15px] text-[#6E5A4F] mt-1 block">{stat.label}</span>
+      {/* ABOUT SECTION */}
+      <section id="about" className="py-20 lg:py-28 scroll-mt-18 bg-white">
+        <div className="wrap grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="lg:col-span-5 fx-l space-y-6">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8A3F14] mb-3">
+                About Antogattva Foundation
+              </p>
+              <h2 className="font-hd font-extrabold text-[clamp(32px,4vw,50px)] text-[#2A1A10] leading-[1.08]">
+                Ultimately, it is about people.
+              </h2>
             </div>
-          ))}
-        </div>
-      </div>
 
-      {/* 7. ABOUT SECTION */}
-      <section id="about" className="belief-bg py-24 scroll-mt-18">
-        <div className="wrap grid grid-cols-1 md:grid-cols-[0.9fr_1.3fr] gap-8 lg:gap-16 items-start">
-          <h2 className="fx-l font-hd font-extrabold text-[clamp(32px,4.4vw,52px)] text-[#2A1A10]">
-            Ultimately, it is about people....
-          </h2>
-          <div className="fx-r space-y-5 text-[17px] leading-[1.75] text-[#2A1A10]">
+            {/* Editorial Sanskrit Motto Card anchoring the left column */}
+            <div className="rounded-2xl bg-[#FAF4E8] border border-[#E6D8C9] p-5 sm:p-6 relative overflow-hidden">
+              <div className="w-10 h-1 rounded-full bg-[#8A3F14] mb-3" />
+              <p className="font-hd text-xl sm:text-2xl font-bold text-[#8A3F14]">
+                सर्वे भवन्तु सुखिनः
+              </p>
+              <p className="text-sm text-[#6E5A4F] mt-1 italic">
+                “May all be happy, may all be free from illness, may all see what is auspicious.”
+              </p>
+            </div>
+
+            {/* Verified Credentials */}
+            <div className="flex flex-wrap gap-2">
+              {['Section 8 Non-Profit', '80G & 12A Exempt', 'CSR-1 Registered', 'NGO Darpan'].map(
+                (badge) => (
+                  <span
+                    key={badge}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E6EFE9] text-[#224632] text-xs font-semibold"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                    {badge}
+                  </span>
+                )
+              )}
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 fx-r space-y-5 text-[16.5px] sm:text-[17px] leading-[1.8] text-[#2A1A10]">
             {ABOUT_PARAGRAPHS.map((p, idx) => (
-              <p key={idx} className={idx > 0 ? 'text-[#6E5A4F]' : ''}>
+              <p
+                key={idx}
+                className={
+                  idx === 0
+                    ? 'text-[18px] sm:text-[19.5px] font-medium text-[#2A1A10] leading-[1.68]'
+                    : 'text-[#6E5A4F]'
+                }
+              >
                 {p}
               </p>
             ))}
@@ -375,82 +533,122 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* SCROLLABLE 7-ARCH PHOTO STRIP */}
-      <div
-        ref={stripRef}
-        className="w-full overflow-x-auto pt-8 pb-24 px-[clamp(24px,4vw,64px)]"
-        style={{ scrollbarColor: 'var(--coral) transparent', scrollbarWidth: 'thin' }}
-      >
-        <div ref={trackRef} className="flex gap-5 w-max items-start">
-          {PHOTO_STRIP.map((img, i) => (
+      {/* INFINITE EDITORIAL PHOTO MARQUEE */}
+      <div className="marquee-wrap relative w-full overflow-hidden pt-2 pb-20 sm:pb-24 bg-white">
+        {/* Soft side fade edges */}
+        <div
+          className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-white to-transparent z-10"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-white to-transparent z-10"
+          aria-hidden="true"
+        />
+
+        <div className="marquee-track gap-5">
+          {[...PHOTO_STRIP, ...PHOTO_STRIP].map((img, i) => (
             <div
-              key={img.src}
-              className={`group arch w-[240px] h-[320px] flex-none overflow-hidden bg-[#FAF4E8] border border-[#E6D8C9] will-change-transform ${
-                i % 2 === 1 ? 'mt-12' : ''
+              key={`${img.src}-${i}`}
+              className={`group relative w-[72vw] sm:w-[270px] lg:w-[300px] aspect-[4/5] flex-none rounded-2xl overflow-hidden bg-[#FAF4E8] border border-[#E6D8C9] shadow-sm hover:shadow-xl transition-shadow duration-300 ${
+                i % 2 === 1 ? 'mt-7' : ''
               }`}
             >
               <SafeImage
                 src={img.src}
                 alt={img.alt}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-[#1A110C]/80 via-[#1A110C]/10 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-300"
+                aria-hidden="true"
+              />
+              <div className="absolute bottom-0 inset-x-0 p-4 text-white transform translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
+                <span className="block text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#E5BE66]">
+                  {img.region}
+                </span>
+                <span className="block font-hd font-bold text-[17px] leading-snug mt-0.5">
+                  {img.label}
+                </span>
+              </div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* 8. OUR OBJECTIVES (Veterans & their Families = biggest callout box) */}
-      <section id="objectives" className="bg-[#FAF4E8] py-24 scroll-mt-18">
+      {/* 11 CORE OBJECTIVES BENTO */}
+      <section
+        id="objectives"
+        className="bg-[#FAF4E8] border-y border-[#E6D8C9] py-20 lg:py-28 scroll-mt-18"
+      >
         <div className="wrap">
-          <h2 className="fx-r font-hd font-extrabold text-[clamp(32px,4.6vw,56px)] text-[#2A1A10]">
-            Eleven objectives, one connected village
-          </h2>
-          <p className="fx-u lead text-[#6E5A4F] max-w-[38em] mt-4">
-            Each one is run through local committees and self-help groups, so the work keeps going
-            without us. Click any objective to support it directly.
-          </p>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 fx-u">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#2F5E43] mb-2">
+                Our Mandate
+              </p>
+              <h2 className="font-hd font-extrabold text-[clamp(30px,4vw,48px)] text-[#2A1A10]">
+                Eleven objectives, one connected village
+              </h2>
+              <p className="text-[#6E5A4F] mt-3">
+                Each programme is run through local committees and self-help groups so communities
+                build lasting self-reliance. Select any objective to support it directly.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('/donate')}
+              className="btn-base btn-outline self-start md:self-auto shrink-0"
+            >
+              View all causes <ArrowUpRight className="w-4 h-4" />
+            </button>
+          </div>
 
-          <div className="mt-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {orderedObjectives.map((obj, idx) => {
               const isHero2 = obj.id === 'veterans-families';
               const tileClass = BENTO_STYLES[obj.id] || 'bg-white';
               const isDark = obj.id === 'heritage-culture';
               const fxClass = idx % 2 === 0 ? 'fx-l' : 'fx-r';
-              const delay = `${(idx % 4) * 90}ms`;
+              const delay = `${(idx % 4) * 60}ms`;
 
               if (isHero2) {
                 return (
                   <div
                     key={obj.id}
-                    className={`bento-tile ${fxClass} ${tileClass}`}
+                    className={`bento-tile overflow-hidden ${fxClass} ${tileClass}`}
                     style={{ transitionDelay: delay }}
                   >
-                    <div>
-                      <span className="text-[13px] font-semibold opacity-90">
+                    {/* Subtle decorative crest glow */}
+                    <div
+                      className="pointer-events-none absolute -top-12 -right-12 w-48 h-48 rounded-full bg-[#E5BE66]/15 blur-2xl"
+                      aria-hidden="true"
+                    />
+                    <div className="relative z-10 flex items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/12 border border-white/15 text-[11px] font-bold uppercase tracking-[0.16em] text-[#F5E8DC]">
+                        <Shield className="w-3.5 h-3.5 text-[#E5BE66]" />
                         Priority Pillar · VeerSahayata
                       </span>
-                      <h3 className="font-hd font-bold text-[32px] sm:text-[36px] mt-1">
-                        {obj.title}
-                      </h3>
                     </div>
-                    <p className="text-[16px] leading-[1.55] text-white/95 mt-2">
+                    <h3 className="relative z-10 font-hd font-bold text-[28px] sm:text-[34px] mt-2 text-white leading-tight">
+                      {obj.title}
+                    </h3>
+                    <p className="relative z-10 text-[15.5px] leading-[1.65] text-white/90 mt-1">
                       {obj.description} {obj.impactHighlight}
                     </p>
-                    <div className="mt-auto pt-4 flex flex-wrap gap-2.5">
+                    <div className="relative z-10 mt-auto pt-6 flex flex-wrap gap-2.5">
                       <button
                         type="button"
                         onClick={() => onNavigate('/donate', undefined, obj.title)}
-                        className="btn-base btn-white"
+                        className="btn-base btn-white !py-2.5 !px-5 !text-xs"
                       >
                         Fund this objective
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => onNavigate('/donate', 'veersahayata')}
-                        className="btn-base !border-white/60 !text-white hover:!bg-white/15"
+                      <a
+                        href="/veersahayata.html"
+                        className="btn-base !border-white/50 !bg-white/10 !text-white hover:!bg-white/20 !py-2.5 !px-5 !text-xs"
                       >
-                        VeerSahayata Portal
-                      </button>
+                        VeerSahayata Portal <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
                     </div>
                   </div>
                 );
@@ -461,20 +659,36 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   key={obj.id}
                   type="button"
                   onClick={() => onNavigate('/donate', undefined, obj.title)}
-                  className={`bento-tile ${fxClass} text-left cursor-pointer ${tileClass}`}
+                  className={`bento-tile group ${fxClass} text-left cursor-pointer ${tileClass}`}
                   style={{ transitionDelay: delay }}
                 >
-                  <h3 className="font-hd font-bold text-[20px]">{obj.title}</h3>
+                  <div className="flex items-center justify-between w-full">
+                    <span
+                      className={`w-9 h-9 rounded-xl grid place-items-center transition-transform duration-300 group-hover:scale-110 ${
+                        isDark
+                          ? 'bg-white/10 text-[#E5BE66]'
+                          : 'bg-[#FAF4E8] text-[#8A3F14] border border-[#E6D8C9]'
+                      }`}
+                    >
+                      {OBJECTIVE_ICONS[obj.id]}
+                    </span>
+                    <ArrowUpRight
+                      className={`w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                        isDark ? 'text-white/40 group-hover:text-[#E5BE66]' : 'text-[#6E5A4F]/50 group-hover:text-[#8A3F14]'
+                      }`}
+                    />
+                  </div>
+                  <h3 className="font-hd font-bold text-[19px] mt-1">{obj.title}</h3>
                   <p
-                    className={`text-[14.5px] leading-[1.5] ${
+                    className={`text-[14px] leading-[1.6] ${
                       isDark ? 'text-[#E6D8C9]' : 'text-[#6E5A4F]'
                     }`}
                   >
                     {obj.description}
                   </p>
                   <span
-                    className={`mt-auto pt-2 inline-block text-[12px] font-semibold ${
-                      isDark ? 'text-[#F5E8DC]' : 'text-[#224632]'
+                    className={`mt-auto pt-3 inline-block text-xs font-semibold ${
+                      isDark ? 'text-[#F3C87B]' : 'text-[#224632]'
                     }`}
                   >
                     {obj.impactHighlight}
@@ -486,124 +700,166 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 9. HOW WE WORK */}
-      <section className="py-24">
+      {/* HOW WE WORK — 4-CARD EDITORIAL GRID */}
+      <section className="py-20 lg:py-28 bg-white">
         <div className="wrap">
-          <h2 className="fx-l font-hd font-extrabold text-[clamp(32px,4.6vw,56px)] text-[#2A1A10]">
-            How we work
-          </h2>
-          <p className="fx-u lead text-[#6E5A4F] max-w-[38em] mt-4">
-            Four principles keep our field teams humble, transparent and accountable to the people
-            they serve.
-          </p>
+          <div className="max-w-2xl fx-l">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8A3F14] mb-2">
+              Operating Ethos
+            </p>
+            <h2 className="font-hd font-extrabold text-[clamp(30px,4vw,48px)] text-[#2A1A10]">
+              How we work
+            </h2>
+            <p className="text-[#6E5A4F] mt-3">
+              Four principles keep our field teams humble, transparent, and accountable to the
+              communities they serve.
+            </p>
+          </div>
 
-          <div className="mt-12 border-t-2 border-[#2A1A10]">
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {ETHOS_VALUES.map((val, idx) => (
               <div
                 key={val.title}
-                className={`ethos-row ${
+                className={`group relative rounded-2xl bg-[#FAF4E8]/70 hover:bg-white border border-[#E6D8C9] hover:border-[#8A3F14]/40 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#2A1A10]/5 overflow-hidden ${
                   idx % 2 === 0 ? 'fx-l' : 'fx-r'
-                } grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-2 md:gap-10 py-[30px] border-b border-[#E6D8C9] items-baseline`}
+                }`}
+                style={{ transitionDelay: `${idx * 70}ms` }}
               >
+                {/* Animated top accent line */}
+                <div
+                  className={`absolute top-0 left-0 right-0 h-1 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ${
+                    idx % 2 === 0 ? 'bg-[#8A3F14]' : 'bg-[#2F5E43]'
+                  }`}
+                />
+                <div className="flex items-center justify-between mb-6">
+                  <span
+                    className={`w-11 h-11 rounded-xl grid place-items-center transition-colors duration-300 ${
+                      idx % 2 === 0
+                        ? 'bg-[#8A3F14]/10 text-[#8A3F14] group-hover:bg-[#8A3F14] group-hover:text-white'
+                        : 'bg-[#2F5E43]/10 text-[#2F5E43] group-hover:bg-[#2F5E43] group-hover:text-white'
+                    }`}
+                  >
+                    {ETHOS_ICONS[idx]}
+                  </span>
+                  <span className="font-hd font-extrabold text-3xl text-[#2A1A10]/12 group-hover:text-[#8A3F14]/25 transition-colors">
+                    0{idx + 1}
+                  </span>
+                </div>
                 <h3
-                  className={`font-hd font-bold text-[clamp(26px,3.4vw,40px)] ${
+                  className={`font-hd font-bold text-2xl ${
                     idx % 2 === 0 ? 'text-[#6B2E0D]' : 'text-[#224632]'
                   }`}
                 >
                   {val.title}
                 </h3>
-                <p className="text-[#6E5A4F]">{val.desc}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#6E5A4F]">{val.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* REVERSE TICKER */}
-      <div
-        className="bg-[#F5E8DC] text-[#6B2E0D] overflow-hidden whitespace-nowrap py-4"
-        aria-hidden="true"
+      {/* OUR STORY — DEEP FOREST WITH AMBIENT GLOW & GLASS TIMELINE */}
+      <section
+        id="story"
+        className="relative overflow-hidden bg-gradient-to-br from-[#1A3828] via-[#224632] to-[#152E20] text-white py-20 lg:py-28 scroll-mt-18"
       >
-        <div className="animate-marquee-rev font-hd font-bold text-[24px]">
-          {[0, 1].map((dup) => (
-            <span key={dup}>
-              {ETHOS_VALUES.map((v) => (
-                <span key={`${dup}-${v.title}`}>
-                  <span className="mx-1">{v.title}</span>
-                  <i
-                    className="inline-block w-[14px] h-[19px] bg-[#8A3F14] mx-[26px] align-[-2px]"
-                    style={{ borderRadius: '99px 99px 3px 3px' }}
-                  />
-                </span>
+        <div
+          className="pointer-events-none absolute -top-24 right-0 w-[520px] h-[520px] rounded-full bg-[#E5BE66]/10 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute bottom-0 -left-24 w-[420px] h-[420px] rounded-full bg-[#8A3F14]/15 blur-3xl"
+          aria-hidden="true"
+        />
+
+        <div className="wrap relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-7 fx-l">
+            <p className="text-xs font-bold tracking-[0.22em] uppercase text-[#E5BE66] mb-2">
+              {STORY_CONTENT.heading}
+            </p>
+            <h2 className="font-hd font-extrabold text-[clamp(28px,3.8vw,48px)] text-white leading-[1.1]">
+              {STORY_CONTENT.subheading}
+            </h2>
+
+            <div className="mt-7 space-y-4 text-[16.5px] leading-[1.78] text-white/88">
+              {STORY_CONTENT.paragraphs.map((p, idx) => (
+                <p key={idx} className={idx === 0 ? 'text-white font-medium' : ''}>
+                  {p}
+                </p>
               ))}
-            </span>
-          ))}
-        </div>
-      </div>
+            </div>
 
-      {/* 10. OUR STORY */}
-      <section id="story" className="bg-[#224632] text-white py-24 scroll-mt-18">
-        <div className="wrap">
-          <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#F5E8DC] mb-2">
-            {STORY_CONTENT.heading}
-          </p>
-          <h2 className="fx-r font-hd font-extrabold text-[clamp(30px,4.2vw,50px)] text-white max-w-4xl">
-            {STORY_CONTENT.subheading}
-          </h2>
-
-          <div className="mt-8 space-y-5 text-[17px] leading-[1.75] text-white/90 max-w-4xl">
-            {STORY_CONTENT.paragraphs.map((p, idx) => (
-              <p key={idx}>{p}</p>
-            ))}
+            <div className="mt-8 flex flex-wrap gap-3">
+              {STORY_CONTENT.reports.map((rep) => (
+                <button
+                  key={rep.label}
+                  type="button"
+                  onClick={() => setActiveGovernance(GOVERNANCE_ITEMS[2])}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 cursor-pointer"
+                >
+                  <FileText className="w-4 h-4 text-[#E5BE66]" aria-hidden="true" />
+                  <span>{rep.label}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-3">
-            {STORY_CONTENT.reports.map((rep) => (
-              <button
-                key={rep.label}
-                type="button"
-                onClick={() => setActiveGovernance(GOVERNANCE_ITEMS[2])}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/12 hover:bg-white/20 border border-white/25 text-xs font-semibold text-white transition-colors cursor-pointer"
-              >
-                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{rep.label}</span>
-              </button>
-            ))}
-          </div>
+          <div className="lg:col-span-5 fx-r lg:pt-2">
+            <h3 className="font-hd font-bold text-2xl sm:text-3xl text-[#F5E8DC] mb-7">
+              {STORY_CONTENT.timelineHeading}
+            </h3>
 
-          <h3 className="font-hd font-bold text-2xl sm:text-3xl text-[#F5E8DC] mt-14 mb-8">
-            {STORY_CONTENT.timelineHeading}
-          </h3>
-
-          <div className="story-tl">
-            {STORY_CONTENT.timeline.map((item, idx) => (
-              <article key={item.date} className={idx % 2 === 0 ? 'fx-l' : 'fx-r'}>
-                <time className="font-hd font-extrabold text-[28px] sm:text-[32px] block text-[#F5E8DC]">
-                  {item.date}
-                </time>
-                <p className="mt-1.5 text-[17px] text-white/95 max-w-[40em]">{item.text}</p>
-              </article>
-            ))}
+            <div className="story-tl">
+              {STORY_CONTENT.timeline.map((item, idx) => (
+                <article key={item.date} className={idx % 2 === 0 ? 'fx-l' : 'fx-r'}>
+                  <div className="rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 hover:border-[#E5BE66]/40 px-4 py-3.5 transition-all duration-300 hover:translate-x-1">
+                    <time className="font-hd font-bold text-lg sm:text-xl block text-[#E5BE66]">
+                      {item.date}
+                    </time>
+                    <p className="mt-1 text-[14.5px] leading-relaxed text-white/90">{item.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 11. LEADERSHIP (Diya image + Quiet hands. Lasting work.) */}
-      <section id="leadership" className="py-24 scroll-mt-18">
-        <div className="wrap grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-6 fx-l">
-            <div className="arch overflow-hidden border border-[#E6D8C9] shadow-sm bg-[#2A1A10] aspect-[16/11]">
+      {/* LEADERSHIP — THE PEOPLE BEHIND THE WORK */}
+      <section id="leadership" className="py-20 lg:py-28 scroll-mt-18 bg-white">
+        <div className="wrap grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div className="lg:col-span-6 fx-l relative">
+            {/* Warm ambient glow behind diya photograph */}
+            <div
+              className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#8A3F14]/20 via-[#E5BE66]/15 to-transparent blur-xl"
+              aria-hidden="true"
+            />
+            <div className="group relative rounded-2xl overflow-hidden border border-[#E6D8C9] shadow-xl bg-[#2A1A10] aspect-[16/10]">
               <SafeImage
                 src={SITE_IMAGES.leadershipDiya}
                 alt="Traditional Indian brass diya and clay oil lamps glowing at dusk"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-[#1A110C]/60 via-transparent to-transparent"
+                aria-hidden="true"
+              />
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white/90 text-xs">
+                <span className="px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 font-medium">
+                  Quiet hands · Lasting work
+                </span>
+              </div>
             </div>
           </div>
 
           <div className="lg:col-span-6 fx-r space-y-5">
             <div>
-              <h2 className="font-hd font-extrabold text-[clamp(30px,4vw,46px)] text-[#2A1A10]">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#2F5E43] mb-2">
+                Stewardship
+              </p>
+              <h2 className="font-hd font-extrabold text-[clamp(28px,3.8vw,44px)] text-[#2A1A10]">
                 {LEADERSHIP_CONTENT.heading}
               </h2>
               <p className="mt-1 font-hd italic text-xl text-[#8A3F14]">
@@ -611,7 +867,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </p>
             </div>
 
-            <div className="space-y-4 text-[17px] leading-[1.7] text-[#2A1A10]">
+            <div className="space-y-4 text-[16.5px] leading-[1.75] text-[#2A1A10]">
               {LEADERSHIP_CONTENT.paragraphs.map((p, idx) => (
                 <p key={idx} className={idx > 0 ? 'text-[#6E5A4F]' : 'font-medium'}>
                   {p}
@@ -619,7 +875,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               ))}
             </div>
 
-            <blockquote className="p-5 rounded-2xl bg-[#FAF4E8] border border-[#E6D8C9]">
+            <blockquote className="relative p-6 rounded-2xl bg-gradient-to-br from-[#FAF4E8] to-[#F5E8DC] border border-[#E6D8C9] border-l-4 border-l-[#8A3F14]">
               <p className="font-hd text-lg sm:text-xl font-bold text-[#8A3F14]">
                 {LEADERSHIP_CONTENT.sanskritQuote}
               </p>
@@ -635,14 +891,19 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* TRUST & GOVERNANCE */}
-      <section className="bg-[#F5E8DC] py-24">
+      {/* TRUST & GOVERNANCE — TACTILE CARDS */}
+      <section className="bg-[#FAF4E8] border-t border-[#E6D8C9] py-20 lg:py-28">
         <div className="wrap">
-          <h2 className="fx-r font-hd font-extrabold text-[clamp(30px,4.2vw,50px)] max-w-4xl text-[#2A1A10]">
-            Where your money goes, and how we prove it
-          </h2>
+          <div className="max-w-3xl fx-u">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8A3F14] mb-2">
+              Governance &amp; Transparency
+            </p>
+            <h2 className="font-hd font-extrabold text-[clamp(28px,3.8vw,44px)] text-[#2A1A10]">
+              Where your money goes, and how we prove it
+            </h2>
+          </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-14">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
             {GOVERNANCE_ITEMS.map((item, idx) => (
               <button
                 key={item.id}
@@ -650,12 +911,21 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 onClick={() => setActiveGovernance(item)}
                 className={`trust-item ${
                   idx % 2 === 0 ? 'fx-l' : 'fx-r'
-                } text-left grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 py-6 border-t border-[#2A1A10]/20 cursor-pointer`}
+                } text-left flex items-start gap-4 p-6 rounded-2xl bg-white border border-[#E6D8C9] hover:border-[#8A3F14]/40 hover:shadow-lg hover:shadow-[#2A1A10]/5 hover:-translate-y-1 transition-all duration-300 cursor-pointer group`}
               >
-                <h3 className="font-hd font-bold text-[21px] text-[#2A1A10]">{item.title}</h3>
-                <p className="col-start-1 text-[#6E5A4F] text-[15px]">{item.summary}</p>
+                <span className="w-11 h-11 rounded-xl bg-[#FAF4E8] border border-[#E6D8C9] text-[#8A3F14] grid place-items-center shrink-0 group-hover:bg-[#8A3F14] group-hover:text-white transition-colors duration-300">
+                  {GOVERNANCE_ICONS[idx]}
+                </span>
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-hd font-bold text-xl text-[#2A1A10] group-hover:text-[#8A3F14] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-[#6E5A4F] text-[14.5px] leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
                 <span
-                  className="plus-circle row-span-2 col-start-2 self-center w-11 h-11 rounded-full bg-[#2A1A10] text-white grid place-items-center text-[20px]"
+                  className="plus-circle self-center w-10 h-10 rounded-full border border-[#2A1A10]/15 bg-[#FAF4E8] text-[#2A1A10] grid place-items-center text-lg shrink-0"
                   aria-hidden="true"
                 >
                   +
@@ -666,54 +936,76 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 12. STAY CLOSE TO THE WORK */}
-      <div className="bg-[#8A3F14] text-white py-[88px]">
-        <div className="wrap grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-8 md:gap-14 items-center">
-          <div className="fx-l">
-            <h2 className="font-hd font-extrabold text-[clamp(32px,4.6vw,56px)] text-white">
+      {/* QUARTERLY UPDATES */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#944416] via-[#8A3F14] to-[#5E2609] text-white py-16 lg:py-24">
+        <div
+          className="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full bg-[#E5BE66]/15 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="wrap relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-6 fx-l">
+            <span className="inline-block text-xs font-bold uppercase tracking-[0.22em] text-[#F3C87B] mb-2">
+              Quarterly Field Dispatches
+            </span>
+            <h2 className="font-hd font-extrabold text-[clamp(28px,4vw,46px)] text-white">
               Stay close to the work
             </h2>
-            <p className="mt-3.5 max-w-[30em] text-white/90">
-              A quarterly field report with impact numbers, artisan stories and where the money went.
+            <p className="mt-3 max-w-[32em] text-white/90 text-[16px] leading-relaxed">
+              A quarterly field report with impact numbers, artisan stories, and transparent
+              utilisation updates.
             </p>
           </div>
 
-          <form onSubmit={handleNewsletterSubmit} noValidate className="fx-r grid gap-2.5">
-            <label htmlFor="newsletter-name" className="sr-only">
-              Your name
-            </label>
-            <input
-              id="newsletter-name"
-              type="text"
-              value={newsletterName}
-              onChange={(e) => {
-                setNewsletterName(e.target.value);
-                if (newsletterState !== 'idle') setNewsletterState('idle');
-              }}
-              placeholder="Your name"
-              className="px-[18px] py-[15px] border-0 rounded-full text-[16px] text-[#2A1A10] bg-white w-full focus:outline-[3px] focus:outline-[#2A1A10] focus:outline-offset-2"
-            />
-            <label htmlFor="newsletter-email" className="sr-only">
-              Email address
-            </label>
-            <input
-              id="newsletter-email"
-              type="email"
-              value={newsletterEmail}
-              onChange={(e) => {
-                setNewsletterEmail(e.target.value);
-                if (newsletterState !== 'idle') setNewsletterState('idle');
-              }}
-              placeholder="Email address"
-              required
-              className="px-[18px] py-[15px] border-0 rounded-full text-[16px] text-[#2A1A10] bg-white w-full focus:outline-[3px] focus:outline-[#2A1A10] focus:outline-offset-2"
-            />
-            <button type="submit" className="btn-base btn-white w-full sm:w-auto justify-self-start">
-              Subscribe
-            </button>
-            <small className="opacity-90 text-[13.5px]">
-              One email a quarter. Unsubscribe any time.
-            </small>
+          <form
+            onSubmit={handleNewsletterSubmit}
+            noValidate
+            className="lg:col-span-6 fx-r rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-5 sm:p-6 space-y-3.5 shadow-xl"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label htmlFor="newsletter-name" className="sr-only">
+                  Your name
+                </label>
+                <input
+                  id="newsletter-name"
+                  type="text"
+                  value={newsletterName}
+                  onChange={(e) => {
+                    setNewsletterName(e.target.value);
+                    if (newsletterState !== 'idle') setNewsletterState('idle');
+                  }}
+                  placeholder="Your name"
+                  className="px-4 py-3 border border-transparent focus:border-[#E5BE66] rounded-xl text-[15px] text-[#2A1A10] bg-white w-full outline-none transition-colors"
+                />
+              </div>
+              <div>
+                <label htmlFor="newsletter-email" className="sr-only">
+                  Email address
+                </label>
+                <input
+                  id="newsletter-email"
+                  type="email"
+                  value={newsletterEmail}
+                  onChange={(e) => {
+                    setNewsletterEmail(e.target.value);
+                    if (newsletterState !== 'idle') setNewsletterState('idle');
+                  }}
+                  placeholder="Email address"
+                  required
+                  className="px-4 py-3 border border-transparent focus:border-[#E5BE66] rounded-xl text-[15px] text-[#2A1A10] bg-white w-full outline-none transition-colors"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <button type="submit" className="btn-base btn-white group">
+                <span>Subscribe</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </button>
+              <small className="text-white/85 text-xs">
+                One email a quarter. Unsubscribe any time.
+              </small>
+            </div>
 
             {newsletterState === 'error' && (
               <p role="alert" className="text-sm font-semibold text-[#F5E8DC]">
@@ -723,7 +1015,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             {newsletterState === 'success' && (
               <p
                 role="status"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-white bg-[#224632] px-4 py-2 rounded-full"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-white bg-[#224632] px-4 py-2 rounded-lg"
               >
                 <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                 {newsletterMessage}
@@ -731,21 +1023,20 @@ export function HomePage({ onNavigate }: HomePageProps) {
             )}
           </form>
         </div>
-      </div>
+      </section>
 
-      {/* Back to top arch button */}
+      {/* Back to top */}
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Back to top"
-        className={`fixed right-5 bottom-6 w-12 h-12 border-0 bg-[#2A1A10] hover:bg-[#8A3F14] text-white font-bold text-xl cursor-pointer z-30 transition-all duration-300 ${
+        className={`fixed right-5 bottom-6 w-11 h-11 rounded-full border border-[#E6D8C9] bg-[#2A1A10] hover:bg-[#8A3F14] text-white grid place-items-center shadow-lg cursor-pointer z-30 transition-all duration-200 ${
           showTop
             ? 'opacity-100 translate-y-0 pointer-events-auto'
-            : 'opacity-0 translate-y-5 pointer-events-none'
+            : 'opacity-0 translate-y-3 pointer-events-none'
         }`}
-        style={{ borderRadius: '999px 999px 10px 10px' }}
       >
-        ↑
+        <ArrowUp className="w-4 h-4" aria-hidden="true" />
       </button>
 
       {activeGovernance && (

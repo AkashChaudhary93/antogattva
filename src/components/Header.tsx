@@ -76,7 +76,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
         aria-hidden="true"
       />
 
-      <div className="topbar bg-[#2A1A10] text-[#FAF4E8] text-[13px] flex justify-center gap-8 px-4 py-[7px] flex-wrap">
+      <div className="topbar bg-[#2A1A10] text-[#FAF4E8] text-xs sm:text-[13px] flex justify-center gap-x-6 gap-y-1 px-4 py-[7px] flex-wrap text-center">
         <span>Donations are 80G tax-exempt</span>
         <span className="hidden sm:inline tabular-nums">Ph – {FOUNDATION_INFO.phone}</span>
         <span className="hidden sm:inline">{FOUNDATION_INFO.email}</span>
@@ -139,14 +139,16 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
             )}
 
             <a
-              href="/donate"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNav('/donate');
-              }}
-              className="hidden sm:inline-flex btn-base btn-fill !py-[10px] !px-[22px]"
+              href="/veersahayata.html"
+              aria-label="VeerNXT — VeerSahayata Veteran & Family Welfare Portal"
+              title="VeerSahayata — Veteran & Family Welfare"
+              className="inline-flex items-center justify-center rounded-full p-0.5 transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-[#2F5E43]"
             >
-              Donate
+              <img
+                src="/assets/images/veernxt_logo.png"
+                alt="VeerNXT — VeerSahayata"
+                className="h-11 sm:h-12 w-auto object-contain"
+              />
             </a>
 
             <button
@@ -183,14 +185,15 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               ))}
               <div className="pt-3 mt-2 border-t border-[#E6D8C9]">
                 <a
-                  href="/donate"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNav('/donate');
-                  }}
-                  className="btn-base btn-fill w-full"
+                  href="/veersahayata.html"
+                  className="flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl bg-[#FAF4E8] border border-[#E6D8C9] text-sm font-semibold text-[#224632] hover:bg-[#F5E8DC] no-underline"
                 >
-                  Donate Now
+                  <img
+                    src="/assets/images/veernxt_logo.png"
+                    alt="VeerNXT"
+                    className="h-9 w-auto object-contain"
+                  />
+                  <span>VeerSahayata Welfare Portal</span>
                 </a>
               </div>
             </nav>

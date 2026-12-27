@@ -1,4 +1,4 @@
-export type AppRoute = '/' | '/donate' | '/shop';
+export type AppRoute = '/' | '/donate' | '/shop' | '/admin';
 
 export type ObjectiveIconName =
   | 'HeartPulse'

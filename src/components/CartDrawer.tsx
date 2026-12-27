@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { FOUNDATION_INFO, formatINR } from '../data/foundation';
 import { useCart } from '../context/CartContext';
+import { saveShopOrder } from '../lib/supabase';
 import { SafeImage } from './SafeImage';
 
 export function CartDrawer() {
@@ -112,6 +113,20 @@ export function CartDrawer() {
     const whatsappUrl = `https://wa.me/${FOUNDATION_INFO.whatsappNumber}?text=${encodeURIComponent(
       messageText
     )}`;
+
+    void saveShopOrder({
+      customerName: customer.name.trim(),
+      customerPhone: customer.phone.trim(),
+      customerAddress: customer.address.trim(),
+      notes: customer.notes.trim() || undefined,
+      items: items.map((i) => ({
+        productId: i.product.id,
+        name: i.product.name,
+        price: i.product.price,
+        quantity: i.quantity,
+      })),
+      grandTotal,
+    });
 
     const a = document.createElement('a');
     a.href = whatsappUrl;

@@ -4,13 +4,14 @@ import {
   CheckCircle2,
   HeartHandshake,
   Home,
-  Lock,
   Printer,
   Shield,
   ShieldCheck,
   X,
 } from 'lucide-react';
 import { CORE_OBJECTIVES, FOUNDATION_INFO, formatINR } from '../data/foundation';
+import { VeerSahayataPortal } from '../components/VeerSahayataPortal';
+import { saveDonationPledge } from '../lib/supabase';
 import type { AppRoute } from '../types';
 
 const PRESET_AMOUNTS = [500, 1000, 2500, 5000, 10000];
@@ -62,18 +63,6 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
     timestamp: string;
   } | null>(null);
 
-  // VeerSahayata confidential questionnaire state
-  const [veerForm, setVeerForm] = useState({
-    applicantName: '',
-    serviceCategory: 'Indian Army Veteran / ESM',
-    supportCategory: 'Healthcare',
-    phone: '',
-    email: '',
-    details: '',
-  });
-  const [veerErrors, setVeerErrors] = useState<Record<string, string | undefined>>({});
-  const [veerSubmittedRef, setVeerSubmittedRef] = useState<string | null>(null);
-
   useEffect(() => {
     if (initialCause && CAUSES.includes(initialCause)) {
       setCause(initialCause);
@@ -110,49 +99,36 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
     const rand = Math.floor(100000 + Math.random() * 900000);
+    const referenceId = `AGF-${new Date().getFullYear()}-${rand}`;
+    const upperPan = donor.pan.trim().toUpperCase();
+
+    void saveDonationPledge({
+      referenceId,
+      frequency,
+      amount: effectiveAmount,
+      cause,
+      donorName: donor.fullName.trim(),
+      donorEmail: donor.email.trim().toLowerCase(),
+      donorPhone: donor.phone.trim(),
+      donorAddress: donor.address.trim(),
+      donorPan: upperPan || undefined,
+    });
+
     setPledge({
-      referenceId: `AGF-${new Date().getFullYear()}-${rand}`,
+      referenceId,
       amount: effectiveAmount,
       frequency,
       cause,
-      donor: { ...donor, pan: donor.pan.trim().toUpperCase() },
+      donor: { ...donor, pan: upperPan },
       timestamp: new Date().toLocaleDateString('en-IN', {
         day: '2-digit',
         month: 'short',
         year: 'numeric',
       }),
-    });
-  };
-
-  const handleVeerSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const next: Record<string, string | undefined> = {};
-    if (!veerForm.applicantName.trim() || veerForm.applicantName.trim().length < 2) {
-      next.applicantName = 'Please enter your full name.';
-    }
-    const cleanPhone = veerForm.phone.replace(/[\s\-+()]/g, '');
-    if (!cleanPhone || !/^\d{10,13}$/.test(cleanPhone)) {
-      next.phone = 'Please enter a valid 10-digit contact number.';
-    }
-    if (!veerForm.details.trim() || veerForm.details.trim().length < 15) {
-      next.details = 'Please share a brief description of the assistance required.';
-    }
-    setVeerErrors(next);
-    if (Object.keys(next).length > 0) return;
-
-    const ref = `VS-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`;
-    setVeerSubmittedRef(ref);
-    setVeerForm({
-      applicantName: '',
-      serviceCategory: 'Indian Army Veteran / ESM',
-      supportCategory: 'Healthcare',
-      phone: '',
-      email: '',
-      details: '',
     });
   };
 
@@ -279,7 +255,7 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
                             if (errors.amount) setErrors({ ...errors, amount: undefined });
                           }}
                           placeholder="e.g. 3500"
-                          className="w-full pl-9 pr-4 py-3 rounded-full border border-[#E6D8C9] text-base font-semibold text-[#2A1A10] tabular-nums focus:border-[#8A3F14]"
+                          className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-[#D6C7B8] text-base font-semibold text-[#2A1A10] tabular-nums focus:border-[#8A3F14]"
                         />
                       </div>
                     </div>
@@ -308,7 +284,7 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
                     id="donation-cause"
                     value={cause}
                     onChange={(e) => setCause(e.target.value)}
-                    className="w-full px-4 py-3 rounded-full border border-[#E6D8C9] bg-white text-sm font-medium text-[#2A1A10] focus:border-[#8A3F14]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#D6C7B8] bg-white text-sm font-medium text-[#2A1A10] focus:border-[#8A3F14]"
                   >
                     {CAUSES.map((c) => (
                       <option key={c} value={c}>
@@ -344,8 +320,8 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
                           if (errors.fullName) setErrors({ ...errors, fullName: undefined });
                         }}
                         placeholder="e.g. Rajeshwar Kulkarni"
-                        className={`w-full px-4 py-2.5 text-sm rounded-full border bg-white text-[#2A1A10] ${
-                          errors.fullName ? 'border-[#8A3F14]' : 'border-[#E6D8C9]'
+                        className={`w-full px-4 py-2.5 text-sm rounded-xl border bg-white text-[#2A1A10] ${
+                          errors.fullName ? 'border-[#8A3F14]' : 'border-[#D6C7B8]'
                         }`}
                       />
                       {errors.fullName && (
@@ -370,8 +346,8 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
                           if (errors.email) setErrors({ ...errors, email: undefined });
                         }}
                         placeholder="name@example.com"
-                        className={`w-full px-4 py-2.5 text-sm rounded-full border bg-white text-[#2A1A10] ${
-                          errors.email ? 'border-[#8A3F14]' : 'border-[#E6D8C9]'
+                        className={`w-full px-4 py-2.5 text-sm rounded-xl border bg-white text-[#2A1A10] ${
+                          errors.email ? 'border-[#8A3F14]' : 'border-[#D6C7B8]'
                         }`}
                       />
                       {errors.email && (
@@ -396,8 +372,8 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
                           if (errors.phone) setErrors({ ...errors, phone: undefined });
                         }}
                         placeholder="7889530025"
-                        className={`w-full px-4 py-2.5 text-sm rounded-full border bg-white text-[#2A1A10] tabular-nums ${
-                          errors.phone ? 'border-[#8A3F14]' : 'border-[#E6D8C9]'
+                        className={`w-full px-4 py-2.5 text-sm rounded-xl border bg-white text-[#2A1A10] tabular-nums ${
+                          errors.phone ? 'border-[#8A3F14]' : 'border-[#D6C7B8]'
                         }`}
                       />
                       {errors.phone && (
@@ -422,8 +398,8 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
                           if (errors.address) setErrors({ ...errors, address: undefined });
                         }}
                         placeholder="Street Address, City, State, PIN Code"
-                        className={`w-full px-4 py-2.5 text-sm rounded-full border bg-white text-[#2A1A10] ${
-                          errors.address ? 'border-[#8A3F14]' : 'border-[#E6D8C9]'
+                        className={`w-full px-4 py-2.5 text-sm rounded-xl border bg-white text-[#2A1A10] ${
+                          errors.address ? 'border-[#8A3F14]' : 'border-[#D6C7B8]'
                         }`}
                       />
                       {errors.address && (
@@ -451,8 +427,8 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
                           if (errors.pan) setErrors({ ...errors, pan: undefined });
                         }}
                         placeholder="e.g. ABCDE1234F"
-                        className={`w-full sm:max-w-xs px-4 py-2.5 text-sm uppercase tracking-wider rounded-full border bg-white text-[#2A1A10] tabular-nums ${
-                          errors.pan ? 'border-[#8A3F14]' : 'border-[#E6D8C9]'
+                        className={`w-full sm:max-w-xs px-4 py-2.5 text-sm uppercase tracking-wider rounded-xl border bg-white text-[#2A1A10] tabular-nums ${
+                          errors.pan ? 'border-[#8A3F14]' : 'border-[#D6C7B8]'
                         }`}
                       />
                       {errors.pan && (
@@ -527,260 +503,39 @@ export function DonatePage({ initialCause, onNavigate }: DonatePageProps) {
                 </dl>
               </div>
 
-              {/* 14. VeerNXT Logo + VeerSahayata trigger card */}
-              <button
-                type="button"
-                onClick={scrollToVeerSahayata}
-                className="w-full text-center bg-[#F5E8DC] hover:bg-[#EFE0D0] rounded-[20px] border-2 border-[#8A3F14] p-6 space-y-3 transition-all cursor-pointer group"
-              >
-                <div className="inline-flex items-center justify-center gap-2.5 px-4 py-2 rounded-full bg-[#2A1A10] text-white mx-auto">
-                  <Shield className="w-4 h-4 text-[#F5E8DC]" aria-hidden="true" />
-                  <span className="font-hd font-extrabold text-sm tracking-wider uppercase">
-                    VeerNXT
-                  </span>
+              {/* VeerSahayata quick jump card */}
+              <div className="bg-white rounded-2xl border border-[#E6D8C9] p-6 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#2F5E43]">
+                  <Shield className="w-4 h-4" aria-hidden="true" />
+                  <span>VeerNXT × AGF</span>
                 </div>
-                <h3 className="font-hd text-2xl font-extrabold text-[#8A3F14] group-hover:underline">
-                  VeerSahayata
+                <h3 className="font-hd text-xl font-bold text-[#2A1A10]">
+                  VeerSahayata Welfare Portal
                 </h3>
-                <p className="text-xs text-[#6E5A4F]">
-                  ESM / Veteran Welfare Support Portal · Press here to go to VeerSahayata ↓
+                <p className="text-xs leading-relaxed text-[#6E5A4F]">
+                  Confidential need-based welfare assistance for ex-servicemen, CAPF veterans,
+                  Agniveers, and their eligible families.
                 </p>
-              </button>
+                <button
+                  type="button"
+                  onClick={scrollToVeerSahayata}
+                  className="btn-base btn-green w-full !py-2.5 !text-xs"
+                >
+                  Open VeerSahayata Portal ↓
+                </button>
+              </div>
             </aside>
           </div>
         </div>
       </section>
 
-      {/* 14. VEERSAHAYATA (ESM / VETERAN WELFARE) SECTION */}
-      <section id="veersahayata" className="bg-white border-t border-[#E6D8C9] py-16 sm:py-24 scroll-mt-18">
+      {/* VEERSAHAYATA PORTAL SECTION */}
+      <section
+        id="veersahayata"
+        className="bg-white border-t border-[#E6D8C9] py-16 sm:py-20 scroll-mt-18"
+      >
         <div className="wrap">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#2A1A10] text-white text-xs font-bold tracking-wider uppercase">
-                <Shield className="w-3.5 h-3.5 text-[#F5E8DC]" aria-hidden="true" />
-                <span>VeerNXT · ESM / Veteran Welfare</span>
-              </div>
-
-              <h2 className="font-hd text-3xl sm:text-4xl font-extrabold text-[#2A1A10]">
-                VeerSahayata (ESM/Veteran Welfare)
-              </h2>
-              <p className="font-hd italic text-xl text-[#8A3F14]">
-                Your Service. Our Commitment.
-              </p>
-
-              <div className="space-y-4 text-[16px] leading-[1.75] text-[#2A1A10]">
-                <p>
-                  Life brings aspirations, opportunities and sometimes unforeseen challenges.
-                  Antogattva Foundation, through VeerSahayata, seeks to stand alongside
-                  Ex-Servicemen/Veterans and their families when meaningful assistance can make a
-                  difference.
-                </p>
-                <p className="text-[#6E5A4F]">
-                  AGF facilitates need-based support across healthcare, education, livelihood
-                  development, rehabilitation, family welfare and other genuine circumstances
-                  requiring assistance for ESMs/Veterans.
-                </p>
-                <p className="text-[#6E5A4F]">
-                  Eligible individuals may confidentially submit their requirement through the
-                  interactive questionnaire. Every request is considered with respect, sensitivity
-                  and due diligence.
-                </p>
-                <p className="text-[#6E5A4F]">
-                  Assistance may be extended through financial grants, reimbursements, direct
-                  payment to service providers, in-kind support or appropriate institutional
-                  referrals, subject to verification, eligibility and availability of resources.
-                </p>
-                <p className="text-sm bg-[#FAF4E8] border border-[#E6D8C9] rounded-2xl p-4 text-[#2A1A10]">
-                  Welfare assistance is voluntary, independently assessed and does not require the
-                  purchase of any financial product or service on the VeerNXT portal.
-                </p>
-              </div>
-
-              <p className="font-hd font-bold text-lg text-[#224632] pt-2">
-                Honouring Service. Preserving Dignity. Empowering Generations.
-              </p>
-            </div>
-
-            {/* Interactive Confidential Questionnaire */}
-            <div className="lg:col-span-6 bg-[#FAF4E8] rounded-[20px] border border-[#E6D8C9] p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#224632] mb-2">
-                <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Confidential Welfare Questionnaire</span>
-              </div>
-              <h3 className="font-hd text-2xl font-bold text-[#2A1A10] mb-5">
-                Submit an Assistance Request
-              </h3>
-
-              {veerSubmittedRef ? (
-                <div className="bg-[#E6EFE9] border border-[#2F5E43]/30 rounded-2xl p-6 space-y-3">
-                  <div className="flex items-center gap-2.5 text-[#224632]">
-                    <CheckCircle2 className="w-6 h-6 shrink-0" aria-hidden="true" />
-                    <h4 className="font-hd text-lg font-bold">
-                      Request Received Confidentially
-                    </h4>
-                  </div>
-                  <p className="text-sm text-[#224632] leading-relaxed">
-                    Reference ID: <strong className="tabular-nums">{veerSubmittedRef}</strong>. Our
-                    VeerSahayata welfare team will review your submission with due diligence and
-                    reach out via phone.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setVeerSubmittedRef(null)}
-                    className="btn-base btn-green !py-2 !px-5 !text-xs"
-                  >
-                    Submit Another Request
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleVeerSubmit} noValidate className="space-y-4">
-                  <div>
-                    <label
-                      htmlFor="vs-name"
-                      className="block text-xs font-semibold text-[#2A1A10] mb-1.5"
-                    >
-                      Applicant / Veteran / Family Member Name{' '}
-                      <span className="text-[#8A3F14]">*</span>
-                    </label>
-                    <input
-                      id="vs-name"
-                      type="text"
-                      value={veerForm.applicantName}
-                      onChange={(e) => {
-                        setVeerForm({ ...veerForm, applicantName: e.target.value });
-                        if (veerErrors.applicantName)
-                          setVeerErrors({ ...veerErrors, applicantName: undefined });
-                      }}
-                      placeholder="Full Name"
-                      className="w-full px-4 py-2.5 text-sm rounded-full border border-[#E6D8C9] bg-white text-[#2A1A10]"
-                    />
-                    {veerErrors.applicantName && (
-                      <p className="mt-1 text-xs text-[#6B2E0D]">{veerErrors.applicantName}</p>
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label
-                        htmlFor="vs-service"
-                        className="block text-xs font-semibold text-[#2A1A10] mb-1.5"
-                      >
-                        Service Category
-                      </label>
-                      <select
-                        id="vs-service"
-                        value={veerForm.serviceCategory}
-                        onChange={(e) =>
-                          setVeerForm({ ...veerForm, serviceCategory: e.target.value })
-                        }
-                        className="w-full px-4 py-2.5 text-sm rounded-full border border-[#E6D8C9] bg-white text-[#2A1A10]"
-                      >
-                        <option>Indian Army Veteran / ESM</option>
-                        <option>Indian Navy Veteran / ESM</option>
-                        <option>Indian Air Force Veteran / ESM</option>
-                        <option>CAPF / CPMF Veteran</option>
-                        <option>Veer Nari / Dependent Family</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="vs-support"
-                        className="block text-xs font-semibold text-[#2A1A10] mb-1.5"
-                      >
-                        Support Area
-                      </label>
-                      <select
-                        id="vs-support"
-                        value={veerForm.supportCategory}
-                        onChange={(e) =>
-                          setVeerForm({ ...veerForm, supportCategory: e.target.value })
-                        }
-                        className="w-full px-4 py-2.5 text-sm rounded-full border border-[#E6D8C9] bg-white text-[#2A1A10]"
-                      >
-                        <option>Healthcare</option>
-                        <option>Education</option>
-                        <option>Livelihood Development</option>
-                        <option>Rehabilitation</option>
-                        <option>Family Welfare</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label
-                        htmlFor="vs-phone"
-                        className="block text-xs font-semibold text-[#2A1A10] mb-1.5"
-                      >
-                        Phone Number <span className="text-[#8A3F14]">*</span>
-                      </label>
-                      <input
-                        id="vs-phone"
-                        type="tel"
-                        value={veerForm.phone}
-                        onChange={(e) => {
-                          setVeerForm({ ...veerForm, phone: e.target.value });
-                          if (veerErrors.phone)
-                            setVeerErrors({ ...veerErrors, phone: undefined });
-                        }}
-                        placeholder="10-digit mobile number"
-                        className="w-full px-4 py-2.5 text-sm rounded-full border border-[#E6D8C9] bg-white text-[#2A1A10] tabular-nums"
-                      />
-                      {veerErrors.phone && (
-                        <p className="mt-1 text-xs text-[#6B2E0D]">{veerErrors.phone}</p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="vs-email"
-                        className="block text-xs font-semibold text-[#2A1A10] mb-1.5"
-                      >
-                        Email (Optional)
-                      </label>
-                      <input
-                        id="vs-email"
-                        type="email"
-                        value={veerForm.email}
-                        onChange={(e) => setVeerForm({ ...veerForm, email: e.target.value })}
-                        placeholder="name@example.com"
-                        className="w-full px-4 py-2.5 text-sm rounded-full border border-[#E6D8C9] bg-white text-[#2A1A10]"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="vs-details"
-                      className="block text-xs font-semibold text-[#2A1A10] mb-1.5"
-                    >
-                      Requirement Details <span className="text-[#8A3F14]">*</span>
-                    </label>
-                    <textarea
-                      id="vs-details"
-                      rows={4}
-                      value={veerForm.details}
-                      onChange={(e) => {
-                        setVeerForm({ ...veerForm, details: e.target.value });
-                        if (veerErrors.details)
-                          setVeerErrors({ ...veerErrors, details: undefined });
-                      }}
-                      placeholder="Please share your requirement confidentially..."
-                      className="w-full px-4 py-3 text-sm rounded-2xl border border-[#E6D8C9] bg-white text-[#2A1A10] resize-none"
-                    />
-                    {veerErrors.details && (
-                      <p className="mt-1 text-xs text-[#6B2E0D]">{veerErrors.details}</p>
-                    )}
-                  </div>
-
-                  <button type="submit" className="btn-base btn-green w-full">
-                    Submit Confidential Request
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
+          <VeerSahayataPortal />
         </div>
       </section>
 

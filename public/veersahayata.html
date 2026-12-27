@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VeerSahayata | Veteran &amp; Family Welfare — Antogattva Foundation</title>
+<link rel="icon" type="image/png" href="/assets/images/veernxt_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --green:#164736;
+  --green-d:#0E3326;
+  --green-soft:#E9F1EC;
+  --gold:#C59B43;
+  --gold-l:#E5BE66;
+  --cream:#F8F5EE;
+  --paper:#FFFFFF;
+  --ink:#1D2A24;
+  --muted:#5B6B63;
+  --line:#E2DFD5;
+  --danger:#9E3A30;
+  --hd:"Playfair Display",Georgia,serif;
+  --ui:"Inter",system-ui,-apple-system,sans-serif;
+  --pad:clamp(16px,3.5vw,56px);
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  font:15px/1.6 var(--ui);
+  color:var(--ink);
+  background:var(--cream);
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2.5px solid var(--gold);
+  outline-offset:2px;
+}
+
+/* Sticky full-width header */
+header{
+  position:sticky;
+  top:0;
+  z-index:40;
+  width:100%;
+  background:rgba(14,51,38,0.97);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  color:#fff;
+  padding:12px var(--pad);
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.brand-group{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-right:auto;
+  min-width:210px;
+}
+.logos{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.logo-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:#fff;
+  padding:3px;
+  text-decoration:none;
+  transition:transform .2s ease;
+  flex-shrink:0;
+}
+.logo-link:hover{transform:scale(1.05)}
+.logo-link img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:50%;
+}
+.brand strong{
+  font-family:var(--hd);
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:-0.01em;
+  display:block;
+  line-height:1.15;
+}
+.brand small{
+  color:#E5D3A5;
+  font-size:12px;
+  display:block;
+  margin-top:2px;
+}
+nav{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+nav button,nav a.nav-home{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.22);
+  color:rgba(255,255,255,0.92);
+  padding:8px 14px;
+  border-radius:999px;
+  font-size:13.5px;
+  font-weight:500;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+nav button:hover,nav a.nav-home:hover{
+  background:rgba(255,255,255,0.12);
+  border-color:rgba(255,255,255,0.4);
+}
+nav button.active{
+  background:#fff;
+  color:var(--green-d);
+  border-color:#fff;
+  font-weight:600;
+}
+.count-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:20px;
+  height:20px;
+  padding:0 6px;
+  border-radius:999px;
+  background:var(--gold-l);
+  color:var(--green-d);
+  font-size:11px;
+  font-weight:700;
+}
+
+/* Full-width main container */
+main{
+  flex:1;
+  width:100%;
+  padding:20px var(--pad) 56px;
+}
+.demo{
+  background:#FDF5E2;
+  border:1px solid #E9D5A3;
+  padding:11px 16px;
+  border-radius:12px;
+  color:#6A4E1C;
+  margin-bottom:20px;
+  font-size:13px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.demo-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--gold);
+  flex-shrink:0;
+}
+
+/* View transition */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
+.view{animation:fadeUp .35s cubic-bezier(.22,1,.36,1) both}
+
+/* Full-width Hero */
+.hero{
+  background:radial-gradient(circle at 88% 20%,rgba(229,190,102,0.16),transparent 46%),
+             linear-gradient(125deg,#0E3326 0%,#174B39 60%,#1F5C47 100%);
+  color:#fff;
+  border-radius:20px;
+  padding:clamp(28px,4.5vw,56px);
+  display:grid;
+  grid-template-columns:1.35fr 0.65fr;
+  gap:28px;
+  align-items:center;
+  box-shadow:0 16px 40px rgba(14,51,38,0.12);
+}
+.eyebrow{
+  text-transform:uppercase;
+  letter-spacing:0.18em;
+  font-weight:700;
+  font-size:11.5px;
+  color:var(--gold-l);
+}
+.hero h1{
+  font-family:var(--hd);
+  font-size:clamp(32px,4.6vw,58px);
+  font-weight:800;
+  line-height:1.08;
+  letter-spacing:-0.02em;
+  margin:10px 0 14px;
+  color:#fff;
+}
+.hero p{
+  max-width:680px;
+  color:rgba(255,255,255,0.88);
+  font-size:clamp(15px,1.2vw,16.5px);
+  margin:0;
+}
+.hero-meta{
+  display:grid;
+  gap:12px;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:16px;
+  padding:20px 22px;
+}
+.hero-meta-item{
+  display:flex;
+  flex-direction:column;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(255,255,255,0.12);
+}
+.hero-meta-item:last-child{padding-bottom:0;border-bottom:0}
+.hero-meta-item strong{
+  font-family:var(--hd);
+  font-size:20px;
+  color:var(--gold-l);
+}
+.hero-meta-item span{
+  font-size:12.5px;
+  color:rgba(255,255,255,0.8);
+}
+
+h1,h2,h3{line-height:1.2;color:inherit}
+h2{
+  font-family:var(--hd);
+  font-size:clamp(24px,2.8vw,34px);
+  font-weight:700;
+  margin:30px 0 6px;
+  letter-spacing:-0.01em;
+}
+h3{
+  font-family:var(--hd);
+  font-size:20px;
+  margin:0 0 8px;
+}
+p{margin:6px 0 14px}
+.muted{color:var(--muted);font-size:14px}
+
+/* Section header */
+.section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-top:34px;
+}
+.section-head h2{margin:0}
+
+/* Responsive full-width grid */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:16px;
+  margin:18px 0 24px;
+}
+.tile,.panel{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px;
+  box-shadow:0 2px 10px rgba(14,51,38,0.04);
+}
+.tile{
+  text-align:left;
+  color:var(--ink);
+  display:flex;
+  flex-direction:column;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.tile:hover{
+  border-color:var(--gold);
+  transform:translateY(-3px);
+  box-shadow:0 12px 26px rgba(14,51,38,0.09);
+}
+.tile .symbol{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  background:var(--green-soft);
+  color:var(--green);
+  border-radius:11px;
+  margin-bottom:14px;
+  transition:background .2s ease,color .2s ease;
+}
+.tile:hover .symbol{
+  background:var(--green);
+  color:#fff;
+}
+.tile .symbol svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tile strong{
+  font-family:var(--hd);
+  display:block;
+  font-size:18px;
+  font-weight:700;
+  margin-bottom:6px;
+  color:var(--ink);
+}
+.tile span{
+  display:block;
+  font-size:13.5px;
+  color:var(--muted);
+  line-height:1.55;
+  flex:1;
+}
+.tile b{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  color:var(--green);
+  margin-top:14px;
+  font-size:13px;
+  font-weight:600;
+}
+.tile:hover b{color:#8A3F14}
+
+/* Buttons */
+.primary,.secondary,.danger{
+  border:1.5px solid var(--green);
+  border-radius:999px;
+  padding:11px 22px;
+  font-size:14px;
+  font-weight:600;
+  color:#fff;
+  background:var(--green);
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.primary:hover{background:var(--green-d);border-color:var(--green-d);transform:translateY(-1px);box-shadow:0 6px 16px rgba(14,51,38,0.15)}
+.secondary{background:#fff;color:var(--green);border-color:var(--line)}
+.secondary:hover{border-color:var(--green);background:var(--green-soft)}
+.danger{background:#fff;color:var(--danger);border-color:#DFB6B1}
+.danger:hover{background:#FDF2F1;border-color:var(--danger)}
+.hero .primary{background:var(--gold-l);color:var(--green-d);border-color:var(--gold-l)}
+.hero .primary:hover{background:#D9B056;border-color:#D9B056}
+.hero .secondary{background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.3)}
+.hero .secondary:hover{background:rgba(255,255,255,0.2);border-color:#fff}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.space{justify-content:space-between}
+
+/* Status badges */
+.badge{
+  display:inline-flex;
+  align-items:center;
+  background:var(--green-soft);
+  color:var(--green);
+  font-weight:600;
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:12px;
+  white-space:nowrap;
+}
+.badge.warn{background:#FFF3D6;color:#7A5410}
+.badge.bad{background:#FDECEC;color:#9E3A30}
+.badge.done{background:#DDF0E2;color:#124E2D}
+
+/* Steps */
+.steps{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin:18px 0 22px;
+}
+.step{
+  padding:11px 14px;
+  background:#ECEAE2;
+  color:var(--muted);
+  border-radius:10px;
+  font-size:13px;
+  font-weight:500;
+}
+.step.on{background:var(--green);color:#fff;font-weight:600}
+.step.done{background:#D8EBDD;color:var(--green-d);font-weight:600}
+
+/* Forms */
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.field small{font-weight:400;color:var(--muted)}
+input:not([type=checkbox]),select,textarea{
+  width:100%;
+  padding:11px 14px;
+  border:1px solid #C9D2CB;
+  border-radius:10px;
+  background:#fff;
+  color:var(--ink);
+  font-size:14.5px;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+input:not([type=checkbox]):focus,select:focus,textarea:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px rgba(22,71,54,0.1);
+}
+textarea{min-height:96px;resize:vertical}
+.wide{grid-column:1/-1}
+.checks{display:flex;flex-direction:column;gap:8px}
+.check{
+  display:flex;
+  gap:11px;
+  align-items:flex-start;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  font-size:14px;
+  font-weight:400;
+  background:#FDFCF9;
+  cursor:pointer;
+}
+.check:hover{border-color:#BDC9C0}
+input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--green);flex-shrink:0}
+
+.notice{
+  background:var(--green-soft);
+  padding:15px 18px;
+  border-left:4px solid var(--green);
+  border-radius:0 10px 10px 0;
+  margin:16px 0;
+  font-size:14px;
+}
+.warning{background:#FFF6E1;border-color:var(--gold);color:#5F4312}
+.error{color:var(--danger);font-weight:600;font-size:14px}
+
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.summary div{padding:12px 14px;background:var(--cream);border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
+.summary small{display:block;color:var(--muted);font-size:12px;margin-bottom:2px}
+.summary strong{font-size:14px;font-weight:600}
+
+.case{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:center;
+  margin:10px 0;
+  border:1px solid var(--line);
+  background:#FDFCF9;
+  padding:16px 18px;
+  border-radius:12px;
+  flex-wrap:wrap;
+}
+.timeline{border-left:2px solid #B5C7B9;padding-left:20px;margin:18px 0}
+.timeline div{position:relative;margin:0 0 16px}
+.timeline div:last-child{margin-bottom:0}
+.timeline div::before{
+  content:"";
+  position:absolute;
+  left:-26px;
+  top:6px;
+  width:10px;
+  height:10px;
+  background:var(--green);
+  border-radius:50%;
+}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0}
+.stat{background:#fff;border:1px solid var(--line);padding:18px 20px;border-radius:14px}
+.stat small{color:var(--muted);font-size:12.5px;font-weight:500}
+.stat strong{display:block;font-family:var(--hd);font-size:30px;color:var(--green);margin-top:4px;font-variant-numeric:tabular-nums}
+
+details{padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--ink)}
+code{overflow-wrap:anywhere;background:var(--cream);padding:3px 7px;border-radius:6px;font-size:12.5px}
+
+footer{
+  width:100%;
+  border-top:1px solid var(--line);
+  background:#fff;
+  text-align:center;
+  padding:22px var(--pad);
+  color:var(--muted);
+  font-size:13px;
+}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .formgrid{grid-template-columns:1fr}
+  .panel{padding:16px}
+  nav{width:100%}
+  nav button,nav a.nav-home{flex:1;justify-content:center;padding:8px 10px;font-size:12.5px}
+  .actions button{min-height:42px}
+  .logo-link{width:38px;height:38px}
+  .brand strong{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .view,.tile,.primary,.logo-link{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-group">
+    <div class="logos">
+      <a class="logo-link" href="/" title="Back to Antogattva Foundation">
+        <img alt="VeerNXT" src="/assets/images/veernxt_logo.png">
+      </a>
+      <a class="logo-link" href="/" title="Antogattva Foundation Home">
+        <img alt="Antogattva Foundation" src="/assets/aistudio/agf_logo.png">
+      </a>
+    </div>
+    <div class="brand">
+      <strong>VeerSahayata</strong>
+      <small>Antogattva Foundation &bull; Veteran &amp; Family Welfare</small>
+    </div>
+  </div>
+  <nav aria-label="Portal navigation">
+    <button data-page="home">Welfare portal</button>
+    <button data-page="track" id="nav-track">My requests</button>
+    <button data-page="admin">AGF desk</button>
+    <button data-page="guide">Developer guide</button>
+    <a class="nav-home" href="/">&#8592; AGF Home</a>
+  </nav>
+</header>
+<main>
+  <div class="demo" style="justify-content:space-between;flex-wrap:wrap"><div style="display:flex;align-items:center;gap:10px"><span class="demo-dot" aria-hidden="true"></span><div><strong>Interactive demonstration.</strong> Use fictional details only. All cases, decisions and payments are simulated in this page.</div></div><span id="db-status" class="badge" style="background:#fff;border:1px solid #e9d5a3;color:#6a4e1c">Connecting to Supabase&hellip;</span></div>
+  <div id="app"></div>
+</main>
+<footer><strong>VeerNXT &times; Antogattva Foundation</strong> | Your Service. Our Commitment.<br>Assistance subject to eligibility, assessment, available funds and applicable regulations.</footer>
+<script>
+const icons={
+  health:'<svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 7v6"/><path d="M9 10h6"/></svg>',
+  education:'<svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+  career:'<svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  family:'<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  emergency:'<svg viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+  disability:'<svg viewBox="0 0 24 24"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg>',
+  senior:'<svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+  bereaved:'<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+  livelihood:'<svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+  legal:'<svg viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>',
+  other:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>'
+};
+const areas=[
+['health','Healthcare & medical','Treatment, medicines, diagnostic tests and hospital expenses',['Hospitalisation or surgery','Medicines or diagnostics','Dental or vision care','Medical equipment','Other medical need'],['What treatment or medical support is required?','Is the treatment urgent, scheduled, or ongoing?'],['Medical estimate or prescription','Hospital bill or discharge summary','Scheme coverage or rejection, if available']],
+['education',"Children’s education",'School fees, higher education, books and scholarships',['School fees','College or professional course','Books or digital learning','Special education','Scholarship support'],['Which course or class is the student pursuing?','What is the payment deadline or academic requirement?'],['Fee demand or admission letter','Student enrolment proof','Scholarship details, if available']],
+['career','Career & resettlement','Training, certification, examinations and transition expenses',['Exam fees','Skill or certification course','Interview travel','Career counselling','Digital learning tools'],['Which career or examination are you preparing for?','How will this support help your transition?'],['Course or examination notice','Fee estimate','Admission or registration proof']],
+['family','Spouse & family welfare','Family support, skills, childcare and household hardship',['Spouse skill training','Childcare support','Essential household needs','Family counselling','Dependent care'],['Who requires support and what is their relationship to you?','What specific difficulty is the family facing?'],['Relevant expense estimate','Dependent relationship proof, if applicable','Supporting letter, if available']],
+['emergency','Emergency & crisis','Immediate hardship, accident, disaster or urgent essential needs',['Accident or sudden illness','Natural disaster','Food or essential supplies','Temporary shelter','Unexpected financial hardship'],['What happened and when?','What immediate help is needed and by when?'],['Incident or expense evidence, if available','Estimate or bill','Proof of other assistance, if applicable']],
+['disability','Disability & rehabilitation','Mobility aids, therapy, home accessibility and rehabilitation',['Mobility aid','Physiotherapy or rehabilitation','Prosthesis or assistive device','Home accessibility','Disability skill support'],['What functional difficulty needs to be addressed?','Has a professional recommended a device or therapy?'],['Medical or disability document','Equipment or therapy estimate','Professional recommendation']],
+['senior','Senior veterans & parents','Elder care, home support and essential assistance',['Home care','Elder medical support','Mobility or accessibility','Essential living expenses','Caregiver support'],['Who needs care and what assistance is needed?','What support is currently available at home?'],['Care estimate or prescription','Dependent proof, if applicable','Relevant expense record']],
+['bereaved','Veer Naris & bereaved families','Support after loss, education and transition assistance',['Immediate family hardship','Children’s education','Entitlement guidance','Livelihood support','Counselling referral'],['What support would make the greatest difference to your family?','Are any pension or welfare claims currently pending?'],['Service or relationship proof','Relevant expense estimate','Claim status, if available']],
+['livelihood','Entrepreneurship & livelihood','Tools, vocational support and small enterprise assistance',['Work tools or equipment','Vocational training','Self-employment setup','Business mentoring','Market linkage'],['What work or enterprise do you wish to start or sustain?','What is the expected cost and how will the assistance help?'],['Equipment quotation','Simple livelihood plan','Training or registration proof, if applicable']],
+['legal','Legal & entitlement support','Pension, benefits, documentation and legal referral',['Pension or service benefits','Government entitlement','Documentation assistance','Legal consultation','Grievance referral'],['Which entitlement, document or legal issue needs attention?','Have you already approached the relevant authority?'],['Relevant claim or correspondence','Service or benefit proof','Expense estimate, if applicable']],
+['other','Other welfare assistance','Tell us about a need not covered above',['Housing or accessibility','Essential travel','Counselling or wellbeing','Community support','Other'],['Please describe your requirement.','What outcome would you like us to help you achieve?'],['Relevant evidence, if available','Estimate or bill, if applicable','Other supporting document']]
+];
+const $=s=>document.querySelector(s), app=$('#app'), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=n=>'₹'+Number(n||0).toLocaleString('en-IN'), now=()=>new Date().toLocaleString('en-IN');
+let page='home',step=0,area=null,draft={},cases=[],selected=null,last=null,filter='All';
+const stages=['Need & beneficiary','Cost & urgency','Documents & support','Review & submit'];
+const modes=['Bank transfer','Direct payment to provider','Reimbursement','In-kind assistance','Guidance or referral'];
+const status=['Submitted','Under review','Information required','Approved','Partially approved','Declined','Referred','Disbursed','Closed'];
+function badgeCls(s){if(s==='Information required')return 'badge warn';if(s==='Declined')return 'badge bad';if(['Approved','Partially approved','Disbursed','Closed'].includes(s))return 'badge done';return 'badge'}
+function nav(p){page=p;render();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>nav(b.dataset.page));
+function button(label,action,cls='primary'){return '<button type="button" class="'+cls+'" data-action="'+action+'">'+label+'</button>'}
+function field(label,name,type='text',opts=[],required=true,extra=''){let v=draft[name]??'';return '<label class="field '+(type==='textarea'?'wide':'')+'">'+label+(required?' *':'')+(type==='select'?'<select name="'+name+'" '+(required?'required':'')+'><option value="">Select an option</option>'+opts.map(o=>'<option '+(v===o?'selected':'')+'>'+esc(o)+'</option>').join('')+'</select>':type==='textarea'?'<textarea name="'+name+'" '+(required?'required':'')+'>'+esc(v)+'</textarea>':'<input name="'+name+'" type="'+type+'" value="'+esc(v)+'" '+(required?'required':'')+' '+extra+'>')+'</label>'}
+function checkbox(name,label,checked=false,required=false){return '<label class="check"><input type="checkbox" name="'+name+'" '+(checked?'checked':'')+' '+(required?'required':'')+'><span>'+label+'</span></label>'}
+function render(){
+  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page||page==='apply'&&b.dataset.page==='home'||page==='detail'&&b.dataset.page==='admin'));
+  $('#nav-track').innerHTML='My requests'+(cases.length?' <span class="count-pill">'+cases.length+'</span>':'');
+  if(page==='home')home();else if(page==='apply')apply();else if(page==='track')track();else if(page==='admin')admin();else if(page==='detail')detail();else guide();
+  app.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>act(b.dataset.action));
+}
+function home(){
+  app.innerHTML='<div class="view"><section class="hero"><div><div class="eyebrow">A social impact initiative by AGF</div><h1>Your Service. Our Commitment.</h1><p>VeerSahayata is a confidential welfare assistance gateway for ex-servicemen, transitioning personnel, CAPF veterans, Agniveers and their eligible families. Tell us what matters to you. We will assess your needs with dignity and help connect you to suitable support.</p><div class="actions">'+button('Explore welfare areas','categories')+button('Track my request','track','secondary')+'</div></div><div class="hero-meta"><div class="hero-meta-item"><strong>11 Welfare Areas</strong><span>Healthcare, education, resettlement, rehabilitation &amp; family support</span></div><div class="hero-meta-item"><strong>Confidential Review</strong><span>Every request is assessed with respect, sensitivity and due diligence</span></div><div class="hero-meta-item"><strong>100% Need-Based</strong><span>Independent of VeerNXT financial or investment products</span></div></div></section><div class="section-head" id="categories"><div><h2>How can we assist you?</h2><p class="muted" style="margin:4px 0 0">Choose the area that best describes your need. You can apply on your own behalf or for an eligible family member.</p></div></div><div class="grid">'+areas.map(a=>'<button class="tile" data-action="start:'+a[0]+'"><span class="symbol" aria-hidden="true">'+icons[a[0]]+'</span><strong>'+a[1]+'</strong><span>'+a[2]+'</span><b>Explore assistance &rsaquo;</b></button>').join('')+'</div><div class="notice"><strong>Assistance is based on need, not investment.</strong><br>All eligible applicants are assessed fairly, whether or not they use VeerNXT financial services. There is no entitlement to a refund of investment commission.</div></div>';
+}
+function start(id){area=areas.find(a=>a[0]===id);draft={};step=0;nav('apply')}
+function apply(){
+  let content='';
+  if(step===0)content='<div class="formgrid">'+field('Applicant name','name')+field('Service / force','force','select',['Indian Army','Indian Navy','Indian Air Force','Assam Rifles','BSF','CISF','CRPF','ITBP','NSG','SSB'])+field('Service status','service','select',['Ex-serviceman / veteran','Transitioning serviceman','Former Agniveer','Serving Agniveer','CAPF veteran','Transitioning CAPF personnel','Eligible family representative'])+field('Who requires assistance?','beneficiary','select',['Self','Spouse','Child','Parent','Veer Nari / bereaved family','Other eligible dependent'])+field('State / UT','state')+field('Type of support','sub','select',area[3])+field(area[4][0],'q1','textarea')+field(area[4][1],'q2','textarea')+'</div>';
+  else if(step===1)content='<div class="formgrid">'+field('Estimated total cost (₹)','cost','number',[],true,'min="0" step="1"')+field('Amount already covered (₹)','covered','number',[],true,'min="0" step="1"')+field('Amount requested (₹)','request','number',[],true,'min="0" step="1"')+field('Urgency','urgency','select',['Within 24 hours','Within 7 days','Within 30 days','Flexible'])+field('Existing assistance or scheme coverage','scheme','select',['Not yet explored','Applied, awaiting outcome','Partially covered','Not eligible / declined','No relevant scheme known'])+field('Monthly household income range (optional)','income','select',['Below ₹15,000','₹15,000 to ₹30,000','₹30,001 to ₹60,000','Above ₹60,000','Prefer to discuss privately'],false)+field('Additional circumstances (optional)','context','textarea',[],false)+'</div><div class="notice warning">For immediate danger or a medical emergency, seek local emergency services. This portal is not an emergency response service.</div>';
+  else if(step===2)content='<h3>Supporting documents</h3><p class="muted">Select documents you can provide. In this demo, no file is uploaded. Missing documents can be discussed with the welfare desk.</p><div class="checks">'+area[5].map((d,i)=>checkbox('doc'+i,esc(d),draft['doc'+i])).join('')+checkbox('serviceProof','Service or eligible family relationship verification available',draft.serviceProof)+checkbox('missing','I need assistance collecting documents',draft.missing)+'</div><div class="formgrid" style="margin-top:18px">'+field('Preferred assistance method','mode','select',modes)+field('Provider or expense details (optional)','provider','textarea',[],false)+'</div><div class="notice">Bank verification and payment details will be collected only through a secure approved process after assessment. Please do not enter account numbers or sensitive identifiers here.</div>';
+  else content='<h3>Review your request</h3>'+summary(draft,area)+'<div class="checks" style="margin-top:16px">'+checkbox('truth','I confirm the information provided is accurate to the best of my knowledge.',draft.truth,true)+checkbox('consent','I consent to AGF assessing this request and contacting me through my registered profile. Information will be used for welfare assessment.',draft.consent,true)+checkbox('terms','I understand assistance is discretionary, subject to verification and available funds, and independent of any investment activity.',draft.terms,true)+'</div>';
+  app.innerHTML='<div class="view"><div class="actions" style="margin-top:0">'+button('&lsaquo; All welfare areas','home','secondary')+'</div><h2>'+area[1]+'</h2><div class="steps">'+stages.map((s,i)=>'<div class="step '+(i===step?'on':i<step?'done':'')+'">'+(i<step?'&#10003; ':'')+(i+1)+'. '+s+'</div>').join('')+'</div><form id="application" class="panel">'+content+'<p id="error" class="error" role="alert"></p><div class="actions space">'+(step?button('&lsaquo; Back','back','secondary'):button('Cancel','home','secondary'))+'<div class="actions" style="margin:0">'+button('Fill fictional example','sample','secondary')+'<button class="primary" type="submit">'+(step===3?'Submit welfare request':'Continue &rsaquo;')+'</button></div></div></form></div>';
+  $('#application').onsubmit=e=>{e.preventDefault();collect();if(step===1&&(Number(draft.covered)>Number(draft.cost)||Number(draft.request)>Number(draft.cost)-Number(draft.covered))){$('#error').textContent='The requested amount must not exceed the uncovered cost.';return}if(step<3){step++;render();window.scrollTo(0,0)}else submit()};
+}
+function collect(){let f=$('#application');if(!f)return;for(let el of f.elements){if(el.name)draft[el.name]=el.type==='checkbox'?el.checked:el.value}}
+function summary(d,a){let items=[['Applicant',d.name],['Service / status',d.force+' / '+d.service],['Beneficiary',d.beneficiary],['State / UT',d.state],['Welfare area',a[1]],['Support type',d.sub],['Need',d.q1],['Context',d.q2],['Total cost',money(d.cost)],['Already covered',money(d.covered)],['Requested',money(d.request)],['Urgency',d.urgency],['Scheme status',d.scheme],['Income range',d.income||'Not provided'],['Preferred method',d.mode],['Provider details',d.provider||'Not specified'],['Documents',a[5].filter((_,i)=>d['doc'+i]).concat(d.serviceProof?['Service / family proof']:[],d.missing?['Help needed to collect documents']:[]).join(', ')||'None selected'],['Additional circumstances',d.context||'None']];return '<div class="summary">'+items.map(([k,v])=>'<div><small>'+esc(k)+'</small><strong>'+esc(v)+'</strong></div>').join('')+'</div>'}
+function sample(){collect();if(step===0)Object.assign(draft,{name:'Demo Veteran',force:'Indian Army',service:'Ex-serviceman / veteran',beneficiary:'Self',state:'Karnataka',sub:area[3][0],q1:'I require assistance with '+area[3][0].toLowerCase()+'. This is a fictional demonstration.',q2:'Support is required within the next month.'});if(step===1)Object.assign(draft,{cost:'30000',covered:'10000',request:'20000',urgency:'Within 30 days',scheme:'Partially covered',income:'₹15,000 to ₹30,000',context:'Fictional household circumstances for demonstration.'});if(step===2)Object.assign(draft,{doc0:true,doc1:true,serviceProof:true,mode:'Direct payment to provider',provider:'Demo Provider'});if(step===3)Object.assign(draft,{truth:true,consent:true,terms:true});render()}
+const SB_URL='https://gtevazffcxmerugtxcne.supabase.co';
+const SB_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd0ZXZhemZmY3htZXJ1Z3R4Y25lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODI4NjksImV4cCI6MjExMzg1ODg2OX0.fhR6UgiTwL71_UiIeRxY0zNlhjI_HWq2Ct12wxhEhxU';
+const sbHeaders={'apikey':SB_ANON,'Authorization':'Bearer '+SB_ANON,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'};
+function setDbBadge(connected,msg){const el=$('#db-status');if(!el)return;el.textContent=msg;el.className=connected?'badge done':'badge warn';el.style.border='1px solid '+(connected?'#b8dec2':'#e9d5a3');}
+async function loadCasesFromSupabase(){
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/veer_cases?select=id,area_id,data,status,log,approved,payment&order=created_at.desc',{headers:{'apikey':SB_ANON,'Authorization':'Bearer '+SB_ANON}});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const rows=await r.json();
+    cases=(rows||[]).map(x=>({id:x.id,area:x.area_id,data:x.data||{},status:x.status,log:Array.isArray(x.log)?x.log:[],approved:Number(x.approved)||0,payment:x.payment||undefined}));
+    setDbBadge(true,'Supabase Connected');
+    render();
+  }catch(_){
+    setDbBadge(false,'Local Mode (run SQL migration)');
+  }
+}
+async function syncCaseToSupabase(c){
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/veer_cases',{method:'POST',headers:sbHeaders,body:JSON.stringify({id:c.id,area_id:c.area,applicant_name:c.data.name||'Applicant',data:c.data,status:c.status,log:c.log,approved:c.approved||0,payment:c.payment||null,updated_at:new Date().toISOString()})});
+    if(r.ok)setDbBadge(true,'Supabase Connected');
+  }catch(_){}
+}
+async function clearSupabaseCases(){
+  try{
+    await fetch(SB_URL+'/rest/v1/veer_cases?id=neq.',{method:'DELETE',headers:{'apikey':SB_ANON,'Authorization':'Bearer '+SB_ANON}});
+  }catch(_){}
+}
+function submit(){let c={id:'VS-'+new Date().getFullYear()+'-'+String(cases.length+1).padStart(4,'0'),area:area[0],data:{...draft},status:'Submitted',log:[{at:now(),text:'Welfare request submitted.'}],approved:0};cases.unshift(c);last=c.id;draft={};syncCaseToSupabase(c);nav('track')}
+function timeline(c){return '<div class="timeline">'+c.log.map(l=>'<div><strong>'+esc(l.text)+'</strong><br><small class="muted">'+esc(l.at)+'</small></div>').join('')+'</div>'}
+function track(){
+  app.innerHTML='<div class="view"><h2 style="margin-top:4px">My welfare requests</h2><p class="muted">Follow the progress of your application and any further information required.</p>'+(last?'<div class="notice"><strong>Request received: '+esc(last)+'</strong><br>Your fictional request is now with the AGF welfare desk.</div>':'')+(cases.length?cases.map(c=>{let a=areas.find(a=>a[0]===c.area);return '<section class="panel" style="margin:14px 0"><div class="case" style="margin-top:0"><div><strong>'+c.id+'</strong><br><span class="muted">'+a[1]+' &bull; Requested '+money(c.data.request)+'</span></div><span class="'+badgeCls(c.status)+'">'+c.status+'</span></div>'+(c.approved?'<p>Approved support: <strong>'+money(c.approved)+'</strong></p>':'')+(c.payment?'<p>Simulated delivery: '+esc(c.payment)+'</p>':'')+timeline(c)+(c.status==='Information required'?'<form data-reply="'+c.id+'"><label class="field">Provide the requested information<textarea name="reply" required></textarea></label><button class="primary" style="margin-top:10px">Send demo response</button></form>':'')+'</section>'}).join(''):'<div class="panel">No requests yet. Start by choosing a welfare area.</div>')+'<div class="actions">'+button('New welfare request','home')+button('Switch to AGF desk','admin','secondary')+'</div></div>';
+  app.querySelectorAll('[data-reply]').forEach(f=>f.onsubmit=e=>{e.preventDefault();let c=cases.find(x=>x.id===f.dataset.reply);update(c,'Under review','Applicant response: '+f.elements.reply.value);render()});
+}
+function update(c,s,t){c.status=s;c.log.push({at:now(),text:t});syncCaseToSupabase(c);}
+function admin(){
+  let shown=cases.filter(c=>filter==='All'||c.status===filter);
+  app.innerHTML='<div class="view"><h2 style="margin-top:4px">AGF welfare desk</h2><p class="muted">Simulated case officer, approving authority and finance desk. Real permissions must be separated in production.</p><div class="stats">'+[['Total cases',cases.length],['Pending',cases.filter(c=>['Submitted','Under review','Information required'].includes(c.status)).length],['Approved / delivered',cases.filter(c=>c.approved>0).length],['Total approved',money(cases.reduce((s,c)=>s+c.approved,0))]].map(([l,v])=>'<div class="stat"><small>'+l+'</small><strong>'+v+'</strong></div>').join('')+'</div><div class="panel" style="margin-top:16px"><label class="field" style="max-width:300px">Filter cases<select id="filter">'+['All',...status].map(s=>'<option '+(filter===s?'selected':'')+'>'+s+'</option>').join('')+'</select></label>'+(shown.length?shown.map(c=>'<div class="case"><div><strong>'+c.id+' &bull; '+esc(c.data.name)+'</strong><br><span class="muted">'+areas.find(a=>a[0]===c.area)[1]+' &bull; '+money(c.data.request)+' &bull; '+esc(c.data.urgency)+'</span></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="'+badgeCls(c.status)+'">'+c.status+'</span>'+button('Open case','case:'+c.id,'secondary')+'</div></div>').join(''):'<p class="muted" style="margin-top:14px">No cases in this view.</p>')+'</div><div class="actions">'+button('Load sample case','seed','secondary')+button('Return to applicant view','track','secondary')+button('Reset demo','reset','danger')+'</div></div>';
+  $('#filter').onchange=e=>{filter=e.target.value;render()};
+}
+function detail(){
+  let c=cases.find(x=>x.id===selected),a=areas.find(x=>x[0]===c.area);
+  let pending=['Submitted','Under review','Information required'].includes(c.status),approved=['Approved','Partially approved'].includes(c.status);
+  app.innerHTML='<div class="view"><div class="actions" style="margin-top:0">'+button('&lsaquo; All cases','admin','secondary')+'</div><h2 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'+c.id+' <span class="'+badgeCls(c.status)+'">'+c.status+'</span></h2><section class="panel">'+summary(c.data,a)+'</section><section class="panel" style="margin-top:15px"><h3>Case history</h3>'+timeline(c)+'</section>'+(pending?'<form id="decision" class="panel" style="margin-top:15px"><h3>Assessment and decision</h3><div class="checks">'+checkbox('identity','Service and beneficiary eligibility verified')+checkbox('need','Need, costs and other support verified')+checkbox('fund','Available welfare funds checked; no investment linkage')+'</div><div class="formgrid" style="margin-top:14px"><label class="field">Decision<select name="decision" required><option value="">Select</option><option>Under review</option><option>Information required</option><option>Approved</option><option>Partially approved</option><option>Declined</option><option>Referred</option></select></label><label class="field">Approved amount (₹)<input name="amount" type="number" min="0" step="1" value="'+esc(c.data.request)+'"></label><label class="field wide">Case note / reason<textarea name="note" required placeholder="Record the assessment or information needed"></textarea></label></div><div class="notice">Illustrative authority: up to ₹5,000 programme manager; above ₹5,000 to ₹25,000 director; above ₹25,000 to ₹1 lakh committee; above ₹1 lakh board-approved authority. Real thresholds require AGF approval.</div><p class="error" id="decisionError"></p><button class="primary">Record decision</button></form>':approved?'<form id="payment" class="panel" style="margin-top:15px"><h3>Finance desk: simulated disbursement</h3><p>Approved: <strong>'+money(c.approved)+'</strong></p><div class="formgrid"><label class="field">Delivery method<select name="method" required>'+modes.map(m=>'<option '+(m===c.data.mode?'selected':'')+'>'+m+'</option>').join('')+'</select></label><label class="field">Fictional payment / delivery reference<input name="reference" required value="DEMO-REF-'+c.id.slice(-4)+'"></label></div><div class="checks" style="margin-top:14px">'+checkbox('verified','Recipient / provider and approval checked',false,true)+checkbox('authorised','Independent finance authorisation completed (simulated)',false,true)+'</div><button class="primary" style="margin-top:14px">Record simulated delivery</button></form>':['Disbursed','Declined','Referred'].includes(c.status)?'<div class="panel" style="margin-top:15px"><h3>Case closure</h3><p class="muted">Document the outcome and close the case.</p>'+button('Close case','close')+'</div>':'')+'</div>';
+  if($('#decision'))$('#decision').onsubmit=e=>{e.preventDefault();let f=e.target.elements,s=f.decision.value,n=Number(f.amount.value);if(['Approved','Partially approved'].includes(s)&&(!f.identity.checked||!f.need.checked||!f.fund.checked||n<=0||n>Number(c.data.request)||(s==='Approved'&&n!==Number(c.data.request))||(s==='Partially approved'&&n>=Number(c.data.request)))){$('#decisionError').textContent='Verify all three checks and enter an appropriate approved amount.';return}if(['Approved','Partially approved'].includes(s)){c.approved=n;let authority=n<=5000?'Programme manager':n<=25000?'Director':n<=100000?'Committee':'Board-approved authority';update(c,s,s+' for '+money(n)+' by '+authority+' (simulated). '+f.note.value)}else update(c,s,s+': '+f.note.value);render()};
+  if($('#payment'))$('#payment').onsubmit=e=>{e.preventDefault();let f=e.target.elements;c.payment=f.method.value+' / '+f.reference.value;update(c,'Disbursed','Simulated assistance delivered: '+c.payment+' ('+money(c.approved)+').');render()};
+}
+function guide(){
+  app.innerHTML='<div class="view"><h2 style="margin-top:4px">Developer handover</h2><p class="muted">Reference architecture for production implementation. This file is a standalone front-end demo, not a deployed system.</p><div class="grid">'+[['01','Applicant gateway','Existing VeerNXT login, consent, verified service profile, dependent eligibility, category-driven forms and accessible mobile design.'],['02','Welfare case service','Create a unique case and store category, needs, cost, coverage, urgency, evidence metadata, consent and status history. Validate on the server.'],['03','AGF case desk','Role-based review, requests for information, eligibility and needs assessment, staff assignment and documented reasons.'],['04','Approval & finance','Separate reviewers, approvers and finance makers/checkers. Enforce configured thresholds, budget controls, verified payees, receipts and reconciliation.'],['05','VeerNidhi','Separately accounted pooled charitable welfare funds. Track sources, commitments, disbursements, balances and restrictions.'],['06','VeerImpact','Anonymised category-wise outcomes, turnaround times and expenditure; restricted audit trail and grievance resolution.']].map(([n,t,d])=>'<section class="panel"><div class="eyebrow" style="color:var(--green)">'+n+'</div><h3 style="margin-top:6px">'+t+'</h3><p class="muted" style="margin-bottom:0">'+d+'</p></section>').join('')+'</div><details open><summary>Data model and status transitions</summary><p style="margin-top:10px"><code>ApplicantProfile, Dependent, WelfareCategory, WelfareCase, Evidence, ConsentRecord, CaseEvent, Assessment, Approval, FundLedger, Payment, Grievance</code></p><p>Submitted &rarr; Under review &rarr; Information required &rarr; Under review &rarr; Approved / Partially approved / Declined / Referred &rarr; Disbursed (where applicable) &rarr; Closed.</p><p>Each case event should record actor, timestamp, action and reason. Production must retain immutable audit records and prevent duplicate payouts.</p></details><details><summary>Security, privacy and verification</summary><p style="margin-top:10px">Use authenticated sessions, server-side authorisation, encrypted restricted document storage, purpose-based consent, retention controls, malware scanning, secure bank verification, masked payment references and access logging. Do not expose investment balances, commission, broker data or transaction history to welfare reviewers.</p></details><details><summary>Funding and compliance guardrails</summary><p style="margin-top:10px">Welfare must be independently assessed, open to eligible applicants irrespective of investment, and never calculated from an individual’s brokerage. No commission rebate, passback, investor-only credit or indirect inducement. Any general-profit contribution to AGF needs written compliance clearance and legal/tax review; align charitable objects, accounting, approvals and applicable restrictions before launch.</p></details><details><summary>Demo walkthrough</summary><p style="margin-top:10px">Choose any category, use Fill fictional example at each stage, submit, open AGF desk, review evidence, request information or approve, return to My requests to respond if needed, then record simulated delivery and close. Try a partial approval, decline or referral using fresh cases. Cases are held in memory and clear when the page reloads. No real authentication, upload, backend, notification, banking or payment integration is included.</p></details><div class="actions">'+button('Start applicant journey','home')+button('Open AGF desk','admin','secondary')+'</div></div>';
+}
+function act(a){
+  if(a.startsWith('start:'))return start(a.split(':')[1]);
+  if(a.startsWith('case:')){selected=a.split(':')[1];return nav('detail')}
+  if(a==='categories')return $('#categories').scrollIntoView({behavior:'smooth'});
+  if(a==='sample')return sample();
+  if(a==='back'){collect();step--;render();return}
+  if(a==='seed'){area=areas[0];draft={name:'Demo Veteran',force:'Indian Navy',service:'Ex-serviceman / veteran',beneficiary:'Spouse',state:'Kerala',sub:area[3][0],q1:'Fictional treatment support request',q2:'Scheduled treatment',cost:'30000',covered:'10000',request:'20000',urgency:'Within 7 days',scheme:'Partially covered',mode:'Direct payment to provider',doc0:true,serviceProof:true,truth:true,consent:true,terms:true};submit();return nav('admin')}
+  if(a==='close'){let c=cases.find(x=>x.id===selected);update(c,'Closed','Case closed after outcome review.');return render()}
+  if(a==='reset'){if(confirm('Clear all fictional requests in this demo?')){cases=[];last=null;draft={};filter='All';clearSupabaseCases();render()}return}
+  nav(a);
+}
+render();
+loadCasesFromSupabase();
+</script>
+</body>
+</html>

@@ -38,11 +38,25 @@ export const FOUNDATION_INFO = {
 };
 
 export const SITE_IMAGES = {
-  hero: '/assets/images/hero_community_impact_1795766257366.jpg',
-  mission: '/assets/images/field_education_learning_1795766259832.jpg',
-  ethos: '/assets/images/ethos_community_collaboration_1795766260232.jpg',
-  newsletter: '/assets/images/indian_landscape_fields_1795766260878.jpg',
+  hero: '/assets/images/agf-photos/image152.png',
+  mission: '/assets/images/agf-photos/image184.jpg',
+  ethos: '/assets/images/agf-photos/4.png',
+  newsletter: '/assets/images/agf-photos/2.png',
   leadershipDiya: '/assets/images/leadership_diya.jpg',
+  field: {
+    hillsideMarch: '/assets/images/agf-photos/image152.png',
+    rakhiArmedForces: '/assets/images/agf-photos/image184.jpg',
+    mountainSolar: '/assets/images/agf-photos/4.png',
+    projectDeepak: '/assets/images/agf-photos/image209.jpg',
+    tricolourScholars: '/assets/images/agf-photos/image154.png',
+    harGharTiranga: '/assets/images/agf-photos/image109.jpg',
+    riverMentorship: '/assets/images/agf-photos/image037.jpg',
+    armyCommunity: '/assets/images/agf-photos/image123.jpg',
+    diwaliScholars: '/assets/images/agf-photos/image068.jpg',
+    solarVillage: '/assets/images/agf-photos/2.png',
+    rooftopSolar: '/assets/images/agf-photos/1.png',
+    youthSession: '/assets/images/agf-photos/image049.jpg',
+  },
   leaders: {
     founderMale: '/assets/images/leader_founder_male_1795766263457.jpg',
     trusteeFemale: '/assets/images/leader_trustee_female_1795766263580.jpg',
