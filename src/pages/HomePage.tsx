@@ -82,16 +82,16 @@ const BENTO_STYLES: Record<string, string> = {
   'health-hunger': 'bg-white hover:bg-[#FFFDF9]',
   'education-livelihood': 'bg-white hover:bg-[#FFFDF9]',
   'veterans-families':
-    'md:col-span-2 md:row-span-2 bg-gradient-to-br from-[#9C4A1B] via-[#8A3F14] to-[#5E2709] text-white border-[#8A3F14] p-7 sm:p-8 shadow-lg shadow-[#8A3F14]/15',
+    'col-span-2 sm:col-span-2 md:row-span-2 order-first sm:order-none bg-gradient-to-br from-[#9C4A1B] via-[#8A3F14] to-[#5E2709] text-white border-[#8A3F14] !p-5 sm:!p-7 lg:!p-8 shadow-lg shadow-[#8A3F14]/15',
   'equality-care': 'bg-white hover:bg-[#FFFDF9]',
   'environment-sustainability': 'bg-white hover:bg-[#FFFDF9]',
   'heritage-culture':
-    'md:col-span-2 bg-gradient-to-br from-[#2F1E13] to-[#1D120B] text-white border-[#2A1A10]',
+    'col-span-2 bg-gradient-to-br from-[#2F1E13] to-[#1D120B] text-white border-[#2A1A10] !p-5 sm:!p-6',
   'employment-generation': 'bg-white hover:bg-[#FFFDF9]',
   sports: 'bg-white hover:bg-[#FFFDF9]',
   'rural-community': 'bg-white hover:bg-[#FFFDF9]',
-  'traditional-medicine': 'md:col-span-2 bg-gradient-to-br from-[#F7ECDF] to-[#EFE0CE] border-[#E3CCB5]',
-  'human-rights-security': 'bg-white hover:bg-[#FFFDF9]',
+  'traditional-medicine': 'col-span-2 bg-gradient-to-br from-[#F7ECDF] to-[#EFE0CE] border-[#E3CCB5] !p-5 sm:!p-6',
+  'human-rights-security': 'col-span-2 sm:col-span-1 bg-white hover:bg-[#FFFDF9]',
 };
 
 const OBJECTIVE_ICONS: Record<string, ReactNode> = {
@@ -144,6 +144,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const [headlineGo, setHeadlineGo] = useState(false);
   const [activeGovernance, setActiveGovernance] = useState<GovernanceItem | null>(null);
   const [showTop, setShowTop] = useState(false);
+  const [storyExpanded, setStoryExpanded] = useState(false);
 
   const [newsletterName, setNewsletterName] = useState('');
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -269,7 +270,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div ref={rootRef} className="overflow-x-clip">
       {/* FULL-SCREEN EDITORIAL HERO */}
-      <section className="relative w-full min-h-[calc(100svh-92px)] sm:min-h-[calc(100svh-102px)] flex flex-col justify-between overflow-hidden bg-[#140D09]">
+      <section className="relative w-full min-h-[580px] sm:min-h-[calc(100svh-102px)] flex flex-col justify-between overflow-hidden bg-[#140D09]">
         {/* Full-bleed crossfading background slides with Ken Burns zoom */}
         <div className="absolute inset-0 z-0">
           {HERO_SLIDES.map((s, idx) => (
@@ -298,16 +299,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
 
         {/* Hero foreground content */}
-        <div className="wrap relative z-10 flex-1 flex items-center py-10 sm:py-16 lg:py-20">
-          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-8 max-w-3xl space-y-4 sm:space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#F3C87B]">
+        <div className="wrap relative z-10 flex-1 flex items-center py-8 sm:py-16 lg:py-20">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-end">
+            <div className="lg:col-span-8 max-w-3xl space-y-3.5 sm:space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] sm:text-xs font-bold uppercase tracking-[0.11em] sm:tracking-[0.18em] text-[#F3C87B]">
                 <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#E5BE66] animate-pulse shrink-0" aria-hidden="true" />
                 <span>Est. March 2024 · Section 8 Non-Profit</span>
               </div>
 
               <h1
-                className={`hero-h1 font-hd font-extrabold text-[clamp(30px,8vw,78px)] leading-[1.08] sm:leading-[1.05] tracking-[-0.025em] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)] ${
+                className={`hero-h1 font-hd font-extrabold text-[clamp(30px,8.2vw,78px)] leading-[1.08] sm:leading-[1.05] tracking-[-0.025em] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)] ${
                   headlineGo ? 'go' : ''
                 }`}
               >
@@ -337,21 +338,21 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </span>
               </h1>
 
-              <p className="hero-p max-w-[38em] text-[15px] sm:text-[18.5px] leading-[1.68] sm:leading-[1.72] text-white/90 drop-shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
+              <p className="hero-p max-w-[38em] text-[14.5px] sm:text-[18.5px] leading-[1.65] sm:leading-[1.72] text-white/90 drop-shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
                 {FOUNDATION_INFO.heroSubtitle}
               </p>
 
-              <div className="hero-acts grid grid-cols-1 sm:flex gap-3 sm:gap-3.5 pt-2">
+              <div className="hero-acts grid grid-cols-2 sm:flex gap-2.5 sm:gap-3.5 pt-1.5 sm:pt-2">
                 <a
                   href="/donate"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/donate');
                   }}
-                  className="btn-base btn-fill group w-full sm:w-auto !px-7 !py-3.5 shadow-lg shadow-[#8A3F14]/30"
+                  className="btn-base btn-fill group w-full sm:w-auto !px-4 sm:!px-7 !py-3 sm:!py-3.5 !text-[13px] sm:!text-[14.5px] shadow-lg shadow-[#8A3F14]/30"
                 >
-                  <span>Support our mission</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  <span>Support us</span>
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </a>
                 <a
                   href="#objectives"
@@ -359,9 +360,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     e.preventDefault();
                     onNavigate('/', 'objectives');
                   }}
-                  className="btn-base w-full sm:w-auto !border-white/50 !bg-white/10 backdrop-blur-md !text-white hover:!bg-white hover:!text-[#2A1A10] !px-6 !py-3.5"
+                  className="btn-base w-full sm:w-auto !border-white/50 !bg-white/10 backdrop-blur-md !text-white hover:!bg-white hover:!text-[#2A1A10] !px-4 sm:!px-6 !py-3 sm:!py-3.5 !text-[13px] sm:!text-[14.5px]"
                 >
-                  Explore objectives
+                  Objectives
                 </a>
               </div>
             </div>
@@ -590,7 +591,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </button>
           </div>
 
-          <div className="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+          <div className="mt-7 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
             {orderedObjectives.map((obj, idx) => {
               const isHero2 = obj.id === 'veterans-families';
               const tileClass = BENTO_STYLES[obj.id] || 'bg-white';
@@ -616,25 +617,25 @@ export function HomePage({ onNavigate }: HomePageProps) {
                         Priority Pillar · VeerSahayata
                       </span>
                     </div>
-                    <h3 className="relative z-10 font-hd font-bold text-[28px] sm:text-[34px] mt-2 text-white leading-tight">
+                    <h3 className="relative z-10 font-hd font-bold text-[24px] sm:text-[34px] mt-1.5 text-white leading-tight">
                       {obj.title}
                     </h3>
-                    <p className="relative z-10 text-[15.5px] leading-[1.65] text-white/90 mt-1">
+                    <p className="relative z-10 text-[14px] sm:text-[15.5px] leading-[1.6] sm:leading-[1.65] text-white/90 mt-1">
                       {obj.description} {obj.impactHighlight}
                     </p>
-                    <div className="relative z-10 mt-auto pt-5 sm:pt-6 grid grid-cols-1 sm:flex sm:flex-wrap gap-2.5">
+                    <div className="relative z-10 mt-auto pt-4 sm:pt-6 grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-2.5">
                       <button
                         type="button"
                         onClick={() => onNavigate('/donate', undefined, obj.title)}
-                        className="btn-base btn-white w-full sm:w-auto !py-2.5 !px-5 !text-xs"
+                        className="btn-base btn-white w-full sm:w-auto !py-2.5 !px-3 sm:!px-5 !text-[11.5px] sm:!text-xs"
                       >
-                        Fund this objective
+                        Fund pillar
                       </button>
                       <a
                         href="/veersahayata.html"
-                        className="btn-base w-full sm:w-auto !border-white/50 !bg-white/10 !text-white hover:!bg-white/20 !py-2.5 !px-5 !text-xs"
+                        className="btn-base w-full sm:w-auto !border-white/50 !bg-white/10 !text-white hover:!bg-white/20 !py-2.5 !px-3 sm:!px-5 !text-[11.5px] sm:!text-xs"
                       >
-                        VeerSahayata Portal <ArrowUpRight className="w-3.5 h-3.5" />
+                        VeerSahayata <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     </div>
                   </div>
@@ -651,7 +652,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 >
                   <div className="flex items-center justify-between w-full">
                     <span
-                      className={`w-9 h-9 rounded-xl grid place-items-center transition-transform duration-300 group-hover:scale-110 ${
+                      className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl grid place-items-center transition-transform duration-300 group-hover:scale-110 ${
                         isDark
                           ? 'bg-white/10 text-[#E5BE66]'
                           : 'bg-[#FAF4E8] text-[#8A3F14] border border-[#E6D8C9]'
@@ -660,21 +661,23 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       {OBJECTIVE_ICONS[obj.id]}
                     </span>
                     <ArrowUpRight
-                      className={`w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                      className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
                         isDark ? 'text-white/40 group-hover:text-[#E5BE66]' : 'text-[#6E5A4F]/50 group-hover:text-[#8A3F14]'
                       }`}
                     />
                   </div>
-                  <h3 className="font-hd font-bold text-[19px] mt-1">{obj.title}</h3>
+                  <h3 className="font-hd font-bold text-[15.5px] sm:text-[19px] leading-snug mt-0.5">
+                    {obj.title}
+                  </h3>
                   <p
-                    className={`text-[14px] leading-[1.6] ${
+                    className={`text-[12.5px] sm:text-[14px] leading-[1.5] sm:leading-[1.6] line-clamp-3 sm:line-clamp-none ${
                       isDark ? 'text-[#E6D8C9]' : 'text-[#6E5A4F]'
                     }`}
                   >
                     {obj.description}
                   </p>
                   <span
-                    className={`mt-auto pt-3 inline-block text-xs font-semibold ${
+                    className={`mt-auto pt-2 sm:pt-3 inline-block text-[11px] sm:text-xs font-semibold leading-snug line-clamp-2 sm:line-clamp-none ${
                       isDark ? 'text-[#F3C87B]' : 'text-[#224632]'
                     }`}
                   >
@@ -703,11 +706,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </p>
           </div>
 
-          <div className="mt-8 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+          <div className="mt-7 sm:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
             {ETHOS_VALUES.map((val, idx) => (
               <div
                 key={val.title}
-                className={`group relative rounded-2xl bg-[#FAF4E8]/70 hover:bg-white border border-[#E6D8C9] hover:border-[#8A3F14]/40 p-5 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#2A1A10]/5 overflow-hidden ${
+                className={`group relative rounded-2xl bg-[#FAF4E8]/70 hover:bg-white border border-[#E6D8C9] hover:border-[#8A3F14]/40 p-4 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#2A1A10]/5 overflow-hidden ${
                   idx % 2 === 0 ? 'fx-l' : 'fx-r'
                 }`}
                 style={{ transitionDelay: `${idx * 70}ms` }}
@@ -718,9 +721,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     idx % 2 === 0 ? 'bg-[#8A3F14]' : 'bg-[#2F5E43]'
                   }`}
                 />
-                <div className="flex items-center justify-between mb-4 sm:mb-6">
+                <div className="flex items-center justify-between mb-3 sm:mb-6">
                   <span
-                    className={`w-11 h-11 rounded-xl grid place-items-center transition-colors duration-300 ${
+                    className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl grid place-items-center transition-colors duration-300 ${
                       idx % 2 === 0
                         ? 'bg-[#8A3F14]/10 text-[#8A3F14] group-hover:bg-[#8A3F14] group-hover:text-white'
                         : 'bg-[#2F5E43]/10 text-[#2F5E43] group-hover:bg-[#2F5E43] group-hover:text-white'
@@ -728,18 +731,20 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   >
                     {ETHOS_ICONS[idx]}
                   </span>
-                  <span className="font-hd font-extrabold text-3xl text-[#2A1A10]/12 group-hover:text-[#8A3F14]/25 transition-colors">
+                  <span className="font-hd font-extrabold text-2xl sm:text-3xl text-[#2A1A10]/12 group-hover:text-[#8A3F14]/25 transition-colors">
                     0{idx + 1}
                   </span>
                 </div>
                 <h3
-                  className={`font-hd font-bold text-2xl ${
+                  className={`font-hd font-bold text-[17px] sm:text-2xl leading-snug ${
                     idx % 2 === 0 ? 'text-[#6B2E0D]' : 'text-[#224632]'
                   }`}
                 >
                   {val.title}
                 </h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-[#6E5A4F]">{val.desc}</p>
+                <p className="mt-2 sm:mt-3 text-[13px] sm:text-[15px] leading-relaxed text-[#6E5A4F]">
+                  {val.desc}
+                </p>
               </div>
             ))}
           </div>
@@ -769,12 +774,29 @@ export function HomePage({ onNavigate }: HomePageProps) {
               {STORY_CONTENT.subheading}
             </h2>
 
-            <div className="mt-7 space-y-4 text-[16.5px] leading-[1.78] text-white/88">
+            <div className="mt-5 sm:mt-7 space-y-3.5 sm:space-y-4 text-[14.5px] sm:text-[16.5px] leading-[1.7] sm:leading-[1.78] text-white/88">
               {STORY_CONTENT.paragraphs.map((p, idx) => (
-                <p key={idx} className={idx === 0 ? 'text-white font-medium' : ''}>
+                <p
+                  key={idx}
+                  className={`${idx === 0 ? 'text-white font-medium' : ''} ${
+                    idx >= 2 && !storyExpanded ? 'hidden sm:block' : ''
+                  }`}
+                >
                   {p}
                 </p>
               ))}
+              {STORY_CONTENT.paragraphs.length > 2 && (
+                <button
+                  type="button"
+                  onClick={() => setStoryExpanded((prev) => !prev)}
+                  className="sm:hidden inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#E5BE66] pt-1 cursor-pointer"
+                >
+                  <span>{storyExpanded ? 'Show less' : 'Read full story'}</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform ${storyExpanded ? 'rotate-180' : ''}`}
+                  />
+                </button>
+              )}
             </div>
 
             <div className="mt-7 grid grid-cols-1 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
@@ -1025,7 +1047,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Back to top"
-        className={`fixed right-5 bottom-6 w-11 h-11 rounded-full border border-[#E6D8C9] bg-[#2A1A10] hover:bg-[#8A3F14] text-white grid place-items-center shadow-lg cursor-pointer z-30 transition-all duration-200 ${
+        className={`fixed right-4 bottom-4 sm:right-5 sm:bottom-6 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#E6D8C9] bg-[#2A1A10] hover:bg-[#8A3F14] text-white grid place-items-center shadow-lg cursor-pointer z-30 transition-all duration-200 ${
           showTop
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 translate-y-3 pointer-events-none'

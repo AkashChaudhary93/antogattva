@@ -33,10 +33,18 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--bd);
-  font-size: 16.5px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.68;
   margin: 0;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 640px) {
+  body {
+    font-size: 16.5px;
+    line-height: 1.7;
+  }
 }
 
 h1,
@@ -63,7 +71,13 @@ h4,
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
-  padding: 0 clamp(16px, 3.5vw, 64px);
+  padding: 0 16px;
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    padding: 0 clamp(24px, 3.5vw, 64px);
+  }
 }
 
 /* Refined editorial buttons */
@@ -284,24 +298,30 @@ h4,
   animation: inR 1s cubic-bezier(0.2, 0.7, 0.2, 1) 200ms both;
 }
 
-/* Directional scroll reveals */
+/* Directional scroll reveals (clean vertical lift on mobile, directional on desktop) */
 .js .fx-l,
 .js .fx-r,
 .js .fx-u {
   opacity: 0;
-  transition: transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.75s ease;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.55s ease;
+  transform: translateY(20px);
 }
 
-.js .fx-l {
-  transform: translateX(-56px);
-}
-
-.js .fx-r {
-  transform: translateX(56px);
-}
-
-.js .fx-u {
-  transform: translateY(40px);
+@media (min-width: 768px) {
+  .js .fx-l,
+  .js .fx-r,
+  .js .fx-u {
+    transition: transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.75s ease;
+  }
+  .js .fx-l {
+    transform: translateX(-56px);
+  }
+  .js .fx-r {
+    transform: translateX(56px);
+  }
+  .js .fx-u {
+    transform: translateY(40px);
+  }
 }
 
 .js .fx-l.in,
@@ -318,19 +338,20 @@ h4,
 /* Bento tiles */
 .bento-tile {
   position: relative;
-  border-radius: 16px;
-  padding: 20px;
+  border-radius: 14px;
+  padding: 14px;
   min-height: auto;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 8px;
+  gap: 6px;
   border: 1px solid var(--line);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 @media (min-width: 640px) {
   .bento-tile {
+    border-radius: 16px;
     padding: 24px;
     min-height: 176px;
     gap: 10px;
@@ -356,14 +377,20 @@ h4,
 /* Story timeline */
 .story-tl {
   position: relative;
-  padding-left: 34px;
+  padding-left: 24px;
   width: 100%;
+}
+
+@media (min-width: 640px) {
+  .story-tl {
+    padding-left: 34px;
+  }
 }
 
 .story-tl::before {
   content: "";
   position: absolute;
-  left: 7px;
+  left: 6px;
   top: 12px;
   bottom: 12px;
   width: 2px;
@@ -372,7 +399,13 @@ h4,
 
 .story-tl article {
   position: relative;
-  padding-bottom: 16px;
+  padding-bottom: 12px;
+}
+
+@media (min-width: 640px) {
+  .story-tl article {
+    padding-bottom: 16px;
+  }
 }
 
 .story-tl article:last-child {
@@ -382,15 +415,27 @@ h4,
 .story-tl article::before {
   content: "";
   position: absolute;
-  left: -34px;
-  top: 18px;
-  width: 16px;
-  height: 16px;
+  left: -24px;
+  top: 16px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background: #E5BE66;
   border: 3px solid #1B3A29;
   box-shadow: 0 0 0 4px rgba(229, 190, 102, 0.22);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .story-tl::before {
+    left: 7px;
+  }
+  .story-tl article::before {
+    left: -34px;
+    top: 18px;
+    width: 16px;
+    height: 16px;
+  }
 }
 
 .story-tl article:hover::before {

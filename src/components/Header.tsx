@@ -6,7 +6,7 @@ import type { AppRoute } from '../types';
 
 export function BrandMark() {
   return (
-    <span className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 font-hd font-extrabold text-[14.5px] sm:text-[18px] lg:text-[19px] tracking-[-0.02em] text-[#2A1A10]">
+    <span className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 font-hd font-extrabold text-[13px] min-[390px]:text-[14.5px] sm:text-[18px] lg:text-[19px] tracking-[-0.015em] text-[#2A1A10]">
       <img
         src={FOUNDATION_INFO.logoUrl}
         alt={`${FOUNDATION_INFO.name} logo`}
