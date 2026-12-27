@@ -443,9 +443,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
 
               <h1
-                className={`hero-h1 font-hd font-extrabold text-[clamp(30px,8.2vw,78px)] leading-[1.08] sm:leading-[1.05] tracking-[-0.025em] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)] ${
-                  headlineGo ? 'go' : ''
-                }`}
+                className={`hero-h1 font-hd font-extrabold text-[clamp(30px,8.2vw,78px)] leading-[1.08] sm:leading-[1.05] tracking-[-0.025em] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)] ${headlineGo ? 'go' : ''
+                  }`}
               >
                 <span>
                   {HEADLINE_LINE_1.map((word) => {
@@ -550,9 +549,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
               ].map((stat, idx) => (
                 <div
                   key={stat.label}
-                  className={`rounded-xl sm:rounded-none bg-white/[0.06] sm:bg-transparent border border-white/10 sm:border-0 px-3.5 py-2.5 sm:p-0 ${
-                    idx > 0 ? 'sm:pl-8' : ''
-                  }`}
+                  className={`rounded-xl sm:rounded-none bg-white/[0.06] sm:bg-transparent border border-white/10 sm:border-0 px-3.5 py-2.5 sm:p-0 ${idx > 0 ? 'sm:pl-8' : ''
+                    }`}
                 >
                   <b
                     data-count={stat.count}
@@ -577,9 +575,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     type="button"
                     aria-label={`View slide ${idx + 1}`}
                     onClick={() => setSlideIdx(idx)}
-                    className={`h-2 rounded-full transition-all cursor-pointer ${
-                      idx === slideIdx ? 'w-7 bg-[#E5BE66]' : 'w-2 bg-white/40'
-                    }`}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${idx === slideIdx ? 'w-7 bg-[#E5BE66]' : 'w-2 bg-white/40'
+                      }`}
                   />
                 ))}
               </div>
@@ -604,10 +601,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="wrap grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-start">
           <div className="lg:col-span-5 fx-l space-y-5 sm:space-y-6">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8A3F14] mb-2.5">
-                About Antogattva Foundation
+              <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#8A3F14] mb-2.5">
+                <span className="text-[#8A3F14]/50 tabular-nums">01</span>
+                <span className="w-4 h-px bg-[#8A3F14]/40" aria-hidden="true" />
+                <span>About Antogattva Foundation</span>
               </p>
-              <h2 className="font-hd font-extrabold text-[clamp(28px,4vw,50px)] text-[#2A1A10] leading-[1.1]">
+              <h2 className="font-hd font-extrabold text-[clamp(28px,4vw,50px)] text-[#2A1A10] leading-[1.08]">
                 Ultimately, it is about people.
               </h2>
             </div>
@@ -672,9 +671,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
           {[...PHOTO_STRIP, ...PHOTO_STRIP].map((img, i) => (
             <div
               key={`${img.src}-${i}`}
-              className={`group relative w-[68vw] sm:w-[270px] lg:w-[300px] aspect-[4/3] sm:aspect-[4/5] flex-none rounded-2xl overflow-hidden bg-[#FAF4E8] border border-[#E6D8C9] shadow-sm hover:shadow-xl transition-shadow duration-300 ${
-                i % 2 === 1 ? 'sm:mt-7' : ''
-              }`}
+              className={`group relative w-[68vw] sm:w-[270px] lg:w-[300px] aspect-[4/3] sm:aspect-[4/5] flex-none rounded-2xl overflow-hidden bg-[#FAF4E8] border border-[#E6D8C9] shadow-sm hover:shadow-xl transition-shadow duration-300 ${i % 2 === 1 ? 'sm:mt-7' : ''
+                }`}
             >
               <SafeImage
                 src={img.src}
@@ -706,8 +704,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="wrap">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 fx-u">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#2F5E43] mb-2">
-                Our Mandate
+              <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#2F5E43] mb-2">
+                <span className="text-[#2F5E43]/50 tabular-nums">02</span>
+                <span className="w-4 h-px bg-[#2F5E43]/40" aria-hidden="true" />
+                <span>Our Mandate</span>
               </p>
               <h2 className="font-hd font-extrabold text-[clamp(28px,4vw,48px)] text-[#2A1A10]">
                 Eleven objectives, one connected village
@@ -787,33 +787,32 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 >
                   <div className="flex items-center justify-between w-full">
                     <span
-                      className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl grid place-items-center transition-transform duration-300 group-hover:scale-110 ${
-                        isDark
-                          ? 'bg-white/10 text-[#E5BE66]'
-                          : 'bg-[#FAF4E8] text-[#8A3F14] border border-[#E6D8C9]'
-                      }`}
+                      className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl grid place-items-center transition-transform duration-300 group-hover:scale-110 ${isDark
+                        ? 'bg-white/10 text-[#E5BE66]'
+                        : 'bg-[#FAF4E8] text-[#8A3F14] border border-[#E6D8C9]'
+                        }`}
                     >
                       {OBJECTIVE_ICONS[obj.id]}
                     </span>
                     <ArrowUpRight
-                      className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                        isDark ? 'text-white/40 group-hover:text-[#E5BE66]' : 'text-[#6E5A4F]/50 group-hover:text-[#8A3F14]'
-                      }`}
+                      className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${isDark ? 'text-white/40 group-hover:text-[#E5BE66]' : 'text-[#6E5A4F]/50 group-hover:text-[#8A3F14]'
+                        }`}
                     />
                   </div>
                   <h3 className="font-hd font-bold text-[15.5px] sm:text-[19px] leading-snug mt-0.5">
                     {obj.title}
                   </h3>
                   <p
-                    className={`text-[12.5px] sm:text-[14px] leading-[1.5] sm:leading-[1.6] line-clamp-3 sm:line-clamp-none ${
-                      isDark ? 'text-[#E6D8C9]' : 'text-[#6E5A4F]'
-                    }`}
+                    className={`text-[12.5px] sm:text-[14px] leading-[1.5] sm:leading-[1.6] line-clamp-3 sm:line-clamp-none ${isDark ? 'text-[#E6D8C9]' : 'text-[#6E5A4F]'
+                      }`}
                   >
                     {obj.description}
                   </p>
                   <span
-                    className={`mt-auto pt-2 sm:pt-3 inline-block text-[11px] sm:text-xs font-semibold leading-snug line-clamp-2 sm:line-clamp-none ${
-                      isDark ? 'text-[#F3C87B]' : 'text-[#224632]'
+                    className={`mt-auto pt-2.5 sm:pt-3 border-t inline-block text-[11px] sm:text-xs font-semibold leading-snug line-clamp-2 sm:line-clamp-none ${
+                      isDark
+                        ? 'border-white/10 text-[#F3C87B]'
+                        : 'border-[#2A1A10]/8 text-[#224632]'
                     }`}
                   >
                     {obj.impactHighlight}
@@ -829,8 +828,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section className="py-14 sm:py-20 lg:py-28 bg-white">
         <div className="wrap">
           <div className="max-w-2xl fx-l">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8A3F14] mb-2">
-              Operating Ethos
+            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#8A3F14] mb-2">
+              <span className="text-[#8A3F14]/50 tabular-nums">03</span>
+              <span className="w-4 h-px bg-[#8A3F14]/40" aria-hidden="true" />
+              <span>Operating Ethos</span>
             </p>
             <h2 className="font-hd font-extrabold text-[clamp(28px,4vw,48px)] text-[#2A1A10]">
               How we work
@@ -845,24 +846,21 @@ export function HomePage({ onNavigate }: HomePageProps) {
             {ETHOS_VALUES.map((val, idx) => (
               <div
                 key={val.title}
-                className={`group relative rounded-2xl bg-[#FAF4E8]/70 hover:bg-white border border-[#E6D8C9] hover:border-[#8A3F14]/40 p-4 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#2A1A10]/5 overflow-hidden ${
-                  idx % 2 === 0 ? 'fx-l' : 'fx-r'
-                }`}
+                className={`group relative rounded-2xl bg-[#FAF4E8]/70 hover:bg-white border border-[#E6D8C9] hover:border-[#8A3F14]/40 p-4 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#2A1A10]/5 overflow-hidden ${idx % 2 === 0 ? 'fx-l' : 'fx-r'
+                  }`}
                 style={{ transitionDelay: `${idx * 70}ms` }}
               >
                 {/* Animated top accent line */}
                 <div
-                  className={`absolute top-0 left-0 right-0 h-1 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ${
-                    idx % 2 === 0 ? 'bg-[#8A3F14]' : 'bg-[#2F5E43]'
-                  }`}
+                  className={`absolute top-0 left-0 right-0 h-1 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ${idx % 2 === 0 ? 'bg-[#8A3F14]' : 'bg-[#2F5E43]'
+                    }`}
                 />
                 <div className="flex items-center justify-between mb-3 sm:mb-6">
                   <span
-                    className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl grid place-items-center transition-colors duration-300 ${
-                      idx % 2 === 0
-                        ? 'bg-[#8A3F14]/10 text-[#8A3F14] group-hover:bg-[#8A3F14] group-hover:text-white'
-                        : 'bg-[#2F5E43]/10 text-[#2F5E43] group-hover:bg-[#2F5E43] group-hover:text-white'
-                    }`}
+                    className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl grid place-items-center transition-colors duration-300 ${idx % 2 === 0
+                      ? 'bg-[#8A3F14]/10 text-[#8A3F14] group-hover:bg-[#8A3F14] group-hover:text-white'
+                      : 'bg-[#2F5E43]/10 text-[#2F5E43] group-hover:bg-[#2F5E43] group-hover:text-white'
+                      }`}
                   >
                     {ETHOS_ICONS[idx]}
                   </span>
@@ -871,9 +869,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </span>
                 </div>
                 <h3
-                  className={`font-hd font-bold text-[17px] sm:text-2xl leading-snug ${
-                    idx % 2 === 0 ? 'text-[#6B2E0D]' : 'text-[#224632]'
-                  }`}
+                  className={`font-hd font-bold text-[17px] sm:text-2xl leading-snug ${idx % 2 === 0 ? 'text-[#6B2E0D]' : 'text-[#224632]'
+                    }`}
                 >
                   {val.title}
                 </h3>
@@ -902,8 +899,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
         <div className="wrap relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-7 fx-l">
-            <p className="text-xs font-bold tracking-[0.22em] uppercase text-[#E5BE66] mb-2">
-              {STORY_CONTENT.heading}
+            <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.22em] uppercase text-[#E5BE66] mb-2">
+              <span className="text-[#E5BE66]/55 tabular-nums">04</span>
+              <span className="w-4 h-px bg-[#E5BE66]/45" aria-hidden="true" />
+              <span>{STORY_CONTENT.heading}</span>
             </p>
             <h2 className="font-hd font-extrabold text-[clamp(28px,3.8vw,48px)] text-white leading-[1.1]">
               {STORY_CONTENT.subheading}
@@ -913,9 +912,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
               {STORY_CONTENT.paragraphs.map((p, idx) => (
                 <p
                   key={idx}
-                  className={`${idx === 0 ? 'text-white font-medium' : ''} ${
-                    idx >= 2 && !storyExpanded ? 'hidden sm:block' : ''
-                  }`}
+                  className={`${idx === 0 ? 'text-white font-medium' : ''} ${idx >= 2 && !storyExpanded ? 'hidden sm:block' : ''
+                    }`}
                 >
                   {p}
                 </p>
@@ -979,7 +977,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="wrap">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 fx-u">
             <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.22em] text-[#2F5E43] mb-2">
+              <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#2F5E43] mb-2">
+                <span className="text-[#2F5E43]/50 tabular-nums">05</span>
+                <span className="w-4 h-px bg-[#2F5E43]/40" aria-hidden="true" />
                 <Camera className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>From the Field</span>
               </p>
@@ -1008,11 +1008,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       setGalleryCategory(cat);
                       setLightboxIdx(null);
                     }}
-                    className={`shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-semibold border transition-all cursor-pointer ${
-                      active
-                        ? 'bg-[#224632] text-white border-[#224632] shadow-sm'
-                        : 'bg-white text-[#2A1A10] border-[#E6D8C9] hover:border-[#8A3F14]/50 hover:text-[#8A3F14]'
-                    }`}
+                    className={`shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-semibold border transition-all cursor-pointer ${active
+                      ? 'bg-[#224632] text-white border-[#224632] shadow-sm'
+                      : 'bg-white text-[#2A1A10] border-[#E6D8C9] hover:border-[#8A3F14]/50 hover:text-[#8A3F14]'
+                      }`}
                   >
                     {cat} <span className={active ? 'text-white/75' : 'text-[#6E5A4F]'}>({count})</span>
                   </button>
@@ -1029,11 +1028,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   key={`${galleryCategory}-${photo.src}`}
                   type="button"
                   onClick={() => setLightboxIdx(idx)}
-                  className={`group relative overflow-hidden rounded-xl sm:rounded-2xl border border-[#E6D8C9] bg-[#1D1410] text-left cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 ${
-                    isHeroTile
-                      ? 'col-span-2 lg:col-span-2 lg:row-span-2 aspect-[16/10] lg:aspect-auto lg:min-h-[380px]'
-                      : 'aspect-[4/3]'
-                  }`}
+                  className={`group relative overflow-hidden rounded-xl sm:rounded-2xl border border-[#E6D8C9] bg-[#1D1410] text-left cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 ${isHeroTile
+                    ? 'col-span-2 lg:col-span-2 lg:row-span-2 aspect-[16/10] lg:aspect-auto lg:min-h-[380px]'
+                    : 'aspect-[4/3]'
+                    }`}
                 >
                   <SafeImage
                     src={photo.src}
@@ -1055,9 +1053,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       {photo.category}
                     </span>
                     <h3
-                      className={`font-hd font-bold leading-snug mt-0.5 text-white ${
-                        isHeroTile ? 'text-base sm:text-2xl' : 'text-[13.5px] sm:text-[16px]'
-                      }`}
+                      className={`font-hd font-bold leading-snug mt-0.5 text-white ${isHeroTile ? 'text-base sm:text-2xl' : 'text-[13.5px] sm:text-[16px]'
+                        }`}
                     >
                       {photo.title}
                     </h3>
@@ -1079,28 +1076,32 @@ export function HomePage({ onNavigate }: HomePageProps) {
               className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#8A3F14]/20 via-[#E5BE66]/15 to-transparent blur-xl"
               aria-hidden="true"
             />
-            <div className="group relative rounded-2xl overflow-hidden border border-[#E6D8C9] shadow-xl bg-[#2A1A10] aspect-[16/10]">
-              <SafeImage
-                src={SITE_IMAGES.leadershipDiya}
-                alt="Traditional Indian brass diya and clay oil lamps glowing at dusk"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-[#1A110C]/60 via-transparent to-transparent"
-                aria-hidden="true"
-              />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white/90 text-xs">
-                <span className="px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 font-medium">
-                  Quiet hands · Lasting work
-                </span>
+            <div className="group relative rounded-[20px] p-1.5 sm:p-2 bg-white ring-1 ring-[#2A1A10]/10 shadow-[0_12px_36px_rgba(42,26,16,0.12)]">
+              <div className="relative rounded-2xl overflow-hidden bg-[#2A1A10] aspect-[16/10]">
+                <SafeImage
+                  src={SITE_IMAGES.leadershipDiya}
+                  alt="Traditional Indian brass diya and clay oil lamps glowing at dusk"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-[#1A110C]/65 via-transparent to-transparent"
+                  aria-hidden="true"
+                />
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white/95 text-xs">
+                  <span className="px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 font-medium">
+                    Quiet hands · Lasting work
+                  </span>
+                </div>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-6 fx-r space-y-5">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#2F5E43] mb-2">
-                Stewardship
+              <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#2F5E43] mb-2">
+                <span className="text-[#2F5E43]/50 tabular-nums">06</span>
+                <span className="w-4 h-px bg-[#2F5E43]/40" aria-hidden="true" />
+                <span>Stewardship</span>
               </p>
               <h2 className="font-hd font-extrabold text-[clamp(28px,3.8vw,44px)] text-[#2A1A10]">
                 {LEADERSHIP_CONTENT.heading}
@@ -1138,8 +1139,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section className="bg-[#FAF4E8] border-t border-[#E6D8C9] py-14 sm:py-20 lg:py-28">
         <div className="wrap">
           <div className="max-w-3xl fx-u">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8A3F14] mb-2">
-              Governance &amp; Transparency
+            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#8A3F14] mb-2">
+              <span className="text-[#8A3F14]/50 tabular-nums">07</span>
+              <span className="w-4 h-px bg-[#8A3F14]/40" aria-hidden="true" />
+              <span>Governance &amp; Transparency</span>
             </p>
             <h2 className="font-hd font-extrabold text-[clamp(26px,3.8vw,44px)] text-[#2A1A10]">
               Where your money goes, and how we prove it
@@ -1152,9 +1155,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveGovernance(item)}
-                className={`trust-item ${
-                  idx % 2 === 0 ? 'fx-l' : 'fx-r'
-                } text-left flex flex-col sm:flex-row sm:items-start gap-3.5 sm:gap-4 p-5 sm:p-6 rounded-2xl bg-white border border-[#E6D8C9] hover:border-[#8A3F14]/40 hover:shadow-lg hover:shadow-[#2A1A10]/5 hover:-translate-y-1 transition-all duration-300 cursor-pointer group`}
+                className={`trust-item ${idx % 2 === 0 ? 'fx-l' : 'fx-r'
+                  } text-left flex flex-col sm:flex-row sm:items-start gap-3.5 sm:gap-4 p-5 sm:p-6 rounded-2xl bg-white border border-[#E6D8C9] hover:border-[#8A3F14]/40 hover:shadow-lg hover:shadow-[#2A1A10]/5 hover:-translate-y-1 transition-all duration-300 cursor-pointer group`}
               >
                 <div className="flex items-center justify-between sm:block w-full sm:w-auto">
                   <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#FAF4E8] border border-[#E6D8C9] text-[#8A3F14] grid place-items-center shrink-0 group-hover:bg-[#8A3F14] group-hover:text-white transition-colors duration-300">
@@ -1281,11 +1283,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Back to top"
-        className={`fixed right-4 bottom-4 sm:right-5 sm:bottom-6 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#E6D8C9] bg-[#2A1A10] hover:bg-[#8A3F14] text-white grid place-items-center shadow-lg cursor-pointer z-30 transition-all duration-200 ${
-          showTop
-            ? 'opacity-100 translate-y-0 pointer-events-auto'
-            : 'opacity-0 translate-y-3 pointer-events-none'
-        }`}
+        className={`fixed right-4 bottom-4 sm:right-5 sm:bottom-6 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#E6D8C9] bg-[#2A1A10] hover:bg-[#8A3F14] text-white grid place-items-center shadow-lg cursor-pointer z-30 transition-all duration-200 ${showTop
+          ? 'opacity-100 translate-y-0 pointer-events-auto'
+          : 'opacity-0 translate-y-3 pointer-events-none'
+          }`}
       >
         <ArrowUp className="w-4 h-4" aria-hidden="true" />
       </button>

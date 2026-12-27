@@ -76,13 +76,19 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
         aria-hidden="true"
       />
 
-      <div className="topbar bg-[#2A1A10] text-[#FAF4E8] text-[11.5px] sm:text-[13px] flex justify-center gap-x-6 gap-y-1 px-4 py-[6px] sm:py-[7px] flex-wrap text-center">
-        <span>Donations are 80G tax-exempt</span>
+      <div className="topbar bg-[#1A110C] text-[#FAF4E8]/90 text-[11px] sm:text-[12.5px] tracking-wide flex items-center justify-center gap-x-3 sm:gap-x-5 gap-y-1 px-4 py-[6px] sm:py-[7px] flex-wrap text-center">
+        <span className="font-medium">Donations are 80G tax-exempt</span>
+        <span className="hidden sm:inline text-[#E5BE66]/60" aria-hidden="true">·</span>
         <span className="hidden sm:inline tabular-nums">Ph – {FOUNDATION_INFO.phone}</span>
+        <span className="hidden sm:inline text-[#E5BE66]/60" aria-hidden="true">·</span>
         <span className="hidden sm:inline">{FOUNDATION_INFO.email}</span>
       </div>
 
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-[#E6D8C9]">
+      <header
+        className={`sticky top-0 z-40 bg-white/92 backdrop-blur-md border-b border-[#2A1A10]/10 transition-shadow duration-300 ${
+          compact ? 'shadow-[0_4px_20px_rgba(42,26,16,0.06)]' : 'shadow-none'
+        }`}
+      >
         <div
           className={`wrap flex items-center gap-2 sm:gap-6 lg:gap-8 transition-[height] duration-300 ${
             compact ? 'h-[56px]' : 'h-[62px] sm:h-[68px]'
@@ -169,7 +175,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
         </div>
 
         {menuOpen && (
-          <div className="lg:hidden border-t border-[#E6D8C9] bg-white">
+          <div className="lg:hidden border-t border-[#2A1A10]/10 bg-white/98 backdrop-blur-md shadow-xl animate-fade-in">
             <nav aria-label="Mobile navigation" className="wrap py-4 flex flex-col gap-1">
               {NAV_LINKS.map((item) => (
                 <a
